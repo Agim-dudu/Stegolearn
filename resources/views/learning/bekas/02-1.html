@@ -1,0 +1,277 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Materi 02</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/learning.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-white w-full overflow-scroll h-full pt-14 flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <!-- Materi -->
+                <div class="w-5/6 my-5 mx-5 bg-gray-100 rounded-md shadow-lg">
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-lg font-semibold text-white">A. Digitalisasi Citra
+                        </h2>
+                    </div>
+                    <p class="py-5 px-5 text-justify">Citra adalah suatu gambaran atau kemiripan dari suatu objek. Citra
+                        analog tidak dapat direpresentasikan dalam komputer, sehingga tidak bisa diproses oleh komputer
+                        secara langsung. Tentu agar bisa diproses di komputer, citra analog harus dikonversi menjadi
+                        citra digital. Pencitraan adalah proses untuk mentransformasi citra analog menjadi citra
+                        digital. Citra digital adalah citra yang dapat diolah oleh komputer. Sedangkan citra yang
+                        dihasilkan dari peralatan digital (citra digital) langsung bisa diolah oleh komputer. Mengapa?
+                        Penyebabnya karena di dalam peralatan digital terdapat sistem sampling dan kuantisasi.</p>
+
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-base font-semibold text-white">1. Sampling</h2>
+                    </div>
+                    <p class="pt-5 px-5 text-justify">Citra natural sesungguhnya adalah gambaran nyata dari objek yang
+                        kita rekam. Misalkan suatu citra pegunungan yang menggambarkan gunung-gunung yang benar-benar di
+                        dunia nyata. Citra nyata tersebut bisa direpresentasikan kedalam bentuk fungsi kontinu f(x,y).
+                        Proses untuk mendigitalisasikan suatu fungsi kontinu menjadi fungsi diskrit disebut sebagai
+                        sampling. Pada umumnya perangkat akuisisi citra, seperti kamera digital, piksel diwakili oleh
+                        rata-rata dari sinyal di area tertentu dari sebuah pemandangan dihadapan kamera. Hasil sampling
+                        ditentukan oleh geometri dari elemen sensor dari perangkat akusisi, jumlah piksel atau resolusi
+                        yang digunakan. Semakin bagus resolusinya maka semakin presisi suatu citra didigitalisasikan.
+                    </p>
+                    <div class="flex flex-col items-center mt-2">
+                        <img src="{{ url_for('static', filename='img/5.png') }}" alt="Toko Pakaian Bekas"
+                            class="h-56 object-contain">
+                        <p class="px-5 text-sm text-center text-gray-800 mt-2"><b>Gambar 5</b> Citra kontinu disampling
+                            menjadi grid-grid
+                            yang berbentuk bujursangkar.
+                        </p>
+                    </div>
+                    <p class="pt-5 px-5 text-justify">Secara umum Sampling bertujuan untuk menentukan seberapa banyak
+                        pixel yang diperlukan untuk merepresentasikan citra kontinu.
+                    </p>
+                    <div class="flex flex-col items-center mt-2">
+                        <img src="{{ url_for('static', filename='img/6.png') }}" alt="Toko Pakaian Bekas"
+                            class="h-96 object-contain">
+                        <p class="px-5 text-sm text-center text-gray-800 mt-2"><b>Gambar 6</b> Contoh sebuah citra
+                            grayscale
+                            dengan sampling
+                            berbeda-beda.
+                        </p>
+                    </div>
+                    <p class="pt-5 px-5 text-justify">Berdasarkan gambar di atas, kita ketahui bahwa semakin tinggi
+                        nilai sampling, maka semakin detail
+                        informasi atau semakin jelas visualnya. Hal ini disebabkan oleh semakin banyaknya piksel yang
+                        mewakili objek tersebut, yang memungkinkan lebih banyak detail dan nuansa untuk terlihat dalam
+                        gambar. Semakin banyak piksel yang digunakan, semakin akurat gambar tersebut mewakili objek
+                        asli, dengan penurunan distorsi dan kehilangan informasi. Proses ini memastikan bahwa semua
+                        elemen dalam objek, baik yang besar maupun yang kecil, dapat terlihat dengan jelas. Sebaliknya,
+                        pada tingkat sampling yang lebih rendah, gambar menjadi lebih kabur atau pixelated, dengan
+                        kehilangan banyak informasi yang sebelumnya ada di gambar asli. Dengan demikian, semakin tinggi
+                        nilai sampling, semakin banyak informasi yang dapat ditangkap dan digambarkan dalam gambar, yang
+                        tentunya menghasilkan kualitas visual yang lebih baik dan lebih mendetail.</p>
+                    <div class="px-5 mt-5 py-2 bg-emerald-500">
+                        <h2 class="text-base font-semibold text-white">2. Kuantisasi</h2>
+                    </div>
+                    <p class="pt-5 px-5 text-justify">Dalam rangka untuk menyimpan dan memproses nilai-nilai gambar di
+                        komputer mereka umumnya dikonversi ke rentang nilai bilangan bulat (misalnya, 256 = 2^8 atau
+                        4096 = 2^12). Namun kadang kala skala bilangan desimal pun digunakan seperti dalam aplikasi
+                        pencitraan medis. Konversi dilakukan dengan menggunakan pengubah sinyal analog ke digital, yang
+                        biasanya tertanam didalam sensor elektronik. Pada umumnya proses kuantisasi dilakukan dengan
+                        menurunkan jumlah variasi tingkat keabuan.</p>
+                    <div class="flex flex-col items-center mt-2">
+                        <img src="{{ url_for('static', filename='img/7.png') }}" alt="Toko Pakaian Bekas"
+                            class="h-96 object-contain">
+                        <p class="px-5 text-sm text-center text-gray-800 mt-2"><b>Gambar 7</b> Contoh sebuah citra
+                            grayscale
+                            dengan nilai
+                            kuantisasi yang berbeda-beda.
+                        </p>
+                    </div>
+                    <p class="pt-5 px-5 text-justify">Berdasarkan gambar di atas, kita dapat melihat bahwa semakin
+                        tinggi tingkat kuantisasi, semakin halus dan mendetail gambar yang dihasilkan. Kuantisasi adalah
+                        proses membatasi jumlah level intensitas warna dalam gambar, yang berhubungan langsung dengan
+                        jumlah bit yang digunakan untuk menggambarkan warna tersebut. Pada tingkat kuantisasi yang lebih
+                        tinggi (seperti 8-bit), gambar dapat menampilkan lebih banyak level warna, memungkinkan transisi
+                        yang lebih mulus antara warna dan meningkatkan kualitas visual secara keseluruhan. Ini
+                        memastikan bahwa detail halus dan nuansa warna yang ada dalam gambar asli dapat dipertahankan
+                        dengan baik.</p>
+                    <p class="py-5 px-5 text-justify">Sebaliknya, ketika tingkat kuantisasi diturunkan (seperti pada
+                        1-bit atau 2-bit), gambar akan kehilangan banyak detail dan menjadi lebih terdistorsi, dengan
+                        transisi yang lebih tajam dan lebih sedikit variasi warna. Hal ini menyebabkan gambar terlihat
+                        lebih kasar dan mungkin kehilangan beberapa informasi penting yang ada pada gambar asli. Proses
+                        kuantisasi ini mengurangi ukuran data gambar, tetapi juga dapat memengaruhi kualitas visualnya.
+                        Oleh karena itu, semakin tinggi tingkat kuantisasi, semakin banyak detail yang dapat
+                        dipertahankan dalam gambar, yang menghasilkan kualitas visual yang lebih baik dan lebih akurat.
+                    </p>
+                </div>
+                <!--End Materi -->
+
+                <!-- Latihan -->
+                <div class="w-5/6 mx-auto bg-white rounded-lg shadow-lg my-5">
+                    <!-- Header -->
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Latihan</h2>
+                    </div>
+
+                    <form action="{{ url_for('learning_02') }}" method="post" class="divide-y divide-gray-300">
+                        <!-- Soal 1 -->
+                        <div class="py-6 px-6">
+                            <h3
+                                class="text-lg font-medium text-gray-800 {{  soal1_status }} bg-gray-200 p-3 rounded">
+                                Tujuan dari proses sampling dalam digitalisasi citra adalah...
+                            </h3>
+                            <div class="mt-4 space-y-3">
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="A" class="mr-2"
+                                        {% if user_answer == 'A' %}checked{% endif %}>
+                                    Menurunkan jumlah variasi
+                                    tingkat keabuan.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="B" class="mr-2"
+                                        {% if user_answer == 'B' %}checked{% endif %}>
+                                    Mengubah citra analog menjadi
+                                    citra digital.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="C" class="mr-2"
+                                        {% if user_answer == 'C' %}checked{% endif %}>
+                                    Mengonversi nilai warna gambar
+                                    ke rentang bilangan desimal.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="D" class="mr-2"
+                                        {% if user_answer == 'D' %}checked{% endif %}>
+                                    Menentukan seberapa banyak
+                                    piksel yang diperlukan untuk merepresentasikan citra kontinu.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="E" class="mr-2"
+                                        {% if user_answer == 'E' %}checked{% endif %}>
+                                    Kuantisasi hanya mempengaruhi
+                                    ukuran data gambar, tidak kualitas visualnya.
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Soal 2 -->
+                        <div class="py-6 px-6">
+                            <h3
+                                class="text-lg font-medium text-gray-800 {{  soal2_status }} bg-gray-200 p-3 rounded">
+                                Pengaruh tingkat kuantisasi terhadap kualitas gambar yaitu...
+                            </h3>
+                            <div class="mt-4 space-y-3">
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="A" class="mr-2"
+                                        {% if user_answer == 'A' %}checked{% endif %}>
+                                    Semakin tinggi kuantisasi,
+                                    gambar menjadi lebih kasar dan terdistorsi.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="B" class="mr-2"
+                                        {% if user_answer == 'B' %}checked{% endif %}>
+                                    Semakin rendah kuantisasi,
+                                    gambar menjadi lebih halus dan mendetail.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="C" class="mr-2"
+                                        {% if user_answer == 'C' %}checked{% endif %}>
+                                    Semakin tinggi kuantisasi,
+                                    gambar semakin halus dan mendetail.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="D" class="mr-2"
+                                        {% if user_answer == 'D' %}checked{% endif %}>
+                                    Kuantisasi tidak mempengaruhi
+                                    kualitas gambar secara signifikan.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="E" class="mr-2">Kuantisasi hanya
+                                        mempengaruhi ukuran data gambar, tidak kualitas visualnya. </label> </div>
+                                        </div> <!-- Tombol Validasi -->
+                                    <div class="py-6 px-6 text-center">
+                                        <button type="submit"
+                                            class="px-6 py-2 bg-gradient-to-r from-blue-500 to-indigo-500 text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:from-blue-600 hover:to-indigo-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2">Cek
+                                            Jawaban</button>
+                                    </div>
+                    </form>
+                </div>
+                <!-- End Latihan -->
+
+                <!-- Button Next and Back -->
+                <div class="w-5/6 mx-5 mb-3 shadow-none rounded-md flex justify-between">
+                    <button onclick="window.location.href='/learning/01'"
+                        class="bg-emerald-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-emerald-200 shadow-md">
+                        Kembali
+                    </button>
+                    <button onclick="window.location.href='/learning/03'"
+                        class="bg-blue-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-blue-200 shadow-md">
+                        Selanjutnya
+                    </button>
+                </div>
+                <!-- End Button Next and Back -->
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function hideFlashMessages() {
+            const flashMessages = document.getElementById('flash-messages');
+            if (flashMessages) {
+                setTimeout(() => {
+                    flashMessages.style.opacity = 0;
+                    setTimeout(() => {
+                        flashMessages.style.display = 'none';
+                    }, 600); // Match this duration with the transition duration below
+                }, 3000); // Display flash messages for 3 seconds
+            }
+        }
+
+        // Call the function to hide flash messages
+        hideFlashMessages();
+    </script>
+    <script>
+        document.querySelector('#menuToggleBtn').addEventListener('click', () => {
+            let sidebar = document.querySelector('#sidebar');
+            sidebar.classList.toggle('translate-x-[-100%]')
+            sidebar.classList.toggle('w-[0px]')
+            sidebar.classList.toggle('hidden')
+        });
+
+        function toggleMenu(element) {
+            let list = element.nextElementSibling;
+            let icon = element.querySelector('ion-icon');
+
+            list.classList.toggle('hidden');
+            list.classList.toggle('opacity-100');
+
+            if (list.classList.contains('hidden')) {
+                icon.setAttribute('name', 'chevron-down-outline');
+            } else {
+                icon.setAttribute('name', 'chevron-up-outline');
+            }
+        }
+    </script>
+</body>
+
+</html>

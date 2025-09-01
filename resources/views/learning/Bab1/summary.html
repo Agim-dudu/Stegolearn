@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Rangkuman Bab 1</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/learning.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-gray-100w-full overflow-scroll h-full flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <!-- Rangkuman -->
+                <div
+                    class="max-w-4xl w-full my-5 pt-3 mt-20 bg-gradient-to-r from-emerald-500 to-emerald-600 shadow-xl">
+                    <h2 class="text-2xl font-bold text-white text-center mb-4">Rangkuman Bab 1</h2>
+                    <div class="px-8 py-6 bg-white shadow-md text-gray-800">
+                        <ul class="space-y-4 text-base leading-relaxed">
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Steganografi</strong> berasal dari bahasa Yunani: <em>steganos</em>
+                                    (tertutup) dan <em>graphia</em> (tulisan), yang berarti seni menyembunyikan
+                                    pesan.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Tujuan utama steganografi</strong> adalah menyembunyikan keberadaan pesan itu sendiri agar
+                                    tidak terdeteksi.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Terminologi penting dalam steganografi:</strong>
+                                    <ul class="list-disc list-inside ml-5 mt-2 space-y-1">
+                                        <li><strong>Embedded message:</strong> Pesan rahasia yang disisipkan.</li>
+                                        <li><strong>Cover-object:</strong> Media penampung pesan (gambar, teks, dll).
+                                        </li>
+                                        <li><strong>Stego-object:</strong> Media yang sudah mengandung pesan
+                                            tersembunyi.</li>
+                                        <li><strong>Stego-key:</strong> Kunci untuk menyisipkan atau mengekstrak pesan.
+                                        </li>
+                                    </ul>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Kriptografi</strong> adalah ilmu untuk mengamankan isi pesan dengan
+                                    mengubahnya menjadi bentuk yang tidak bisa dipahami oleh pihak tak berwenang.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span>Steganografi berfokus pada menyembunyikan <strong>eksistensi</strong> pesan dalam
+                                    media, sehingga tidak mencurigakan bagi pihak ketiga.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- End Rangkuman -->
+
+                <!-- Button Next and Back -->
+                <div class="max-w-4xl w-full mb-3 px-5 shadow-none bg-white py-4 flex justify-between items-center">
+                    <button onclick="window.location.href='/learning/chapter/1/2/{{user_id}}'"
+                        class="bg-emerald-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-emerald-200 shadow-md">
+                        Halaman Sebelumnya
+                    </button>
+                    <p class="hidden md:block md:text-base">Copyright © 2025 by StegoLearn</p>
+                    <button onclick="window.location.href='/quiz/start/1/{{user_id}}'"
+                        class="bg-blue-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-blue-200 shadow-md">
+                        Halaman Selanjutnya
+                    </button>
+                </div>
+                <!-- End Button Next and Back -->
+
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/flash_hidden.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dropdown_sidebar.js') }}"></script> 
+</body>
+
+</html>

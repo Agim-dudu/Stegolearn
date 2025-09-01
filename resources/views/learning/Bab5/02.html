@@ -1,0 +1,1691 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Materi 13</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+
+    <!-- Tambahkan di template base.html atau file HTML utama -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+        hljs.highlightAll();
+    </script>
+
+
+    <script defer src="{{ url_for('static', filename='js/command_handler.js') }}"></script>
+
+    <!-- CodeMirror Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css">
+
+</head>
+
+<body data-user-id="{{ user_id }}" class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/learning.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-gray-100 w-full overflow-scroll h-full flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <!-- Materi  -->
+                <div class="max-w-4xl w-full mb-5 mt-20 bg-white shadow-lg">
+                    <!-- Judul Bab -->
+                    <div class="bg-emerald-500 px-6 py-4 text-center">
+                        <h2 class="text-2xl font-bold text-white">LSB Knight Tour
+                        </h2>
+                    </div>
+
+                    <!-- Tujuan Pembelajaran -->
+                    <div class="px-6 py-5">
+                        <h3 class="text-2xl font-semibold text-emerald-500 mb-3">Tujuan Pembelajaran</h3>
+                        <div class="border-4 border-dashed border-emerald-300 rounded-md p-5 bg-gray-100">
+                            <ul class="list-disc list-inside space-y-3 text-gray-800">
+                                <li class="flex items-center">
+                                    <span class="mr-2 text-orange-500">✅</span>
+                                    Memahami prinsip kerja metode steganografi LSB dengan pola
+                                    penyisipan Knight Tour.
+                                </li>
+                                <li class="flex items-center">
+                                    <span class="mr-2 text-orange-500">✅</span>
+                                    Mampu mengimplementasikan metode LSB Knight Tour
+                                    menggunakan bahasa pemrograman Python.
+
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Pengantar Materi -->
+                    <div class="px-6 py-4 border-t border-gray-300 space-y-4 text-justify">
+                        <p class="text-justify font-bold">
+                            Perhatikan Illustrasi gerakan kuda dalam permainan catur berikut:
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <!-- 4 gambar kesamping -->
+                            <img src="{{ url_for('static', filename='img/l-shape1.gif') }}"
+                                alt="Ilustrasi Gerakan Kuda Catur" class="rounded-md shadow-md w-48">
+                            <img src="{{ url_for('static', filename='img/l-shape2.gif') }}"
+                                alt="Ilustrasi Gerakan Kuda Catur" class="rounded-md shadow-md w-48">
+                            <img src="{{ url_for('static', filename='img/l-shape3.gif') }}"
+                                alt="Ilustrasi Gerakan Kuda Catur" class="rounded-md shadow-md w-48">
+                            <img src="{{ url_for('static', filename='img/l-shape4.gif') }}"
+                                alt="Ilustrasi Gerakan Kuda Catur" class="rounded-md shadow-md w-48">
+                        </div>
+                        <p class="text-sm text-center mt-4"><b>Gambar 12</b> Pola gerakan kuda dalam catur yang
+                            membentuk huruf "L".</p>
+                        <p class="text-justify">Ilustrasi di atas menunjukkan pola gerakan kuda dalam permainan
+                            catur, yaitu bergerak membentuk pola huruf "L". Jika pada materi
+                            sebelumnya kita menyisipkan pesan secara berurutan pada setiap
+                            piksel gambar (sequential), maka pada metode LSB Knight Tour, pesan
+                            tersembunyi disisipkan pada piksel-piksel yang dipilih berdasarkan pola
+                            gerakan kuda tersebut. Dengan kata lain, alur penyisipan data mengikuti
+                            langkah-langkah seperti yang dilakukan kuda dalam permainan catur
+                            .</p>
+                        <p class="text-justify">Algoritma “Knight Tour” pertama kali dianalisis oleh Euler pada tahun
+                            1759, dan merupakan teknik yang sesuai untuk merumuskan urutan bit
+                            rahasia dalam piksel-piksel gambar. Algoritma Knight Tour adalah
+                            algoritma yang dikembangkan sendiri berdasarkan permasalahan
+                            matematika knight tour. Namun, konsep ini kemudian diadaptasi dalam
+                            bidang steganografi oleh Soo Ann Nie dkk. dalam jurnal "The Use of Least
+                            Significant Bit (LSB) and Knight Tour Algorithm for Secure Image
+                            Steganography", yang dipublikasikan dalam jurnal International Journal
+                            of Electrical and Computer Engineering (IJECE) Vol. 9 No. 6, Desember
+                            2019</p>
+                        <p class="text-justify">Dalam penelitian tersebut, Soo Ann Nie mengembangkan sebuah
+                            algoritma Knight Tour yang dimodifikasi secara khusus untuk proses
+                            penyisipan data rahasia dalam citra digital. Algoritma ini membagi
+                            gambar menjadi blok-blok 4×4 piksel dan melakukan penyusunan
+                            urutan piksel berdasarkan grup dan lintasan gerakan kuda. Urutan
+                            penyisipan ini hanya dapat diketahui oleh pengirim dan penerima yang
+                            memiliki stego-key, sehingga lebih aman dibanding metode
+                            konvensional atau bahkan teknik acak seperti PRNG (Pseudo Random
+                            Number Generator).
+                        </p>
+                        <p class="mb-4 text-justify font-bold">Menerapkan Algoritma Knight Tour:</p>
+                        <p class="text-justify ">Algoritma Knight Tour pertama-tama membagi papan catur (atau
+                            dalam konteks ini, citra/gambar) menjadi blok-blok berukuran 4x4.
+                            Empat kelompok dari empat piksel dalam setiap blok dinamai “Right
+                            Diamond”, “Left Diamond”, “Right Square”, dan “Left Square” seperti
+                            ditunjukkan pada Gambar 15.</p>
+                        <div class="flex flex-col items-center">
+                            <img src="{{ url_for('static', filename='img/13.png') }}"
+                                alt="Illustrasi bagaimana cara kerja Steganografi." class="w-1/2">
+                            <p class="text-sm text-gray-800 mt-2"><b>Gambar 13</b> Empat kelompok kotak mewakili blok
+                                piksel.</p>
+                        </div>
+                        <p class="text-justify">Algoritma ini akan mencakup seluruh piksel jika ukuran gambar habis
+                            dibagi 4. Namun, kolom atau baris tambahan yang ukurannya kurang
+                            dari 4 tidak akan digunakan.</p>
+
+                        <p class="mb-4 text-justify font-bold">Algoritma yang diusulkan memiliki langkah-langkah sebagai
+                            berikut:</p>
+                        <ul class="px-5 list-decimal space-y-2 mb-5">
+                            <li class="text-base text-left">Bagi lebar dan tinggi gambar dengan empat, dengan
+                                mengabaikan piksel-piksel sisa.
+
+                            </li>
+                            <li class="text-base text-left">Bagi gambar menjadi blok-blok piksel berukuran 4 x 4.
+                            </li>
+
+                            <li class="text-base text-left">Mulai dari piksel yang ditunjuk oleh stego-key, kemudian
+                                mulai
+                                dengan satu grup dari jenis yang sama hingga semua piksel dalam
+                                grup tersebut telah dilewati.
+                            </li>
+
+                            <li class="text-base text-left">Keempat kelompok piksel harus dilewati untuk pindah dari
+                                satu blok
+                                ke blok berikutnya.
+                            </li>
+
+                            <li class="text-base text-left">Setelah pergerakan dari satu grup warna selesai, lanjutkan
+                                ke grup
+                                warna berikutnya.
+                            </li>
+
+                            <li class="text-base text-left">Ulangi semua langkah di atas untuk menelusuri seluruh piksel
+                                dalam gambar.
+                            </li>
+                        </ul>
+
+                        <p class="text-justify">Setelah serangkaian piksel tertentu ditentukan melalui langkah-langkah
+                            di atas, teknik LSB (Least Significant Bit) digunakan untuk menggantikan
+                            piksel gambar dengan bit stream dari pesan rahasia.
+                        </p>
+
+                        <p class="mb-4 text-justify font-bold">Perhatikan Contoh Berikut:</p>
+
+                        <ul class="px-5 list-decimal space-y-2 mb-5">
+
+                            <li class="text-base text-left"> Gambar Grayscale 10 x 10 (Contoh Matriks)
+                                <div class="flex flex-row gap-8 mt-3 justify-center items-start text-center">
+                                    <!-- Kanal G -->
+                                    <div>
+                                        <div class="grid grid-cols-10 gap-1 p-2 rounded">
+                                            <div class="py-2 px-3 bg-gray-300">0</div>
+                                            <div class="py-2 px-3 bg-gray-300">1</div>
+                                            <div class="py-2 px-3 bg-gray-300">2</div>
+                                            <div class="py-2 px-3 bg-gray-300">3</div>
+                                            <div class="py-2 px-3 bg-gray-300">4</div>
+                                            <div class="py-2 px-3 bg-gray-300">5</div>
+                                            <div class="py-2 px-3 bg-gray-300">6</div>
+                                            <div class="py-2 px-3 bg-gray-300">7</div>
+                                            <div class="py-2 px-3 bg-gray-300">8</div>
+                                            <div class="py-2 px-3 bg-gray-300">9</div>
+                                            <div class="py-2 px-3 bg-gray-300">10</div>
+                                            <div class="py-2 px-3 bg-gray-300">11</div>
+                                            <div class="py-2 px-3 bg-gray-300">12</div>
+                                            <div class="py-2 px-3 bg-gray-300">13</div>
+                                            <div class="py-2 px-3 bg-gray-300">14</div>
+                                            <div class="py-2 px-3 bg-gray-300">15</div>
+                                            <div class="py-2 px-3 bg-gray-300">16</div>
+                                            <div class="py-2 px-3 bg-gray-300">17</div>
+                                            <div class="py-2 px-3 bg-gray-300">18</div>
+                                            <div class="py-2 px-3 bg-gray-300">19</div>
+                                            <div class="py-2 px-3 bg-gray-300">20</div>
+                                            <div class="py-2 px-3 bg-gray-300">21</div>
+                                            <div class="py-2 px-3 bg-gray-300">22</div>
+                                            <div class="py-2 px-3 bg-gray-300">23</div>
+                                            <div class="py-2 px-3 bg-gray-300">24</div>
+                                            <div class="py-2 px-3 bg-gray-300">25</div>
+                                            <div class="py-2 px-3 bg-gray-300">26</div>
+                                            <div class="py-2 px-3 bg-gray-300">27</div>
+                                            <div class="py-2 px-3 bg-gray-300">28</div>
+                                            <div class="py-2 px-3 bg-gray-300">29</div>
+                                            <div class="py-2 px-3 bg-gray-300">30</div>
+                                            <div class="py-2 px-3 bg-gray-300">31</div>
+                                            <div class="py-2 px-3 bg-gray-300">32</div>
+                                            <div class="py-2 px-3 bg-gray-300">33</div>
+                                            <div class="py-2 px-3 bg-gray-300">34</div>
+                                            <div class="py-2 px-3 bg-gray-300">35</div>
+                                            <div class="py-2 px-3 bg-gray-300">36</div>
+                                            <div class="py-2 px-3 bg-gray-300">37</div>
+                                            <div class="py-2 px-3 bg-gray-300">38</div>
+                                            <div class="py-2 px-3 bg-gray-300">39</div>
+                                            <div class="py-2 px-3 bg-gray-300">40</div>
+                                            <div class="py-2 px-3 bg-gray-300">41</div>
+                                            <div class="py-2 px-3 bg-gray-300">42</div>
+                                            <div class="py-2 px-3 bg-gray-300">43</div>
+                                            <div class="py-2 px-3 bg-gray-300">44</div>
+                                            <div class="py-2 px-3 bg-gray-300">45</div>
+                                            <div class="py-2 px-3 bg-gray-300">46</div>
+                                            <div class="py-2 px-3 bg-gray-300">47</div>
+                                            <div class="py-2 px-3 bg-gray-300">48</div>
+                                            <div class="py-2 px-3 bg-gray-300">49</div>
+                                            <div class="py-2 px-3 bg-gray-300">50</div>
+                                            <div class="py-2 px-3 bg-gray-300">51</div>
+                                            <div class="py-2 px-3 bg-gray-300">52</div>
+                                            <div class="py-2 px-3 bg-gray-300">53</div>
+                                            <div class="py-2 px-3 bg-gray-300">54</div>
+                                            <div class="py-2 px-3 bg-gray-300">55</div>
+                                            <div class="py-2 px-3 bg-gray-300">56</div>
+                                            <div class="py-2 px-3 bg-gray-300">57</div>
+                                            <div class="py-2 px-3 bg-gray-300">58</div>
+                                            <div class="py-2 px-3 bg-gray-300">59</div>
+                                            <div class="py-2 px-3 bg-gray-300">60</div>
+                                            <div class="py-2 px-3 bg-gray-300">61</div>
+                                            <div class="py-2 px-3 bg-gray-300">62</div>
+                                            <div class="py-2 px-3 bg-gray-300">63</div>
+                                            <div class="py-2 px-3 bg-gray-300">64</div>
+                                            <div class="py-2 px-3 bg-gray-300">65</div>
+                                            <div class="py-2 px-3 bg-gray-300">66</div>
+                                            <div class="py-2 px-3 bg-gray-300">67</div>
+                                            <div class="py-2 px-3 bg-gray-300">68</div>
+                                            <div class="py-2 px-3 bg-gray-300">69</div>
+                                            <div class="py-2 px-3 bg-gray-300">70</div>
+                                            <div class="py-2 px-3 bg-gray-300">71</div>
+                                            <div class="py-2 px-3 bg-gray-300">72</div>
+                                            <div class="py-2 px-3 bg-gray-300">73</div>
+                                            <div class="py-2 px-3 bg-gray-300">74</div>
+                                            <div class="py-2 px-3 bg-gray-300">75</div>
+                                            <div class="py-2 px-3 bg-gray-300">76</div>
+                                            <div class="py-2 px-3 bg-gray-300">77</div>
+                                            <div class="py-2 px-3 bg-gray-300">78</div>
+                                            <div class="py-2 px-3 bg-gray-300">79</div>
+                                            <div class="py-2 px-3 bg-gray-300">80</div>
+                                            <div class="py-2 px-3 bg-gray-300">81</div>
+                                            <div class="py-2 px-3 bg-gray-300">82</div>
+                                            <div class="py-2 px-3 bg-gray-300">83</div>
+                                            <div class="py-2 px-3 bg-gray-300">84</div>
+                                            <div class="py-2 px-3 bg-gray-300">85</div>
+                                            <div class="py-2 px-3 bg-gray-300">86</div>
+                                            <div class="py-2 px-3 bg-gray-300">87</div>
+                                            <div class="py-2 px-3 bg-gray-300">88</div>
+                                            <div class="py-2 px-3 bg-gray-300">89</div>
+                                            <div class="py-2 px-3 bg-gray-300">90</div>
+                                            <div class="py-2 px-3 bg-gray-300">91</div>
+                                            <div class="py-2 px-3 bg-gray-300">92</div>
+                                            <div class="py-2 px-3 bg-gray-300">93</div>
+                                            <div class="py-2 px-3 bg-gray-300">94</div>
+                                            <div class="py-2 px-3 bg-gray-300">95</div>
+                                            <div class="py-2 px-3 bg-gray-300">96</div>
+                                            <div class="py-2 px-3 bg-gray-300">97</div>
+                                            <div class="py-2 px-3 bg-gray-300">98</div>
+                                            <div class="py-2 px-3 bg-gray-300">99</div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="text-base text-left"> Bagi menjadi blok 4 x 4 (hanya bagian 8 x 8 yang bisa
+                                diproses,
+                                sisa 2
+                                kolom & baris diabaikan).
+                                <div class="flex flex-row gap-8 mt-3 justify-center items-start text-center">
+                                    <!-- Kanal G -->
+                                    <div>
+                                        <div class="grid grid-cols-10 gap-1 py-2 px-3 rounded">
+                                            <div class="py-2 px-3 bg-red-300">0</div>
+                                            <div class="py-2 px-3 bg-red-300">1</div>
+                                            <div class="py-2 px-3 bg-red-300">2</div>
+                                            <div class="py-2 px-3 bg-red-300">3</div>
+                                            <div class="py-2 px-3 bg-yellow-300">4</div>
+                                            <div class="py-2 px-3 bg-yellow-300">5</div>
+                                            <div class="py-2 px-3 bg-yellow-300">6</div>
+                                            <div class="py-2 px-3 bg-yellow-300">7</div>
+                                            <div class="py-2 px-3 bg-gray-300">8</div>
+                                            <div class="py-2 px-3 bg-gray-300">9</div>
+                                            <div class="py-2 px-3 bg-red-300">10</div>
+                                            <div class="py-2 px-3 bg-red-300">11</div>
+                                            <div class="py-2 px-3 bg-red-300">12</div>
+                                            <div class="py-2 px-3 bg-red-300">13</div>
+                                            <div class="py-2 px-3 bg-yellow-300">14</div>
+                                            <div class="py-2 px-3 bg-yellow-300">15</div>
+                                            <div class="py-2 px-3 bg-yellow-300">16</div>
+                                            <div class="py-2 px-3 bg-yellow-300">17</div>
+                                            <div class="py-2 px-3 bg-gray-300">18</div>
+                                            <div class="py-2 px-3 bg-gray-300">19</div>
+                                            <div class="py-2 px-3 bg-red-300">20</div>
+                                            <div class="py-2 px-3 bg-red-300">21</div>
+                                            <div class="py-2 px-3 bg-red-300">22</div>
+                                            <div class="py-2 px-3 bg-red-300">23</div>
+                                            <div class="py-2 px-3 bg-yellow-300">24</div>
+                                            <div class="py-2 px-3 bg-yellow-300">25</div>
+                                            <div class="py-2 px-3 bg-yellow-300">26</div>
+                                            <div class="py-2 px-3 bg-yellow-300">27</div>
+                                            <div class="py-2 px-3 bg-gray-300">28</div>
+                                            <div class="py-2 px-3 bg-gray-300">29</div>
+                                            <div class="py-2 px-3 bg-red-300">30</div>
+                                            <div class="py-2 px-3 bg-red-300">31</div>
+                                            <div class="py-2 px-3 bg-red-300">32</div>
+                                            <div class="py-2 px-3 bg-red-300">33</div>
+                                            <div class="py-2 px-3 bg-yellow-300">34</div>
+                                            <div class="py-2 px-3 bg-yellow-300">35</div>
+                                            <div class="py-2 px-3 bg-yellow-300">36</div>
+                                            <div class="py-2 px-3 bg-yellow-300">37</div>
+                                            <div class="py-2 px-3 bg-gray-300">38</div>
+                                            <div class="py-2 px-3 bg-gray-300">39</div>
+                                            <div class="py-2 px-3 bg-green-300">40</div>
+                                            <div class="py-2 px-3 bg-green-300">41</div>
+                                            <div class="py-2 px-3 bg-green-300">42</div>
+                                            <div class="py-2 px-3 bg-green-300">43</div>
+                                            <div class="py-2 px-3 bg-blue-300">44</div>
+                                            <div class="py-2 px-3 bg-blue-300">45</div>
+                                            <div class="py-2 px-3 bg-blue-300">46</div>
+                                            <div class="py-2 px-3 bg-blue-300">47</div>
+                                            <div class="py-2 px-3 bg-gray-300">48</div>
+                                            <div class="py-2 px-3 bg-gray-300">49</div>
+                                            <div class="py-2 px-3 bg-green-300">50</div>
+                                            <div class="py-2 px-3 bg-green-300">51</div>
+                                            <div class="py-2 px-3 bg-green-300">52</div>
+                                            <div class="py-2 px-3 bg-green-300">53</div>
+                                            <div class="py-2 px-3 bg-blue-300">54</div>
+                                            <div class="py-2 px-3 bg-blue-300">55</div>
+                                            <div class="py-2 px-3 bg-blue-300">56</div>
+                                            <div class="py-2 px-3 bg-blue-300">57</div>
+                                            <div class="py-2 px-3 bg-gray-300">58</div>
+                                            <div class="py-2 px-3 bg-gray-300">59</div>
+                                            <div class="py-2 px-3 bg-green-300">60</div>
+                                            <div class="py-2 px-3 bg-green-300">61</div>
+                                            <div class="py-2 px-3 bg-green-300">62</div>
+                                            <div class="py-2 px-3 bg-green-300">63</div>
+                                            <div class="py-2 px-3 bg-blue-300">64</div>
+                                            <div class="py-2 px-3 bg-blue-300">65</div>
+                                            <div class="py-2 px-3 bg-blue-300">66</div>
+                                            <div class="py-2 px-3 bg-blue-300">67</div>
+                                            <div class="py-2 px-3 bg-gray-300">68</div>
+                                            <div class="py-2 px-3 bg-gray-300">69</div>
+                                            <div class="py-2 px-3 bg-green-300">70</div>
+                                            <div class="py-2 px-3 bg-green-300">71</div>
+                                            <div class="py-2 px-3 bg-green-300">72</div>
+                                            <div class="py-2 px-3 bg-green-300">73</div>
+                                            <div class="py-2 px-3 bg-blue-300">74</div>
+                                            <div class="py-2 px-3 bg-blue-300">75</div>
+                                            <div class="py-2 px-3 bg-blue-300">76</div>
+                                            <div class="py-2 px-3 bg-blue-300">77</div>
+                                            <div class="py-2 px-3 bg-gray-300">78</div>
+                                            <div class="py-2 px-3 bg-gray-300">79</div>
+                                            <div class="py-2 px-3 bg-gray-300">80</div>
+                                            <div class="py-2 px-3 bg-gray-300">81</div>
+                                            <div class="py-2 px-3 bg-gray-300">82</div>
+                                            <div class="py-2 px-3 bg-gray-300">83</div>
+                                            <div class="py-2 px-3 bg-gray-300">84</div>
+                                            <div class="py-2 px-3 bg-gray-300">85</div>
+                                            <div class="py-2 px-3 bg-gray-300">86</div>
+                                            <div class="py-2 px-3 bg-gray-300">87</div>
+                                            <div class="py-2 px-3 bg-gray-300">88</div>
+                                            <div class="py-2 px-3 bg-gray-300">89</div>
+                                            <div class="py-2 px-3 bg-gray-300">90</div>
+                                            <div class="py-2 px-3 bg-gray-300">91</div>
+                                            <div class="py-2 px-3 bg-gray-300">92</div>
+                                            <div class="py-2 px-3 bg-gray-300">93</div>
+                                            <div class="py-2 px-3 bg-gray-300">94</div>
+                                            <div class="py-2 px-3 bg-gray-300">95</div>
+                                            <div class="py-2 px-3 bg-gray-300">96</div>
+                                            <div class="py-2 px-3 bg-gray-300">97</div>
+                                            <div class="py-2 px-3 bg-gray-300">98</div>
+                                            <div class="py-2 px-3 bg-gray-300">99</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="mt-3">Sehingga tersis blok-blok berikut:</p>
+                                <div class="flex flex-row gap-8 mt-3 justify-center items-start text-center">
+                                    <!-- Kanal G -->
+                                    <div>
+                                        <p class="font-bold">Blok A (baris 0-3, kolom 0-3)</p>
+                                        <div class="grid grid-cols-4 gap-1 py-2 px-3 rounded">
+                                            <div class="py-2 px-3 bg-red-300">0</div>
+                                            <div class="py-2 px-3 bg-red-300">1</div>
+                                            <div class="py-2 px-3 bg-red-300">2</div>
+                                            <div class="py-2 px-3 bg-red-300">3</div>
+                                            <div class="py-2 px-3 bg-red-300">10</div>
+                                            <div class="py-2 px-3 bg-red-300">11</div>
+                                            <div class="py-2 px-3 bg-red-300">12</div>
+                                            <div class="py-2 px-3 bg-red-300">13</div>
+                                            <div class="py-2 px-3 bg-red-300">20</div>
+                                            <div class="py-2 px-3 bg-red-300">21</div>
+                                            <div class="py-2 px-3 bg-red-300">22</div>
+                                            <div class="py-2 px-3 bg-red-300">23</div>
+                                            <div class="py-2 px-3 bg-red-300">30</div>
+                                            <div class="py-2 px-3 bg-red-300">31</div>
+                                            <div class="py-2 px-3 bg-red-300">32</div>
+                                            <div class="py-2 px-3 bg-red-300">33</div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold">Blok B (baris 0-3, kolom 4-7)</p>
+
+                                        <div class="grid grid-cols-4 gap-1 py-2 px-3 rounded">
+
+                                            <div class="py-2 px-3 bg-yellow-300">4</div>
+                                            <div class="py-2 px-3 bg-yellow-300">5</div>
+                                            <div class="py-2 px-3 bg-yellow-300">6</div>
+                                            <div class="py-2 px-3 bg-yellow-300">7</div>
+
+                                            <div class="py-2 px-3 bg-yellow-300">14</div>
+                                            <div class="py-2 px-3 bg-yellow-300">15</div>
+                                            <div class="py-2 px-3 bg-yellow-300">16</div>
+                                            <div class="py-2 px-3 bg-yellow-300">17</div>
+
+                                            <div class="py-2 px-3 bg-yellow-300">24</div>
+                                            <div class="py-2 px-3 bg-yellow-300">25</div>
+                                            <div class="py-2 px-3 bg-yellow-300">26</div>
+                                            <div class="py-2 px-3 bg-yellow-300">27</div>
+
+                                            <div class="py-2 px-3 bg-yellow-300">34</div>
+                                            <div class="py-2 px-3 bg-yellow-300">35</div>
+                                            <div class="py-2 px-3 bg-yellow-300">36</div>
+                                            <div class="py-2 px-3 bg-yellow-300">37</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-row gap-8 mt-3 justify-center items-start text-center">
+                                    <!-- Kanal G -->
+                                    <div>
+                                        <p class="font-bold">Blok C (baris 4-7, kolom 0-3)</p>
+                                        <div class="grid grid-cols-4 gap-1 py-2 px-3 rounded">
+                                            <div class="py-2 px-3 bg-green-300">40</div>
+                                            <div class="py-2 px-3 bg-green-300">41</div>
+                                            <div class="py-2 px-3 bg-green-300">42</div>
+                                            <div class="py-2 px-3 bg-green-300">43</div>
+
+                                            <div class="py-2 px-3 bg-green-300">50</div>
+                                            <div class="py-2 px-3 bg-green-300">51</div>
+                                            <div class="py-2 px-3 bg-green-300">52</div>
+                                            <div class="py-2 px-3 bg-green-300">53</div>
+
+                                            <div class="py-2 px-3 bg-green-300">60</div>
+                                            <div class="py-2 px-3 bg-green-300">61</div>
+                                            <div class="py-2 px-3 bg-green-300">62</div>
+                                            <div class="py-2 px-3 bg-green-300">63</div>
+
+                                            <div class="py-2 px-3 bg-green-300">70</div>
+                                            <div class="py-2 px-3 bg-green-300">71</div>
+                                            <div class="py-2 px-3 bg-green-300">72</div>
+                                            <div class="py-2 px-3 bg-green-300">73</div>
+
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold">Blok D (baris 4-7, kolom 4-7)</p>
+                                        <div class="grid grid-cols-4 gap-1 py-2 px-3 rounded">
+
+                                            <div class="py-2 px-3 bg-blue-300">44</div>
+                                            <div class="py-2 px-3 bg-blue-300">45</div>
+                                            <div class="py-2 px-3 bg-blue-300">46</div>
+                                            <div class="py-2 px-3 bg-blue-300">47</div>
+
+                                            <div class="py-2 px-3 bg-blue-300">54</div>
+                                            <div class="py-2 px-3 bg-blue-300">55</div>
+                                            <div class="py-2 px-3 bg-blue-300">56</div>
+                                            <div class="py-2 px-3 bg-blue-300">57</div>
+
+                                            <div class="py-2 px-3 bg-blue-300">64</div>
+                                            <div class="py-2 px-3 bg-blue-300">65</div>
+                                            <div class="py-2 px-3 bg-blue-300">66</div>
+                                            <div class="py-2 px-3 bg-blue-300">67</div>
+
+                                            <div class="py-2 px-3 bg-blue-300">74</div>
+                                            <div class="py-2 px-3 bg-blue-300">75</div>
+                                            <div class="py-2 px-3 bg-blue-300">76</div>
+                                            <div class="py-2 px-3 bg-blue-300">77</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="text-base text-left"> Misalkan kita ambil Blok A pertama:
+                                <div
+                                    class="flex flex-col sm:flex-row gap-8 mt-3 justify-center items-center sm:items-start text-center">
+                                    <!-- Kanal G -->
+                                    <div>
+                                        <p class="font-bold">Blok A</p>
+                                        <div class="grid grid-cols-4 gap-1 py-2 px-3 rounded">
+                                            <div class="py-2 px-3 bg-yellow-300">0</div>
+                                            <div class="py-2 px-3 bg-red-300">1</div>
+                                            <div class="py-2 px-3 bg-blue-300">2</div>
+                                            <div class="py-2 px-3 bg-green-300">3</div>
+                                            <div class="py-2 px-3 bg-blue-300">10</div>
+                                            <div class="py-2 px-3 bg-green-300">11</div>
+                                            <div class="py-2 px-3 bg-yellow-300">12</div>
+                                            <div class="py-2 px-3 bg-red-300">13</div>
+                                            <div class="py-2 px-3 bg-red-300">20</div>
+                                            <div class="py-2 px-3 bg-yellow-300">21</div>
+                                            <div class="py-2 px-3 bg-green-300">22</div>
+                                            <div class="py-2 px-3 bg-blue-300">23</div>
+                                            <div class="py-2 px-3 bg-green-300">30</div>
+                                            <div class="py-2 px-3 bg-blue-300">31</div>
+                                            <div class="py-2 px-3 bg-red-300">32</div>
+                                            <div class="py-2 px-3 bg-yellow-300">33</div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold">Pola Penyisipan</p>
+
+                                        <div class="grid grid-cols-4 py-2 px-3 rounded">
+                                            <div class="w-11 h-11 bg-yellow-500"></div>
+                                            <div class="w-11 h-11 bg-red-500"></div>
+                                            <div class="w-11 h-11 bg-blue-500"></div>
+                                            <div class="w-11 h-11 bg-green-500"></div>
+                                            <div class="w-11 h-11 bg-blue-500"></div>
+                                            <div class="w-11 h-11 bg-green-500"></div>
+                                            <div class="w-11 h-11 bg-yellow-500"></div>
+                                            <div class="w-11 h-11 bg-red-500"></div>
+                                            <div class="w-11 h-11 bg-red-500"></div>
+                                            <div class="w-11 h-11 bg-yellow-500"></div>
+                                            <div class="w-11 h-11 bg-green-500"></div>
+                                            <div class="w-11 h-11 bg-blue-500"></div>
+                                            <div class="w-11 h-11 bg-green-500"></div>
+                                            <div class="w-11 h-11 bg-blue-500"></div>
+                                            <div class="w-11 h-11 bg-red-500"></div>
+                                            <div class="w-11 h-11 bg-yellow-500"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold">Keterangan</p>
+
+                                        <div class="grid grid-cols-1 gap-1 py-2 px-3 rounded">
+                                            <div class="text-left">*Kuning (Yellow) = Left Diamond</div>
+                                            <div class="text-left">*Green (Hijau) = Right Diamond</div>
+                                            <div class="text-left">*Red (Merah) = Left Square</div>
+                                            <div class="text-left">*Blue (Biru) = Right Square</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p>Langkah Penelusuran Knight Tour (Blok A)
+                                    Mulai dari stego-key (misal 0, 1 = 🟥 Left Square)</p>
+                                <ul class="px-5 list-decimal space-y-2 mb-5 mt-2">
+                                    <li>Lintasi semua 🟥</li>
+                                    <li>Lintasi semua Lanjut ke - 🟦</li>
+                                    <li>Lintasi semua Lanjut ke - 🟩</li>
+                                    <li>Terakhir - 🟨</li>
+                                    <li>Pindah ke blok berikutnya dan ulangi langkah 1–5
+                                    </li>
+                                </ul>
+
+                            </li>
+                        </ul>
+
+                        <h2 class="text-xl font-bold text-emerald-500 pt-4">LSB Knight Tour dengan python</h2>
+
+                        <p class="text-justify mb-4">Kali ini kita akan menggunakan Bahasa pemrograman python untuk
+                            menyisipkan pesan menggunakan teknik LSB Knight Tour pada citra
+                            grayscale manual menggunakan pustaka PIL (Pillow) dan Numpy dari
+                            python.
+                        </p>
+                        <p class="mb-4 text-justify font-bold">Petunjuk Pengerjaan:</p>
+                        <ul class="px-5 list-decimal space-y-2 mb-5">
+                            <li class="text-base text-left">Unduh gambar sample pada link berikut:
+                            </li>
+                            <li class="text-base text-left">Upload gambar sample ke dalam code editor yang sudah
+                                disediakan.
+                            </li>
+                            <li class="text-base text-left">Untuk menyisipkan pesan teks pada gambar sample yang telah
+                                di
+                                upload secara manual tuliskan code program seperti di bawah ini
+
+                                <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                    <span class="text-base font-semibold text-black">Code Program:</span>
+                                </div>
+                                <div class="mb-3 border-2">
+                                    <pre><code>from PIL import Image
+import numpy as np
+
+# Grup piksel berdasarkan posisi dalam blok 4x4
+GROUPS = {
+    "LD": [(0, 0), (1, 2), (2, 1), (3, 3)], # Left Diamond
+    "LS": [(0, 1), (1, 3), (2, 0), (3, 2)], # Left Square
+    "RS": [(0, 2), (1, 0), (2, 3), (3, 1)], # Right Square
+    "RD": [(0, 3), (1, 1), (2, 2), (3, 0)] # Right Diamond
+}
+
+# Urutan traversal berdasarkan stego-key (start group)
+GROUP_SEQUENCE_MAP = {
+    "LD": ["LD", "LS", "RS", "RD"],
+    "LS": ["LS", "RS", "RD", "LD"],
+    "RS": ["RS", "RD", "LD", "LS"],
+    "RD": ["RD", "LD", "LS", "RS"]
+}
+
+def get_group_sequence(stego_key):
+    if stego_key not in GROUP_SEQUENCE_MAP:
+        raise ValueError("Stego key tidak valid. Gunakan: LD, LS, RS, atau RD.")
+    return GROUP_SEQUENCE_MAP[stego_key]
+
+# Konversi teks ke bit
+def text_to_bits(text):
+    return ''.join(f'{ord(c):08b}' for c in text)
+
+# Konversi bit ke teks
+def bits_to_text(bits):
+    chars = [chr(int(bits[i:i+8], 2)) for i in range(0, len(bits), 8)]
+    return ''.join(chars)
+
+# Fungsi penyisipan pesan
+def embed_message_knight(img_path, message, stego_key="LD"):
+    message += "####" # End marker
+    bit_message = text_to_bits(message)
+    chunks = [bit_message[i:i+2].ljust(2, '0') for i in range(0, len(bit_message), 2)]
+
+    img = Image.open(img_path).convert("L")
+    data = np.array(img)
+    h, w = data.shape
+    h_trim = h - (h % 4)
+    w_trim = w - (w % 4)
+    blocks_vertical = h_trim // 4
+    blocks_horizontal = w_trim // 4
+
+    group_sequence = get_group_sequence(stego_key)
+    index = 0
+
+    for by in range(blocks_vertical):
+        for bx in range(blocks_horizontal):
+            block_y = by * 4
+            block_x = bx * 4
+            for group in group_sequence:
+                for dy, dx in GROUPS[group]:
+                    y = block_y + dy
+                    x = block_x + dx
+                    if index < len(chunks):
+                        pixel = data[y, x]
+                        pixel = (pixel & 0b11111100) | int(chunks[index], 2)
+                        data[y, x] = pixel
+                        index += 1
+                    else:
+                        break
+                if index >= len(chunks):
+                    break
+            if index >= len(chunks):
+                break
+        if index >= len(chunks):
+            break
+
+    if index < len(chunks):
+        raise ValueError("Pesan terlalu panjang untuk gambar ini.")
+        
+    out_img = Image.fromarray(data)
+    out_img.save("lsb_knight_tour.png")
+    print(f"Pesan disisipkan ke gambar")
+
+# Fungsi ekstraksi pesan
+def extract_message_knight(img_path, stego_key="LD"):
+    img = Image.open(img_path).convert("L")
+    data = np.array(img)
+    h, w = data.shape
+    h_trim = h - (h % 4)
+    w_trim = w - (w % 4)
+    blocks_vertical = h_trim // 4
+    blocks_horizontal = w_trim // 4
+
+    group_sequence = get_group_sequence(stego_key)
+    bits = ""
+
+    for by in range(blocks_vertical):
+        for bx in range(blocks_horizontal):
+            block_y = by * 4
+            block_x = bx * 4
+            for group in group_sequence:
+                for dy, dx in GROUPS[group]:
+                    y = block_y + dy
+                    x = block_x + dx
+                    pixel = data[y, x]
+                    bits += f'{pixel & 0b11:02b}'
+
+    text = bits_to_text(bits)
+    end_idx = text.find("####")
+    if end_idx != -1:
+        return text[:end_idx]
+    return text
+
+# === CONTOH PENGGUNAAN ===
+embed_message_knight(
+    img_path="path_gambar_kalian",
+    message="Pesan rahasia dari RD",
+    stego_key="RD"
+)
+
+# Ekstraksi pesan dengan stego-key yang sama
+pesan = extract_message_knight("encoded_knight.png", stego_key="RD")
+print("Pesan tersembunyi:", pesan)
+</code></pre>
+                                </div>
+                            </li>
+                            <li class="text-base text-left">Sampai disini kamu telah berhasil melakukan image
+                                steganography dengan teknik lsb Knight Tour.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Editor -->
+                <div class="max-w-4xl w-full shadow-lg mt-5 mb-16 bg-white min-h-3/4">
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Stegolabs</h2>
+                    </div>
+
+                    <!-- Konten Utama: Sidebar dan Editor -->
+                    <div class="flex flex-col md:flex-row min-h-screen overflow-scroll  ">
+
+                        <!-- Sidebar (File Section) -->
+                        <div class="w-full md:w-1/5 border-b md:border-b-0 md:border-r border-gray-300">
+                            <!-- Sidebar Header -->
+                            <div class="flex justify-between items-center py-2 px-4 bg-white border-b border-gray-300">
+                                <h2 class="text-lg font-bold text-gray-700">File Anda</h2>
+                                <input type="file" id="fileInput" name="image" accept="image/*" class="hidden">
+                                <button id="uploadButton"
+                                    class="w-8 h-8 flex items-center justify-center bg-green-500 text-white rounded-md hover:bg-green-400 shadow-md transition duration-200">
+                                    <i class="fas fa-upload"></i>
+                                </button>
+                            </div>
+
+                            <!-- File List -->
+                            <div class="bg-white overflow-auto px-4 py-2">
+                                <ul id="file-list" class="space-y-2">
+                                    <li class="file-item flex items-center text-black px-4 py-1 hover:bg-gray-300 cursor-pointer"
+                                        data-filename="{{ file }}">
+                                        <ion-icon name="document-text" class="text-lg mr-2"></ion-icon>
+                                        <span class="truncate w-full text-xs">Memuat...</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Editor Area -->
+                        <div class="w-full md:w-4/5 flex flex-col">
+
+                            <!-- Command Buttons -->
+                            <div class="flex justify-between items-center px-4 py-2 border-b bg-white">
+                                <div id="commands" class="flex flex-wrap gap-2">
+                                    <button onclick="addCell()"
+                                        class="bg-blue-500 px-3 py-1 text-white rounded hover:bg-blue-600 transition">
+                                        <i class="fas fa-plus"></i> Add Cell
+                                    </button>
+                                    <button onclick="downloadNotebook()"
+                                        class="bg-green-500 px-3 py-1 text-white rounded hover:bg-green-600 transition">
+                                        <i class="fas fa-download"></i> Download Notebook
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Menu Konteks -->
+                            <div data-user-id="{{ current_user.id }}" id="context-menu"
+                                class="hidden absolute bg-white border border-gray-200 shadow-lg z-50 rounded-lg py-2 w-48">
+                                <button id="copy-path"
+                                    class="flex items-center gap-2 w-full text-left px-4 py-2 text-sm hover:bg-green-100">
+                                    <ion-icon name="copy-outline"></ion-icon> Salin Path
+                                </button>
+                                <button id="rename-file"
+                                    class="flex items-center gap-2 w-full text-left px-4 py-2 text-sm hover:bg-gray-100">
+                                    <ion-icon name="create-outline"></ion-icon> Ubah Nama
+                                </button>
+                                <button id="delete-file"
+                                    class="flex items-center gap-2 w-full text-left px-4 py-2 text-sm hover:bg-red-100">
+                                    <ion-icon name="trash-outline"></ion-icon> Hapus
+                                </button>
+                                <button id="downloadFile"
+                                    class="flex items-center gap-2 w-full text-left px-4 py-2 text-sm hover:bg-blue-100">
+                                    <ion-icon name="download-outline"></ion-icon> Unduh
+                                </button>
+                            </div>
+
+                            <!-- Editor Content -->
+                            <div class="bg-white flex-1 overflow-y-auto px-4 py-2">
+                                <div id="cell-list" class="flex flex-col gap-4">
+                                    <!-- Default Cell -->
+                                    <div class="flex flex-row items-start space-x-2 bg-gray-300 p-2 rounded"
+                                        id="cell-1">
+                                        <button onclick="runCell(1)" class="text-blue-500 hover:text-blue-300">
+                                            <i class="fas fa-play-circle text-2xl"></i>
+                                        </button>
+                                        <div class="cell w-full bg-white" onclick="selectCell(this)">
+                                            <textarea id="editor-1"
+                                                class="w-full h-32 border rounded-md p-2"></textarea>
+                                            <div id="output-1" class="output bg-gray-200 p-2"></div>
+                                        </div>
+                                        <button onclick="deleteCell(1)" class="text-red-500 hover:text-red-700">
+                                            <i class="fas fa-trash text-xl"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cari Tahu -->
+                <div class="max-w-4xl w-full rounded-md bg-white my-5">
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Penjelasan Kode Program
+                        </h2>
+                    </div>
+                    <p class="py-5 px-5 text-justify">Setelah kalian melakuakan aktivitas diatas ayo kita bedah dan cari
+                        tahu proses dan cara kerja dari kode program pertama yang telah kalian buat.</p>
+                    <ul class="px-10 list-decimal space-y-2 mb-5">
+                        <li class="text-base text-left font-bold">Memuat Library yang Diperlukan
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                            </div>
+                            <div class="mb-2 border-2">
+                                <pre><code>import numpy as np
+from PIL import Image
+</code></pre>
+                            </div>
+                            <ul class="px-4 list-disc mb-5">
+                                <li class="text-base text-left font-normal pt-3"><b>numpy:</b>
+                                    digunakan untuk operasi array numerik pada citra.
+                                </li>
+                                <li class="text-base text-left font-normal pt-3"><b>PIL (Pillow)</b>: pustaka Python
+                                    untuk membuka, memproses,
+                                    dan menyimpan berbagai format gambar.</li>
+                            </ul>
+                        </li>
+
+                        <li class="text-base text-left font-bold">Definisi Blok dan Grup Piksel (GROUPS)
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                            </div>
+                            <div class="mb-2 border-2">
+                                <pre><code># Grup piksel berdasarkan posisi dalam blok 4x4
+GROUPS = {
+    "LD": [(0, 0), (1, 2), (2, 1), (3, 3)], # Left Diamond
+    "LS": [(0, 1), (1, 3), (2, 0), (3, 2)], # Left Square
+    "RS": [(0, 2), (1, 0), (2, 3), (3, 1)], # Right Square
+    "RD": [(0, 3), (1, 1), (2, 2), (3, 0)] # Right Diamond
+}</code></pre>
+                            </div>
+                            <ul class="px-4 list-disc mb-5">
+                                <li class="text-base text-left font-normal pt-3">Setiap grup terdiri dari 4 posisi
+                                    piksel dalam blok 4x4, dinyatakan
+                                    sebagai (baris, kolom)
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">Penamaan grup:
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">LD = Left Diamond</li>
+                                <li class="text-base text-left font-normal pt-3">LS = Left Square</li>
+                                <li class="text-base text-left font-normal pt-3">RS = Right Square</li>
+                                <li class="text-base text-left font-normal pt-3">RD = Right Diamond</li>
+                            </ul>
+                        </li>
+
+                        <li class="text-base text-left font-bold">Urutan Traversal Berdasarkan Stego-Key
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                            </div>
+                            <div class="mb-2 border-2">
+                                <pre><code># Urutan traversal berdasarkan stego-key (start group)
+GROUP_SEQUENCE_MAP = {
+    "LD": ["LD", "LS", "RS", "RD"],
+    "LS": ["LS", "RS", "RD", "LD"],
+    "RS": ["RS", "RD", "LD", "LS"],
+    "RD": ["RD", "LD", "LS", "RS"]
+}
+</code></pre>
+                            </div>
+                            <ul class="px-4 list-disc mb-5">
+                                <li class="text-base text-left font-normal pt-3">Stego-key (misalnya "LD") menunjukkan
+                                    grup awal untuk
+                                    penyisipan bit
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">Setelah itu, traversal akan berurutan
+                                    mengikuti nilai pada
+                                    GROUP_SEQUENCE_MAP
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">Contoh: Jika stego-key = "RS" maka
+                                    urutan penyisipan piksel per blok
+                                    adalah: RS → RD → LD → LS</li>
+                                <li class="text-base text-left font-normal pt-3">Tujuannya adalah agar distribusi bit
+                                    pesan tersebar di posisi
+                                    berbeda, memperkuat keamanan steganografi
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="text-base text-left font-bold">Fungsi: Mengubah teks ke representasi biner
+                            (bit-string)
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                            </div>
+                            <div class="mb-2 border-2">
+                                <pre><code>def text_to_bits(text):
+    return ''.join(f'{ord(c):08b}' for c in text)
+</code></pre>
+                            </div>
+                            <ul class="px-4 list-disc mb-5">
+                                <li class="text-base text-left font-normal pt-3">Gunakan ord() untuk mengubah karakter
+                                    ke ASCII.
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">Format dengan 08b → hasilkan 8-bit
+                                    biner per karakter.
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">Contoh: "A" → '01000001'</li>
+                            </ul>
+                        </li>
+
+                        <li class="text-base text-left font-bold">Fungsi: Mengubah bit-string menjadi teks asli.
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                            </div>
+                            <div class="mb-2 border-2">
+                                <pre><code>def bits_to_text(bits):
+    chars = [chr(int(bits[i:i+8], 2)) for i in range( 0, len(bits), 8)]
+    return ''.join(chars)
+</code></pre>
+                            </div>
+                            <ul class="px-4 list-disc mb-5">
+                                <li class="text-base text-left font-normal pt-3">Ambil bit per 8 (karena 1 karakter = 8
+                                    bit)
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">Gunakan int(..., 2) untuk ubah biner ke
+                                    desimal.
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">Gunakan chr() untuk ubah ke karakter.
+
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">Gabungkan semua karakter.
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="text-base text-left font-bold">Fungsi: Menyisipkan pesan menggunakan metode knight
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                            </div>
+                            <div class="mb-2 border-2">
+                                <pre><code># Fungsi penyisipan pesan
+def embed_message_knight(img_path, message, output_path, stego_key="LD"):
+    message += "####" # End marker
+    bit_message = text_to_bits(message)
+    chunks = [bit_message[i:i+2].ljust(2, '0') for i in range(0, len(bit_message), 2)]
+
+    img = Image.open(img_path).convert("L")
+    data = np.array(img)
+    h, w = data.shape
+    h_trim = h - (h % 4)
+    w_trim = w - (w % 4)
+    blocks_vertical = h_trim // 4
+    blocks_horizontal = w_trim // 4
+
+    group_sequence = get_group_sequence(stego_key)
+    index = 0
+
+    for by in range(blocks_vertical):
+        for bx in range(blocks_horizontal):
+            block_y = by * 4
+            block_x = bx * 4
+            for group in group_sequence:
+                for dy, dx in GROUPS[group]:
+                    y = block_y + dy
+                    x = block_x + dx
+                    if index < len(chunks):
+                        pixel = data[y, x]
+                        pixel = (pixel & 0b11111100) | int(chunks[index], 2)
+                        data[y, x] = pixel
+                        index += 1
+                    else:
+                        break
+                if index >= len(chunks):
+                    break
+            if index >= len(chunks):
+                break
+        if index >= len(chunks):
+            break
+
+    if index < len(chunks):
+        raise ValueError("Pesan terlalu panjang untuk gambar ini.")
+        
+    out_img = Image.fromarray(data)
+    out_img.save(output_path)
+    print(f"Pesan disisipkan ke gambar: {output_path}")
+</code></pre>
+                            </div>
+                            <ul class="px-4 list-disc mb-5">
+                                <li class="text-base text-left font-normal pt-3">Buka gambar dan ubah ke grayscale
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">Bagi array gambar jadi blok-blok 4 x 4
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">Tentukan posisi piksel yang akan
+                                    digunakan dari stego_key
+
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">Untuk setiap posisi piksel Gantikan
+                                    2-bit terakhir piksel dengan
+                                    bagian pesan
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="text-base text-left font-bold">Fungsi: Mengekstrak pesan dari gambar
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                            </div>
+                            <div class="mb-2 border-2">
+                                <pre><code># Fungsi ekstraksi pesan
+def extract_message_knight(img_path, stego_key="LD"):
+    img = Image.open(img_path).convert("L")
+    data = np.array(img)
+    h, w = data.shape
+    h_trim = h - (h % 4)
+    w_trim = w - (w % 4)
+    blocks_vertical = h_trim // 4
+    blocks_horizontal = w_trim // 4
+
+    group_sequence = get_group_sequence(stego_key)
+    bits = ""
+
+    for by in range(blocks_vertical):
+        for bx in range(blocks_horizontal):
+            block_y = by * 4
+            block_x = bx * 4
+            for group in group_sequence:
+                for dy, dx in GROUPS[group]:
+                    y = block_y + dy
+                    x = block_x + dx
+                    pixel = data[y, x]
+                    bits += f'{pixel & 0b11:02b}'
+
+    text = bits_to_text(bits)
+    end_idx = text.find("####")
+    if end_idx != -1:
+        return text[:end_idx]
+    return text
+</code></pre>
+                            </div>
+                            <ul class="px-4 list-disc mb-5">
+                                <li class="text-base text-left font-normal pt-3">Tentukan posisi piksel yang digunakan
+                                    dari stego_key
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">Ambil 2-bit terakhir dari setiap piksel
+                                    terpilih → gabungkan jadi
+                                    satu bit string
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">Ubah bit ke teks menggunakan
+                                    bits_to_text()
+
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">Potong teks hingga ditemukan tanda ####
+                                    → ini adalah akhir
+                                    pesan
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="text-base text-left font-bold">Memanggil fungsi untuk melakukan penyisipan
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                            </div>
+                            <div class="mb-2 border-2">
+                                <pre><code># === CONTOH PENGGUNAAN ===
+embed_message_knight(
+    img_path="path_gambar_kalian",
+    message="Pesan rahasia dari RD",
+    output_path="path_output_kalian",
+    stego_key="RD"
+)
+</code></pre>
+                            </div>
+                            <ul class="px-4 list-disc mb-5">
+                                <li class="text-base text-left font-normal pt-3">"path_gambar_kalian" → path gambar asli
+                                    (akan dikonversi ke
+                                    grayscale).
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">"Ini pesan rahasia" → pesan yang akan
+                                    disembunyikan.
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">"nama_output.png" → nama file hasil
+                                    yang berisi pesan
+                                    tersembunyi.</li>
+                            </ul>
+                        </li>
+
+                        <li class="text-base text-left font-bold">Memanggil fungsi untuk melakukan pengekstrakan
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                            </div>
+                            <div class="mb-2 border-2">
+                                <pre><code># Ekstraksi pesan dengan stego-key yang sama
+pesan = extract_message_knight("encoded_knight.png", stego_key="RD")
+print("Pesan tersembunyi:", pesan)
+</code></pre>
+                            </div>
+                            <ul class="px-4 list-disc mb-5">
+                                <li class="text-base text-left font-normal pt-3">"path_output_kalian" → path ke gambar
+                                    yang sudah
+                                    mengandung pesan.
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">Fungsi akan membaca 2-bit LSB tiap
+                                    piksel →
+                                    menggabungkannya → ubah ke teks.
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">Output: Cetak pesan asli yang
+                                    disembunyikan.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <!-- End Cari Tahu -->
+
+                <!-- Latihan -->
+                <div class="max-w-4xl w-full bg-white shadow-lg my-5">
+                    <!-- Header -->
+                    <div class="px-5 py-2 bg-emerald-500 mb-5">
+                        <h2 class="text-xl font-semibold text-white">Aktivitas 13</h2>
+                    </div>
+
+                    <!-- Soal 1: Pilihan Ganda -->
+                    <div id="soal-1" class="soal-item px-6 bg-white   rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <button onclick="Intruksi()"
+                                class="flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white font-semibold rounded-lg hover:bg-emerald-300 transition duration-200 shadow">
+                                <ion-icon name="information-circle-outline" class="text-xl"></ion-icon>
+                                Instruksi Pengerjaan
+                            </button>
+                        </div>
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 1</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">Perbedaan utama antara metode LSB Sequential dan metode LSB
+                                Knight Tour dalam penyisipan pesan adalah…</p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal1-a" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                LSB Knight Tour menyisipkan pesan pada semua piksel secara acak</button>
+                            <button type="button" id="soal1-b" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                LSB Sequential menggunakan enkripsi, sedangkan LSB Knight Tour
+                                tidak</button>
+                            <button type="button" id="soal1-c" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                LSB Knight Tour menggunakan pola gerakan kuda untuk menentukan lokasi
+                                penyisipan</button>
+                            <button type="button" id="soal1-d" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                LSB Sequential lebih aman dibanding LSB Knight Tour</button>
+                            <button type="button" id="soal1-e" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                LSB Knight Tour hanya dapat digunakan pada gambar berwarna</button>
+                        </div>
+
+                        <div id="feedback" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 2: Pilihan Ganda -->
+                    <div id="soal-2" class="soal-item px-6 bg-white   rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 2</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">Metode LSB Knight Tour dianggap lebih aman dibanding metode LSB
+                                Sequential karena…</p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal2-a" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Karena pesan dienkripsi sebelum disisipkan</button>
+                            <button type="button" id="soal2-b" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Karena hanya piksel di tepi gambar yang digunakan
+                                tidak</button>
+                            <button type="button" id="soal2-c" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Karena menggunakan kunci acak dari user secara otomatis</button>
+                            <button type="button" id="soal2-d" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Karena jalur penyisipan mengikuti pola unik berdasarkan gerakan kuda</button>
+                            <button type="button" id="soal2-e" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Karena hanya satu bit dari setiap piksel yang digunakan</button>
+                        </div>
+
+                        <div id="feedback-2" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 3: Pilihan Ganda -->
+                    <div id="soal-3" class="soal-item px-6 bg-white   rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 3</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">yang terjadi jika ukuran gambar tidak habis dibagi 4 dalam metode
+                                LSB Knight Tour adalah…</p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal2-a" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Seluruh gambar tetap diproses</button>
+                            <button type="button" id="soal2-b" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Gambar diperkecil agar sesuai</button>
+                            <button type="button" id="soal2-c" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Piksel sisa akan tetap digunakan secara acak</button>
+                            <button type="button" id="soal2-d" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Piksel sisa diabaikan dan tidak digunakan</button>
+                            <button type="button" id="soal2-e" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Blok sisa diproses dengan algoritma berbeda</button>
+                        </div>
+
+                        <div id="feedback-3" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 4: Matrix -->
+                    <div id="soal-4" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 2</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded mb-4">
+                            <p class="font-semibold pb-3">
+                                Diberikan matriks citra grayscale berikut:
+                            </p>
+                            <div class="flex flex-col md:flex-row gap-8 justify-start text-center pb-3">
+                                <!-- Kanal R -->
+                                <div>
+                                    <h2 class="font-bold mb-2">Nilai Piksel</h2>
+                                    <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                        <div class="p-2 bg-yellow-500">123</div>
+                                        <div class="p-2 bg-red-500">80</div>
+                                        <div class="p-2 bg-blue-500">210</div>
+                                        <div class="p-2 bg-green-500">56</div>
+                                        <div class="p-2 bg-blue-500">199</div>
+                                        <div class="p-2 bg-green-500">78</div>
+                                        <div class="p-2 bg-yellow-500">240</div>
+                                        <div class="p-2 bg-red-500">86</div>
+                                        <div class="p-2 bg-red-500">145</div>
+                                        <div class="p-2 bg-yellow-500">34</div>
+                                        <div class="p-2 bg-green-500">67</div>
+                                        <div class="p-2 bg-blue-500">109</div>
+                                        <div class="p-2 bg-green-500">12</div>
+                                        <div class="p-2 bg-blue-500">255</div>
+                                        <div class="p-2 bg-red-500">236</div>
+                                        <div class="p-2 bg-yellow-500">101</div>
+                                    </div>
+                                </div>
+
+                                <!-- Kanal G -->
+                                <div>
+                                    <h2 class=" font-bold mb-2">Nilai Biner</h2>
+                                    <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                        <div class="p-2 bg-yellow-500">01111011</div>
+                                        <div class="p-2 bg-red-500">01010000</div>
+                                        <div class="p-2 bg-blue-500">11010010</div>
+                                        <div class="p-2 bg-green-500">00111000</div>
+                                        <div class="p-2 bg-blue-500">11000111</div>
+                                        <div class="p-2 bg-green-500">01001110</div>
+                                        <div class="p-2 bg-yellow-500">11110000</div>
+                                        <div class="p-2 bg-red-500">01010110</div>
+                                        <div class="p-2 bg-red-500">10010001</div>
+                                        <div class="p-2 bg-yellow-500">00100010</div>
+                                        <div class="p-2 bg-green-500">01000011</div>
+                                        <div class="p-2 bg-blue-500">01101101</div>
+                                        <div class="p-2 bg-green-500">00001100</div>
+                                        <div class="p-2 bg-blue-500">11111111</div>
+                                        <div class="p-2 bg-red-500">11101100</div>
+                                        <div class="p-2 bg-yellow-500">01100101</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="font-semibold pb-3">
+                                Jika pesan "hi" (01101000 01101100) disisipkan ke dalam matriks
+                                citra grayscale di atas menggunakan teknik LSB Knight Tour, isilah hasil stego object
+                                pada matriks di bawah ini sesuai
+                                dengan aturan berikut:
+                            </p>
+                            <ul class="list-disc list-outside space-y-2 px-5">
+                                <li>Penyisipan dimulai dari "Left Square"</li>
+                                <li>Sisipkan 2 Bit pada Piksel yg disisipkan</li>
+                            </ul>
+                        </div>
+                        <div class="flex justify-start">
+                            <table class="w-5/4 border border-gray-300 rounded-lg bg-white text-center">
+                                <thead class="bg-emerald-600 text-white">
+                                    <tr>
+                                        <th colspan="4" class="py-3 px-4 border-r border-emerald-500">Stego-Object</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="hover:bg-emerald-50 transition">
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-64 max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="8" placeholder="Piksel 0" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-64 max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="8" placeholder="Piksel 1" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-64 max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="8" placeholder="Piksel 2" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-64 max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="8" placeholder="Piksel 3" />
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-emerald-50 transition">
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-64 max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="8" placeholder="Piksel 4" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-64 max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="8" placeholder="Piksel 5" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-64 max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="8" placeholder="Piksel 6" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-64 max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="8" placeholder="Piksel 7" />
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-emerald-50 transition">
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-64 max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="8" placeholder="Piksel 8" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-64 max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="8" placeholder="Piksel 9" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-64 max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="8" placeholder="Piksel 10" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-64 max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="8" placeholder="Piksel 11" />
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-emerald-50 transition">
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-64 max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="8" placeholder="Piksel 12" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-64 max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="8" placeholder="Piksel 13" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-64 max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="8" placeholder="Piksel 14" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-64 max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="8" placeholder="Piksel 15" />
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- ⬇️ Tambahkan bagian ini setelah </table> -->
+                        <div class="mt-4">
+                            <button onclick="checkJawaban4()"
+                                class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                                Cek Jawaban
+                            </button>
+                            <div id="feedback-4" class="mt-3 text-base font-medium"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between mt-4 p-6">
+                        <button onclick="prevSoal()" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">Soal
+                            Sebelumnya</button>
+                        <button onclick="nextSoal()"
+                            class="px-4 py-2 bg-teal-500 text-white rounded hover:bg-teal-600">Soal
+                            Selanjutnya</button>
+                    </div>
+                </div>
+
+                <!-- Button Next and Back -->
+                <div class="max-w-4xl w-full mb-3 px-5 shadow-none bg-white py-4 flex justify-between items-center">
+                    <button onclick="window.location.href='/learning/chapter/5/1/{{user_id}}'"
+                        class="bg-emerald-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-emerald-200 shadow-md">
+                        Halaman Sebelumnya
+                    </button>
+                    <p class="hidden md:block md:text-base">Copyright © 2025 by StegoLearn</p>
+                    <button onclick="window.location.href='/learning/chapter/5/3/{{user_id}}'"
+                        class="bg-blue-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-blue-200 shadow-md">
+                        Halaman Selanjutnya
+                    </button>
+                </div>
+                <!-- End Button Next and Back -->
+            </div>
+            <!-- End Konten -->
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ url_for('static', filename='js/flash_hidden.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dropdown_sidebar.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="{{ url_for('static', filename='js/instruct_pilgan.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <script>
+        let currentSoal = 1;
+        const totalSoal = 4; // Ubah sesuai jumlah soal
+
+        // Inisialisasi status jawaban
+        const statusJawaban = Array(totalSoal + 1).fill(false); // indeks mulai dari 1
+
+
+        function showSoal(no) {
+            for (let i = 1; i <= totalSoal; i++) {
+                const el = document.getElementById(`soal-${i}`);
+                if (el) {
+                    el.classList.toggle('hidden', i !== no);
+                }
+            }
+        }
+
+        function nextSoal() {
+            if (statusJawaban[currentSoal]) {
+                if (currentSoal < totalSoal) {
+                    currentSoal++;
+                    showSoal(currentSoal);
+                }
+            } else {
+                Swal.fire({
+                    icon: 'warning',
+                    title: '⚠️ Oops!',
+                    text: '😅 Kamu harus menjawab soal ini dengan benar terlebih dahulu!',
+                    confirmButtonText: 'Mengerti 👍',
+                    confirmButtonColor: '#10B981' // emerald
+                });
+            }
+
+        }
+
+
+        function prevSoal() {
+            if (currentSoal > 1) {
+                currentSoal--;
+                showSoal(currentSoal);
+            }
+        }
+
+        // Tampilkan soal pertama saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => showSoal(currentSoal));
+    </script>
+
+    <script>
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        function checkJawaban1(el) {
+            const container = document.getElementById("feedback");
+            const jawabanBenar =
+                "LSB Knight Tour menggunakan pola gerakan kuda untuk menentukan lokasi penyisipan";
+            const semuaTombol = document.querySelectorAll("#soal-1 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[1] = true; // ✅ update status soal 1 jadi benar
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[1] = false;
+            }
+        }
+
+        function checkJawaban2(el) {
+            const container = document.getElementById("feedback-2");
+            const jawabanBenar =
+                "Karena jalur penyisipan mengikuti pola unik berdasarkan gerakan kuda";
+            const semuaTombol = document.querySelectorAll("#soal-2 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[2] = true; // ✅ update status soal 1 jadi benar
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[2] = false;
+            }
+        }
+
+        function checkJawaban3(el) {
+            const container = document.getElementById("feedback-3");
+            const jawabanBenar =
+                "Piksel sisa diabaikan dan tidak digunakan";
+            const semuaTombol = document.querySelectorAll("#soal-3 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[3] = true; // ✅ update status soal 1 jadi benar
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[3] = false;
+            }
+        }
+
+        function checkJawaban4() {
+            const jawabanBenar = [
+                ["01111011", "01010001", "11010001", "00111000"],
+                ["11000110", "01001110", "11110000", "01010110"],
+                ["10010000", "00100010", "01000011", "01101100"],
+                ["00001100", "11111111", "11101110", "01100101"]
+            ];
+
+            const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+            const inputs = document.querySelectorAll("#soal-4 input");
+            const feedback = document.getElementById("feedback-4");
+            let semuaBenar = true;
+
+            inputs.forEach((input, index) => {
+                const row = Math.floor(index / 4);
+                const col = index % 4;
+                const value = input.value.trim();
+
+                if (value === jawabanBenar[row][col]) {
+                    input.classList.remove("bg-red-100");
+                    input.classList.add("bg-green-100");
+                } else {
+                    input.classList.remove("bg-green-100");
+                    input.classList.add("bg-red-100");
+                    semuaBenar = false;
+                }
+            });
+
+            // Reset styling feedback
+            feedback.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (semuaBenar) {
+                feedback.textContent = "🥳 Semua jawaban benar! Lanjut ke soal berikutnya.";
+                feedback.classList.add("bg-green-100", "text-green-700", "p-3", "rounded");
+                statusJawaban[4] = true; // tandai soal 2 sudah benar
+
+
+                // 🔄 Kirim progres ke server sebelum tampilkan alert
+                fetch('/api/progress/learning/5/activity/13/{{ user_id }}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            "X-CSRFToken": csrfToken
+                        },
+                        body: JSON.stringify({
+                            userID: '{{ user_id }}',
+                            activity: 'aktivitas13',
+                            progres: 4
+                        })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log('Progress updated:', data);
+
+                        // 🎉 Setelah sukses update, tampilkan SweetAlert
+                        Swal.fire({
+                            title: 'Selamat! 🎉',
+                            text: 'Kamu telah menyelesaikan materi ini. Silakan lanjut ke halaman berikutnya.',
+                            icon: 'success',
+                            confirmButtonText: 'Lanjut'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                window.location.href = data.next_url; // ➡️ Arahkan ke halaman selanjutnya
+                            }
+                        });
+                    })
+                    .catch(err => {
+                        console.error('Gagal update progress:', err);
+                        Swal.fire({
+                            title: 'Oops!',
+                            text: 'Gagal menyimpan progres. Coba lagi nanti.',
+                            icon: 'error'
+                        });
+                    });
+
+            } else {
+                feedback.textContent = "😞 Beberapa jawaban masih salah. Coba lagi.";
+                feedback.classList.add("bg-red-100", "text-red-700", "p-3", "rounded");
+            }
+        }
+    </script>
+</body>
+
+</html>

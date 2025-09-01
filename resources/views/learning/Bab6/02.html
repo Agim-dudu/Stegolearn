@@ -1,0 +1,1066 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Materi 15</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+
+    <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+
+    <!-- Tambahkan di template base.html atau file HTML utama -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+        hljs.highlightAll();
+    </script>
+
+
+
+    <script defer src="{{ url_for('static', filename='js/command_handler.js') }}"></script>
+
+    <!-- CodeMirror Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body data-user-id="{{ user_id }}" class="bg-gray-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/learning.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-gray-100 w-full overflow-scroll h-full flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <!-- Mater Bab2 04 -->
+                <div class="max-w-4xl w-full mt-20 bg-white flex flex-col my-5 shadow-lg">
+                    <div class="flex items-center justify-center px-5 py-3 w-full bg-emerald-500">
+                        <h2 class="text-2xl font-bold text-white text-center"> Structural Similarity Index Metric (SSIM)
+                        </h2>
+                    </div>
+
+                    <!-- Tujuan Pembelajaran -->
+                    <div class="px-6 py-5">
+                        <h3 class="text-2xl font-semibold text-emerald-500 mb-3">Tujuan Pembelajaran</h3>
+                        <div class="border-4 border-dashed border-emerald-300 rounded-md p-5 bg-gray-100">
+                            <ul class="list-disc list-inside space-y-3 text-gray-800">
+                                <li class="flex items-center">
+                                    <span class="mr-2 text-orange-500">✅</span>
+                                    Memahami konsep dasar SSIM dan bagaimana cara kerjanya
+                                    dalam membandingkan dua gambar.
+                                </li>
+                                <li class="flex items-center">
+                                    <span class="mr-2 text-orange-500">✅</span>
+                                    Menggunakan SSIM dalam Python untuk mengevaluasi hasil
+                                    steganografi.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="px-6 py-4 border-t border-gray-300 space-y-4 text-justify">
+                        <p class="text-justify mb-4">SSIM adalah metode yang digunakan untuk mengukur seberapa mirip
+                            dua gambar. Ide utama indeks struktur kesamaa (SSIM) adalah untuk
+                            membandingkan distorsi dari tiga komponen citra berikut:
+                        </p>
+                        <ul class="px-5 list-disc space-y-2 mb-5">
+                            <li class="text-base text-left">Luminance (L) – Perbandingan tingkat kecerahan antara dua
+                                gambar.
+                            </li>
+                            <li class="text-base text-left">Contrast (C) – Perbandingan perbedaan warna terang dan gelap
+                            </li>
+                            <li class="text-base text-left">Structural (S) – Perbandingan pola atau detail struktur di
+                                dalam
+                                gambar.</li>
+                        </ul>
+                        <p class="text-justify">Secara matematis, <strong>Structural Similarity Index Metric
+                                (SSIM)</strong> dirumuskan sebagai berikut:
+                            <p class="text-justify py-2">
+                                <span class="text-lg md:text-xl">
+                                    $$ \text{SSIM}(x, y) = [L(x, y)]^\alpha \cdot [C(x, y)]^\beta \cdot [S(x, y)]^\gamma
+                                    $$
+                                </span>
+                            </p>
+
+                            <p class="mb-4 text-justify">
+                                Parameter <code>α</code>, <code>β</code>, dan <code>γ</code> berfungsi sebagai bobot
+                                (pangkat) untuk masing-masing komponen tersebut dalam rumus SSIM:
+                            </p>
+
+                            <ul class="list-disc list-inside mb-4 text-gray-800">
+                                <li><code>α</code> mengatur seberapa penting komponen luminance.
+                                </li>
+                                <li><code>β</code> mengatur seberapa penting komponen contrast.</li>
+                                <li><code>γ</code> mengatur seberapa penting komponen structure.</li>
+                            </ul>
+
+                            <p class="mb-4 text-justify font-semibold">
+                                Jika nilai <code>α = β = γ = 1</code>, maka rumus SSIM menjadi:
+                            </p>
+
+                            <p class="text-justify py-2">
+                                <span class="text-lg md:text-xl">
+                                    $$ \text{SSIM}(x, y) = [L(x, y)] \cdot [C(x, y)] \cdot [S(x, y)] $$
+                                </span>
+                            </p>
+
+                            <h2 class="text-xl font-bold text-emerald-500 pt-4 mb-2">Cara Kerja SSIM
+                            </h2>
+
+                            <p class="text-justify mb-4">
+                                Berikut adalah contoh cara menghitung nilai SSIM antara dua gambar grayscale 2 x 2
+                                setelah
+                                dilakukan penyisipan pesan menggunakan teknik LSB:
+                            </p>
+
+                            <div class="grid gap-4 mb-5">
+                                <span class="text-left text-base">
+                                    <div class="flex flex-row gap-8 justify-center items-start text-center">
+                                        <!-- Kanal R -->
+                                        <div>
+                                            <h2 class=" font-bold mb-2">Citra Asli</h2>
+                                            <div class="grid grid-cols-2 gap-1 p-2 rounded">
+                                                <div class="p-4 bg-gray-300">120</div>
+                                                <div class="p-4 bg-gray-300">125</div>
+                                                <div class="p-4 bg-gray-300">123</div>
+                                                <div class="p-4 bg-gray-300">127</div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Kanal G -->
+                                        <div>
+                                            <h2 class=" font-bold mb-2">Citra Stego</h2>
+                                            <div class="grid grid-cols-2 gap-1 p-2 rounded">
+                                                <div class="p-4 bg-gray-300">121</div>
+                                                <div class="p-4 bg-gray-300">124</div>
+                                                <div class="p-4 bg-gray-300">122</div>
+                                                <div class="p-4 bg-gray-300">126</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </span>
+                            </div>
+
+                            <h3 class="text-base font-semibold">Definisi Konstanta</h3>
+                            <p class="text-justify">
+                                Konstanta-konstanta yang digunakan untuk stabilisasi perhitungan SSIM adalah:
+                            </p>
+                            <pre class="bg-gray-200 border p-3 text-sm font-mono leading-6">
+C1 = (0.01 × 255)² = 6.5025
+C2 = (0.03 × 255)² = 58.5225
+C3 = C2 / 2 = 29.26125</pre>
+
+                            <h3 class="text-base font-semibold">Langkah-Langkah Perhitungan SSIM</h3>
+
+                            <p class="text-justify mb-4">
+                                SSIM (Structural Similarity Index) mengukur kesamaan struktural antara dua gambar.
+                                Berikut
+                                adalah langkah-langkah perhitungan SSIM untuk dua gambar di atas:
+                            </p>
+
+                            <ol class="list-decimal px-4 space-y-4">
+                                <li>
+                                    <strong>Langkah 1: Hitung Nilai Rata-Rata (Mean)</strong>
+                                    <p class="text-justify py-2">
+                                        Untuk masing-masing gambar, hitung rata-rata piksel:
+                                    </p>
+                                    <pre class="bg-gray-200 border p-3 text-sm font-mono leading-6">
+Mean(x) = (120 + 125 + 123 + 127) / 4 = 123.75
+Mean(y) = (121 + 124 + 122 + 126) / 4 = 123.25</pre>
+                                </li>
+                                <li>
+                                    <strong>Langkah 2: Hitung Variansi (Variance)</strong>
+                                    <p class="text-justify py-2">
+                                        <span class="text-lg md:text-xl">
+                                            $$ \text{Var}(x) = \frac{\sum (x_i - mean)^2}{N - 1} $$
+                                        </span>
+                                    </p>
+                                    <p>Keterangan:</p>
+                                    <ul class="list-disc px-4">
+                                        <li>\( x_i \) adalah setiap nilai piksel individual pada gambar</li>
+                                        <li>\( mean \) adalah rata-rata dari semua nilai piksel</li>
+                                        <li>\( N \) adalah jumlah total piksel dalam gambar</li>
+                                    </ul>
+                                    <div
+                                        class="overflow-x-auto bg-gray-200 border p-3 text-sm font-mono leading-6 rounded">
+                                        <pre>
+Var(x) = [(120 - 123.75)² + (125 - 123.75)² + (123 - 123.75)² + (127 - 123.75)²] / 3
+       = (14.06 + 1.56 + 0.56 + 10.56) / 3
+       = 26.74 / 3 ≈ 8.91
+
+Var(y) = [(121 - 123.25)² + (124 - 123.25)² + ( 122 - 123.25)² + (126 - 123.25)²] / 3
+       = (5.06 + 0.56 + 1.56 + 7.56) / 3
+       = 14.74 / 3 ≈ 4.91</pre>
+                                    </div>
+                                </li>
+                                <li>
+                                    <strong>Langkah 3: Hitung Kovarians (Covariance)</strong>
+                                    <p class="text-justify py-2">
+                                        <span class="text-lg md:text-xl">
+                                            $$ \text{Cov}(x, y) = \frac{\sum (x_i - mean_x)(y_i - mean_y)}{N - 1} $$
+                                        </span>
+                                    </p>
+                                    <p>Keterangan:</p>
+                                    <ul class="list-disc px-4">
+                                        <li>\( x_i \) dan \( y_i \) adalah nilai piksel dari citra asli dan
+                                            stego</li>
+                                        <li>\( mean_x \) dan \( mean_y \)</code> adalah rata-rata masing-masing Citra
+                                            gambar
+                                        </li>
+                                    </ul>
+                                    <div
+                                        class="overflow-x-auto bg-gray-200 border p-3 text-sm font-mono leading-6 rounded">
+                                        <pre>
+Cov(x, y) = [(120 - 123.75)(121 - 123.25) + (125 - 123.75)(124 - 123.25) + 
+              (123 - 123.75)(122 - 123.25) + (127 - 123.75)(126 - 123.25)] / 3
+          = (−3.75 × −2.25) + (1.25 × 0.75) + (−0.75 × −1.25) + (3.25 × 2.75) / 3
+          = (8.44 + 0.94 + 0.94 + 8.94) / 3
+          = 19.26 / 3 ≈ 6.42</pre>
+                                    </div>
+
+                                </li>
+
+                                <li>
+                                    <strong>Langkah 4: Hitung Komponen Luminance (L)</strong>
+                                    <p class="text-justify py-2">
+                                        <span class="text-lg md:text-xl">
+                                            $$ L(x, y) = \frac{2 \times mean_x \times mean_y + C_1}{mean_x^2 + mean_y^2
+                                            +
+                                            C_1} $$
+                                        </span>
+                                    </p>
+                                    <div
+                                        class="overflow-x-auto bg-gray-200 border p-3 text-sm font-mono leading-6 rounded">
+                                        <pre>L(x, y) = (2 × 123.75 × 123.25 + 6.5025) / (123.75² + 123.25² + 6.5025)
+          = 30530.56 / 30514.62 ≈ 1.0005</pre>
+                                    </div>
+                                </li>
+
+                                <li>
+                                    <strong>Langkah 5: Hitung Komponen Contrast (C)</strong>
+                                    <p class="text-justify py-2">
+                                        <span class="text-lg md:text-xl">
+                                            $$ C(x, y) = \frac{2 \times \sigma_x \times \sigma_y + C_2}{\sigma_x^2 +
+                                            \sigma_y^2 + C_2} $$
+                                        </span>
+                                    </p>
+                                    <p>Keterangan:</p>
+                                    <ul class="list-disc px-4">
+                                        <li>\( \sigma_x \) adalah simpangan baku (standar deviasi) dari gambar asli</li>
+                                        <li>\( \sigma_y \) adalah simpangan baku (standar deviasi) dari gambar stego
+                                        </li>
+                                    </ul>
+                                    <div
+                                        class="overflow-x-auto bg-gray-200 border p-3 text-sm font-mono leading-6 rounded">
+                                        <pre>
+σₓ = √var(x) = √8.91 ≈ 2.985
+σᵧ = √var(y) = √4.91 ≈ 2.217
+
+C(x, y) = (2 × 2.985 × 2.217 + 58.5225) / (8.91 + 4.91 + 58.5225)
+        = (13.24 + 58.52) / (13.82 + 58.52)
+        = 71.76 / 72.34 ≈ 0.992</pre>
+                                    </div>
+
+                                </li>
+
+                                <li>
+                                    <strong>Langkah 6: Hitung Komponen Struktur (S)</strong>
+                                    <p class="text-justify py-2">
+                                        <span class="text-lg md:text-xl">
+                                            $$ S(x, y) = \frac{\text{Cov}(x, y) + C_3}{\sigma_x \cdot \sigma_y + C_3} $$
+                                        </span>
+                                    </p>
+                                    <p class="mt-2">Keterangan:</p>
+                                    <ul class="list-disc px-4">
+                                        <li>\( \text{Cov}(x, y) \) adalah kovarians antara gambar asli dan gambar stego
+                                        </li>
+                                        <li>\( \sigma_x \) adalah simpangan baku dari gambar asli</li>
+                                        <li>\( \sigma_y \) adalah simpangan baku dari gambar stego</li>
+                                </li>
+                                </ul>
+                                <div class="overflow-x-auto bg-gray-200 border p-3 text-sm font-mono leading-6 rounded">
+                                    <pre>
+S(x, y) = (6.42 + 29.26125) / (2.985 × 2.217 + 29.26125)
+        = 35.68 / 35.88 ≈ 0.9946</pre>
+                                </div>
+                                </li>
+
+                                <li>
+                                    <strong>Langkah 7: Hitung Nilai SSIM Akhir</strong>
+                                    <p class="text-justify mt-2">
+                                        Dengan <code>α = β = γ = 1</code>, nilai SSIM adalah hasil kali dari ketiga
+                                        komponen:
+                                    </p>
+                                    <pre class="bg-gray-100 border p-3 text-sm font-mono leading-6">
+SSIM(x, y) = L(x,y) × C(x,y) × S(x,y)
+           ≈ 1.0005 × 0.992 × 0.9946
+           ≈ 0.987</pre>
+                                </li>
+                            </ol>
+
+                            <p class="text-justify">
+                                Karena nilai SSIM mendekati 1, dapat disimpulkan bahwa gambar stego memiliki kualitas
+                                visual
+                                yang sangat mirip dengan gambar aslinya. Ini menunjukkan metode LSB tidak merusak
+                                struktur
+                                visual gambar secara signifikan.
+                            </p>
+                    </div>
+
+                    <div class="px-6 py-4 border-t border-gray-300">
+                        <h2 class="text-xl font-bold text-emerald-500 pt-4">LSB Knight Tour dengan python</h2>
+
+                        <p class="text-justify mb-4">Kali ini kita akan menggunakan Bahasa pemrograman python untuk
+                            menyisipkan pesan menggunakan teknik LSB Knight Tour pada citra
+                            grayscale manual menggunakan pustaka PIL (Pillow) dan Numpy dari
+                            python.
+                        </p>
+
+                        <p class="mb-4 text-justify font-bold">Petunjuk Pengerjaan:</p>
+                        <ul class="px-5 list-decimal space-y-2 mb-5">
+                            <li class="text-base text-left">Upload gambar asli sebelum pesan disisipkan dan gambar yang
+                                sudah disisipkan pesan rahasia atau stego image ke dalam code
+                                editor yang sudah disediakan.
+                            </li>
+                            <li class="text-base text-left">Untuk mengevaluasi apakah gambar setelah disisipi pesan
+                                masih
+                                mirip dengan gambar aslinya dengan metrik SSIM tulisankan kode
+                                berikut:
+
+                                <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                    <span class="text-base font-semibold text-black">Code Program:</span>
+                                </div>
+                                <div class="mb-3 border-2 overflow-x-auto">
+                                    <pre><code class="text-sm font-mono">from PIL import Image
+import numpy as np
+
+def calculate_ssim(img1, img2):
+    # Konversi ke float64
+    img1 = img1.astype(np.float64)
+    img2 = img2.astype(np.float64)
+
+    # Parameter SSIM
+    C1 = (0.01 * 255) ** 2
+    C2 = (0.03 * 255) ** 2
+    C3 = C2 / 2
+
+    # 1. Hitung rata-rata (mean)
+    mu1 = np.mean(img1)
+    mu2 = np.mean(img2)
+
+    # 2. Hitung variansi
+    var1 = np.var(img1)
+    var2 = np.var(img2)
+
+    # 3. Hitung kovarians
+    cov = np.mean((img1 - mu1) * (img2 - mu2))
+
+    # 4. Hitung komponen luminance
+    luminance = (2 * mu1 * mu2 + C1) / (mu1**2 + mu2**2 + C1)
+
+    # 5. Hitung komponen contrast
+    contrast = (2 * np.sqrt(var1) * np.sqrt(var2) + C2) / (var1 + var2 + C2)
+
+    # 6. Hitung komponen structure
+    structure = (cov + C3) / (np.sqrt(var1) * np.sqrt(var2) + C3)
+
+    # 7. Hitung SSIM secara keseluruhan
+    ssim = luminance * contrast * structure
+
+    return ssim
+
+# Buka gambar menggunakan Pillow dan ubah ke grayscale
+img1 = Image.open("path_gambar_asli")
+img2 = Image.open("path_gambar_stego")
+
+# Ubah ke array NumPy
+img1_np = np.array(img1)
+img2_np = np.array(img2)
+
+# Hitung SSIM
+ssim_score = calculate_ssim(img1_np, img2_np)
+print("Nilai SSIM:", ssim_score)</code></pre>
+                                </div>
+                            </li>
+                            <li class="text-base text-left">Nilai SSIM berada di antara -1 hingga 1. Nilai 1 menunjukkan
+                                bahwa
+                                gambar sangat mirip atau bahkan identik, sedangkan nilai
+                                mendekati 0 berarti perbedaannya besar.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- End Mater Bab2 04 -->
+
+                <!-- Editor -->
+                <div class="max-w-4xl w-full mt-5 mb-10 bg-white min-h-3/4 shadow-lg">
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Stegolabs</h2>
+                    </div>
+
+                    <!-- Konten Utama: Sidebar dan Editor -->
+                    <div class="flex flex-col md:flex-row min-h-screen overflow-scroll  ">
+
+                        <!-- Sidebar (File Section) -->
+                        <div class="w-full md:w-1/5 border-b md:border-b-0 md:border-r border-gray-300">
+                            <!-- Sidebar Header -->
+                            <div class="flex justify-between items-center py-2 px-4 bg-white border-b border-gray-300">
+                                <h2 class="text-lg font-bold text-gray-700">File Anda</h2>
+                                <input type="file" id="fileInput" name="image" accept="image/*" class="hidden">
+                                <button id="uploadButton"
+                                    class="w-8 h-8 flex items-center justify-center bg-green-500 text-white rounded-md hover:bg-green-400 shadow-md transition duration-200">
+                                    <i class="fas fa-upload"></i>
+                                </button>
+                            </div>
+
+                            <!-- File List -->
+                            <div class="bg-white overflow-auto px-4 py-2">
+                                <ul id="file-list" class="space-y-2">
+                                    <li class="file-item flex items-center text-black px-4 py-1 hover:bg-gray-300 cursor-pointer"
+                                        data-filename="{{ file }}">
+                                        <ion-icon name="document-text" class="text-lg mr-2"></ion-icon>
+                                        <span class="truncate w-full text-xs">Memuat...</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Editor Area -->
+                        <div class="w-full md:w-4/5 flex flex-col">
+
+                            <!-- Command Buttons -->
+                            <div class="flex justify-between items-center px-4 py-2 border-b bg-white">
+                                <div id="commands" class="flex flex-wrap gap-2">
+                                    <button onclick="addCell()"
+                                        class="bg-blue-500 px-3 py-1 text-white rounded hover:bg-blue-600 transition">
+                                        <i class="fas fa-plus"></i> Add Cell
+                                    </button>
+                                    <button onclick="downloadNotebook()"
+                                        class="bg-green-500 px-3 py-1 text-white rounded hover:bg-green-600 transition">
+                                        <i class="fas fa-download"></i> Download Notebook
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Menu Konteks -->
+                            <div data-user-id="{{ current_user.id }}" id="context-menu"
+                                class="hidden absolute bg-white border border-gray-200 shadow-lg z-50 rounded-lg py-2 w-48">
+                                <button id="copy-path"
+                                    class="flex items-center gap-2 w-full text-left px-4 py-2 text-sm hover:bg-green-100">
+                                    <ion-icon name="copy-outline"></ion-icon> Salin Path
+                                </button>
+                                <button id="rename-file"
+                                    class="flex items-center gap-2 w-full text-left px-4 py-2 text-sm hover:bg-gray-100">
+                                    <ion-icon name="create-outline"></ion-icon> Ubah Nama
+                                </button>
+                                <button id="delete-file"
+                                    class="flex items-center gap-2 w-full text-left px-4 py-2 text-sm hover:bg-red-100">
+                                    <ion-icon name="trash-outline"></ion-icon> Hapus
+                                </button>
+                                <button id="downloadFile"
+                                    class="flex items-center gap-2 w-full text-left px-4 py-2 text-sm hover:bg-blue-100">
+                                    <ion-icon name="download-outline"></ion-icon> Unduh
+                                </button>
+                            </div>
+
+                            <!-- Editor Content -->
+                            <div class="bg-white flex-1 overflow-y-auto px-4 py-2">
+                                <div id="cell-list" class="flex flex-col gap-4">
+                                    <!-- Default Cell -->
+                                    <div class="flex flex-row items-start space-x-2 bg-gray-300 p-2 rounded"
+                                        id="cell-1">
+                                        <button onclick="runCell(1)" class="text-blue-500 hover:text-blue-300">
+                                            <i class="fas fa-play-circle text-2xl"></i>
+                                        </button>
+                                        <div class="cell w-full bg-white" onclick="selectCell(this)">
+                                            <textarea id="editor-1"
+                                                class="w-full h-32 border rounded-md p-2"></textarea>
+                                            <div id="output-1" class="output bg-gray-200 p-2"></div>
+                                        </div>
+                                        <button onclick="deleteCell(1)" class="text-red-500 hover:text-red-700">
+                                            <i class="fas fa-trash text-xl"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cari Tahu -->
+                <div class="max-w-4xl w-full bg-white my-5 shadow-lg">
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Penjelasan Kode Program</h2>
+                    </div>
+                    <p class="py-5 px-5 text-justify">
+                        Berikut adalah penjelasan dari kode program yang digunakan untuk menghitung Structural
+                        Similarity Index (SSIM) antara dua gambar.
+                    </p>
+
+                    <ul class="px-10 list-decimal space-y-4 mb-5">
+
+                        <li class="text-base font-bold">Memuat Library
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300 rounded">
+                                <span class="text-base font-semibold text-black">Kode Program</span>
+                            </div>
+                            <div class="mb-2 border-2 rounded">
+                                <pre><code>from PIL import Image
+import numpy as np</code></pre>
+                            </div>
+                            <ul class="px-4 list-disc">
+                                <li class="text-base font-normal"><b>PIL (Pillow)</b>: Untuk membuka dan memproses
+                                    gambar.</li>
+                                <li class="text-base font-normal"><b>NumPy</b>: Untuk melakukan operasi numerik seperti
+                                    mean, varian, dan kovarians.</li>
+                            </ul>
+                        </li>
+
+                        <li class="text-base font-bold">Fungsi untuk Menghitung SSIM
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300 rounded">
+                                <span class="text-base font-semibold text-black">Kode Program</span>
+                            </div>
+                            <div class="mb-2 border-2 rounded">
+                                <pre><code>def calculate_ssim(img1, img2):
+    img1 = img1.astype(np.float64)
+    img2 = img2.astype(np.float64)
+
+    C1 = (0.01 * 255) ** 2
+    C2 = (0.03 * 255) ** 2
+    C3 = C2 / 2
+
+    mu1 = np.mean(img1)
+    mu2 = np.mean(img2)
+
+    var1 = np.var(img1)
+    var2 = np.var(img2)
+
+    cov = np.mean((img1 - mu1) * (img2 - mu2))
+
+    luminance = (2 * mu1 * mu2 + C1) / (mu1**2 + mu2**2 + C1)
+    contrast = (2 * np.sqrt(var1) * np.sqrt(var2) + C2) / (var1 + var2 + C2)
+    structure = (cov + C3) / (np.sqrt(var1) * np.sqrt(var2) + C3)
+
+    ssim = luminance * contrast * structure
+    return ssim</code></pre>
+                            </div>
+                            <ul class="px-4 list-disc space-y-1">
+                                <li class="text-base font-normal"><b>Konversi tipe data:</b> Gambar diubah menjadi array
+                                    float64 untuk meningkatkan akurasi perhitungan.</li>
+                                <li class="text-base font-normal"><b>Parameter SSIM (C1, C2, C3):</b> Konstanta
+                                    stabilisasi untuk menghindari pembagian dengan nol.</li>
+                                <li class="text-base font-normal"><b>Rata-rata (μ):</b> Nilai rata-rata intensitas
+                                    gambar.</li>
+                                <li class="text-base font-normal"><b>Variansi (σ²):</b> Mengukur sebaran intensitas
+                                    piksel pada gambar.</li>
+                                <li class="text-base font-normal"><b>Kovarians:</b> Mengukur hubungan antara dua gambar.
+                                </li>
+                                <li class="text-base font-normal"><b>Luminance:</b> Komponen pencahayaan (kecerahan).
+                                </li>
+                                <li class="text-base font-normal"><b>Contrast:</b> Komponen perbedaan kontras.</li>
+                                <li class="text-base font-normal"><b>Structure:</b> Komponen struktur lokal.</li>
+                                <li class="text-base font-normal"><b>SSIM:</b> Hasil akhir yang menunjukkan kemiripan
+                                    dua gambar (nilai antara 0 dan 1).</li>
+                            </ul>
+                        </li>
+
+                        <li class="text-base font-bold">Membuka dan Menyiapkan Gambar
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300 rounded">
+                                <span class="text-base font-semibold text-black">Kode Program</span>
+                            </div>
+                            <div class="mb-2 border-2 rounded">
+                                <pre><code>img1 = Image.open("path_gambar_asli")
+img2 = Image.open("path_gambar_stego")</code></pre>
+                            </div>
+                            <p class="px-4 text-base font-normal pt-2">
+                                Gambar dibuka menggunakan library Pillow. Pastikan gambar diubah ke grayscale jika
+                                diperlukan.
+                            </p>
+                        </li>
+
+                        <li class="text-base font-bold">Menghitung SSIM dan Menampilkan Nilainya
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300 rounded">
+                                <span class="text-base font-semibold text-black">Kode Program</span>
+                            </div>
+                            <div class="mb-2 border-2 rounded">
+                                <pre><code>img1_np = np.array(img1)
+img2_np = np.array(img2)
+
+ssim_score = calculate_ssim(img1_np, img2_np)
+print("Nilai SSIM:", ssim_score)</code></pre>
+                            </div>
+                            <p class="px-4 text-base font-normal pt-2">
+                                Gambar diubah ke array NumPy, lalu dihitung nilai SSIM-nya menggunakan fungsi
+                                <b>calculate_ssim</b>. Hasil akhir ditampilkan di terminal.
+                            </p>
+                        </li>
+                    </ul>
+                </div>
+                <!-- End Cari Tahu -->
+
+                <!-- Latihan -->
+                <div class="max-w-4xl w-full bg-white my-5 shadow-lg">
+                    <!-- Header -->
+                    <div class="px-5 py-2 bg-emerald-500 mb-5">
+                        <h2 class="text-xl font-semibold text-white">Aktivitas 15</h2>
+                    </div>
+
+                    <!-- Soal 1: Pilihan Ganda -->
+                    <div id="soal-1" class="soal-item px-6 bg-white   rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <button onclick="Intruksi()"
+                                class="flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white font-semibold rounded-lg hover:bg-emerald-300 transition duration-200 shadow">
+                                <ion-icon name="information-circle-outline" class="text-xl"></ion-icon>
+                                Instruksi Pengerjaan
+                            </button>
+                        </div>
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 1</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">
+                                Tujuan utama dari penggunaan SSIM dalam pengolahan citra adalah…
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal1-a" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Mengukur ukuran file gambar</button>
+                            <button type="button" id="soal1-b" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Mengukur tingkat kemiripan antara dua gambar</button>
+                            <button type="button" id="soal1-c" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Mengukur tingkat kemiripan antara dua gambar</button>
+                            <button type="button" id="soal1-d" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menentukan resolusi gambar</button>
+                            <button type="button" id="soal1-e" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Mengubah kontras gambar</button>
+                        </div>
+
+                        <div id="feedback" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 2: Pilihan Ganda -->
+                    <div id="soal-2" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 2</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">
+                                Komponen yang dibandingkan dalam perhitungan SSIM adalah…
+                                slicing adalah...
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal2-a" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Hue, Saturation, Brightness</button>
+                            <button type="button" id="soal2-b" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                RGB, Luma, Alpha</button>
+                            <button type="button" id="soal2-c" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Luminance, Contrast, Structural</button>
+                            <button type="button" id="soal2-d" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Noise, Entropy, Pixel Depth</button>
+                            <button type="button" id="soal2-e" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Sharpness, Brightness, Darkness</button>
+                        </div>
+
+                        <div id="feedback-2" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 3: Pilihan isian -->
+                    <div id="soal-3" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 3</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded mb-4">
+                            <p class="font-semibold pb-3">
+                                Diberikan dua matriks citra grayscale (asli dan hasil steganografi) sebagai berikut:
+                            </p>
+                            <div class="flex items-start gap-4 mb-5">
+                                <span class="text-left text-base">
+                                    <div class="flex flex-row gap-8 justify-center items-start text-center">
+                                        <!-- Kanal R -->
+                                        <div>
+                                            <h2 class=" font-bold mb-2">Citra Asli (x)</h2>
+                                            <div class="grid grid-cols-2 gap-1 p-2 rounded">
+                                                <div class="p-4 bg-gray-300">180</div>
+                                                <div class="p-4 bg-gray-300">170</div>
+                                                <div class="p-4 bg-gray-300">178</div>
+                                                <div class="p-4 bg-gray-300">162</div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Kanal G -->
+                                        <div>
+                                            <h2 class=" font-bold mb-2">Citra Stego (y)</h2>
+                                            <div class="grid grid-cols-2 gap-1 p-2 rounded">
+                                                <div class="p-4 bg-gray-300">181</div>
+                                                <div class="p-4 bg-gray-300">169</div>
+                                                <div class="p-4 bg-gray-300">179</div>
+                                                <div class="p-4 bg-gray-300">161</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </span>
+                            </div>
+                            <p class="font-semibold pb-3">
+                                Hitunglah nilai variansi (Variance) dari citra asli (x) dengan aturan berikut:
+                            </p>
+                            <ul class="list-disc list-outside space-y-2 px-5">
+                                <li>Tuliskan jawaban dengan presisi tiga angka di belakang koma.</li>
+                                <li>contoh: 18,945</li>
+                            </ul>
+                        </div>
+
+                        <div class="flex justify-start">
+                            <label for="input-jawaban" class="font-semibold mr-4 self-center">Jawaban:</label>
+                            <input id="input-jawaban" type="text"
+                                class="w-64 border border-gray-400 rounded-md px-3 py-1 text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                maxlength="8" placeholder="Masukkan jawaban" />
+                        </div>
+
+                        <div class="mt-4">
+                            <button onclick="checkJawaban3()"
+                                class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                                Cek Jawaban
+                            </button>
+                            <div id="feedback-3" class="mt-4 font-semibold text-lg"></div>
+                        </div>
+                    </div>
+
+                    <!-- Soal 4: Isian -->
+                    <div id="soal-4" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 4</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded mb-4">
+                            <p class="font-semibold pb-3">
+                                Diberikan dua matriks citra grayscale (asli dan hasil steganografi) sebagai berikut:
+                            </p>
+                            <div class="flex items-start gap-4 mb-5">
+                                <span class="text-left text-base">
+                                    <div class="flex flex-row gap-8 justify-center items-start text-center">
+                                        <!-- Kanal R -->
+                                        <div>
+                                            <h2 class=" font-bold mb-2">Citra Asli (x)</h2>
+                                            <div class="grid grid-cols-2 gap-1 p-2 rounded">
+                                                <div class="p-4 bg-gray-300">180</div>
+                                                <div class="p-4 bg-gray-300">170</div>
+                                                <div class="p-4 bg-gray-300">178</div>
+                                                <div class="p-4 bg-gray-300">162</div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Kanal G -->
+                                        <div>
+                                            <h2 class=" font-bold mb-2">Citra Stego (y)</h2>
+                                            <div class="grid grid-cols-2 gap-1 p-2 rounded">
+                                                <div class="p-4 bg-gray-300">181</div>
+                                                <div class="p-4 bg-gray-300">169</div>
+                                                <div class="p-4 bg-gray-300">179</div>
+                                                <div class="p-4 bg-gray-300">161</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </span>
+                            </div>
+                            <p class="font-semibold pb-3">
+                                Hitunglah nilai kovariansi (Covariance) dari kedua citra diatas dengan aturan
+                                berikut:
+                            </p>
+                            <ul class="list-disc list-outside space-y-2 px-5">
+                                <li>Tuliskan jawaban dengan presisi tiga angka di belakang koma.</li>
+                                <li>contoh: 18,945</li>
+                            </ul>
+                        </div>
+
+                        <div class="flex justify-start">
+                            <label for="input-jawaban-2" class="font-semibold mr-4 self-center">Jawaban:</label>
+                            <input id="input-jawaban-2" type="text"
+                                class="w-64 border border-gray-400 rounded-md px-3 py-1 text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                maxlength="8" placeholder="Masukkan jawaban" />
+                        </div>
+
+                        <div class="mt-4">
+                            <button onclick="checkJawaban4()"
+                                class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                                Cek Jawaban
+                            </button>
+                            <div id="feedback-4" class="mt-4 font-semibold text-lg"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between mt-4 p-6">
+                        <button onclick="prevSoal()" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">Soal
+                            Sebelumnya</button>
+                        <button onclick="nextSoal()"
+                            class="px-4 py-2 bg-teal-500 text-white rounded hover:bg-teal-600">Soal
+                            Selanjutnya</button>
+                    </div>
+                </div>
+
+                <!-- Button Next and Back -->
+                <div class="max-w-4xl w-full mb-3 px-5 shadow-none bg-white py-4 flex justify-between items-center">
+                    <button onclick="window.location.href='/learning/chapter/6/1/{{user_id}}'"
+                        class="bg-emerald-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-emerald-200 shadow-md">
+                        Halaman Sebelumnya
+                    </button>
+                    <p class="hidden md:block md:text-base">Copyright © 2025 by StegoLearn</p>
+                    <button onclick="window.location.href='/learning/chapter/6/3/{{user_id}}'"
+                        class="bg-blue-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-blue-200 shadow-md">
+                        Halaman Selanjutnya
+                    </button>
+                </div>
+                <!-- End Button Next and Back -->
+            </div>
+            <!-- End Konten -->
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ url_for('static', filename='js/flash_hidden.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dropdown_sidebar.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/instruct_pilgan.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <script>
+        let currentSoal = 1;
+        const totalSoal = 4; // Ubah sesuai jumlah soal
+
+        // Inisialisasi status jawaban
+        const statusJawaban = Array(totalSoal + 1).fill(false); // indeks mulai dari 1
+
+
+        function showSoal(no) {
+            for (let i = 1; i <= totalSoal; i++) {
+                const el = document.getElementById(`soal-${i}`);
+                if (el) {
+                    el.classList.toggle('hidden', i !== no);
+                }
+            }
+        }
+
+        function nextSoal() {
+            if (statusJawaban[currentSoal]) {
+                if (currentSoal < totalSoal) {
+                    currentSoal++;
+                    showSoal(currentSoal);
+                }
+            } else {
+                Swal.fire({
+                    icon: 'warning',
+                    title: '⚠️ Oops!',
+                    text: '😅 Kamu harus menjawab soal ini dengan benar terlebih dahulu!',
+                    confirmButtonText: 'Mengerti 👍',
+                    confirmButtonColor: '#10B981' // emerald
+                });
+            }
+
+        }
+
+
+        function prevSoal() {
+            if (currentSoal > 1) {
+                currentSoal--;
+                showSoal(currentSoal);
+            }
+        }
+
+        // Tampilkan soal pertama saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => showSoal(currentSoal));
+    </script>
+
+    <script>
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        function checkJawaban1(el) {
+            const container = document.getElementById("feedback");
+            const jawabanBenar = "Mengukur tingkat kemiripan antara dua gambar";
+            const semuaTombol = document.querySelectorAll("#soal-1 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[1] = true; // ✅ update status soal 1 jadi benar
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[1] = false;
+            }
+        }
+
+        function checkJawaban2(el) {
+            const container = document.getElementById("feedback-2");
+            const jawabanBenar = "Luminance, Contrast, Structural";
+            const semuaTombol = document.querySelectorAll("#soal-2 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[2] = true; // ✅ update status soal 1 jadi benar
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[2] = false;
+            }
+        }
+
+        function checkJawaban3() {
+            const jawabanBenar = "67,667"; // Jawaban yang diharapkan
+
+            const input = document.getElementById("input-jawaban");
+            const feedback = document.getElementById("feedback-3");
+            const value = input.value.trim();
+
+            // Reset styling feedback
+            feedback.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (value.toLowerCase() === jawabanBenar.toLowerCase()) {
+                input.classList.remove("bg-red-100");
+                input.classList.add("bg-green-100");
+                feedback.textContent = "🥳 Yeay Jawaban Kamu Benar!";
+                feedback.classList.add("bg-green-100", "text-green-700", "p-3", "rounded");
+                statusJawaban[3] = true; // Kalau kamu pakai array statusJawaban
+
+            } else {
+                input.classList.remove("bg-green-100");
+                input.classList.add("bg-red-100");
+                feedback.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                feedback.classList.add("bg-red-100", "text-red-700", "p-3", "rounded");
+            }
+        }
+
+        function checkJawaban4() {
+            const jawabanBenar = "76,333"; // Jawaban yang diharapkan
+
+            const input = document.getElementById("input-jawaban-2");
+            const feedback = document.getElementById("feedback-4");
+            const value = input.value.trim();
+
+            // Reset styling feedback
+            feedback.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (value.toLowerCase() === jawabanBenar.toLowerCase()) {
+                input.classList.remove("bg-red-100");
+                input.classList.add("bg-green-100");
+                feedback.textContent = "🥳 Yeay Jawaban Kamu Benar!";
+                feedback.classList.add("bg-green-100", "text-green-700", "p-3", "rounded");
+                statusJawaban[4] = true; // Kalau kamu pakai array statusJawaban
+
+                // 🔄 Kirim progres ke server sebelum tampilkan alert
+                fetch('/api/progress/learning/6/activity/15/{{ user_id }}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            "X-CSRFToken": csrfToken
+                        },
+                        body: JSON.stringify({
+                            userID: '{{ user_id }}',
+                            activity: 'aktivitas15',
+                            progres: 4
+                        })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log('Progress updated:', data);
+
+                        // 🎉 Setelah sukses update, tampilkan SweetAlert
+                        Swal.fire({
+                            title: 'Selamat! 🎉',
+                            text: 'Kamu telah menyelesaikan materi ini. Silakan lanjut ke halaman berikutnya.',
+                            icon: 'success',
+                            confirmButtonText: 'Lanjut'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                window.location.href = data.next_url; // ➡️ Arahkan ke halaman selanjutnya
+                            }
+                        });
+                    })
+                    .catch(err => {
+                        console.error('Gagal update progress:', err);
+                        Swal.fire({
+                            title: 'Oops!',
+                            text: 'Gagal menyimpan progres. Coba lagi nanti.',
+                            icon: 'error'
+                        });
+                    });
+
+            } else {
+                input.classList.remove("bg-green-100");
+                input.classList.add("bg-red-100");
+                feedback.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                feedback.classList.add("bg-red-100", "text-red-700", "p-3", "rounded");
+            }
+        }
+    </script>
+</body>
+
+</html>

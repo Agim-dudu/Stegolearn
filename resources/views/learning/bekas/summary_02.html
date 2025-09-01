@@ -1,0 +1,137 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Rangkuman Bab 2</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/learning.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-white w-full overflow-scroll h-full pt-14 flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <!-- Rangkuman -->
+                <div class="w-5/6 my-5 mx-auto pt-3 bg-gradient-to-r bg-emerald-500 rounded-lg shadow-xl">
+                    <h2 class="text-xl font-bold text-white text-center mb-3">Rangkuman</h2>
+                    <div class="px-8 py-6 bg-gray-100 shadow-lg">
+                        <ul class="space-y-6 text-gray-700 text-base">
+                            <li
+                                class="hover:shadow-lg p-4 rounded-md hover:bg-green-100">
+                                <strong class="text-xl font-semibold text-emerald-600">Koordinat Cartesian dan
+                                    Matriks:</strong>
+                                <p class="mt-2 text-justify">Koordinat Cartesian terdiri dari dua sumbu: sumbu X (horizontal) dan
+                                    sumbu Y (vertikal). Titik pada sistem ini dapat dinyatakan sebagai pasangan bilangan
+                                    (x, y). Matriks adalah kumpulan elemen yang disusun dalam baris dan kolom, yang
+                                    digunakan untuk memodelkan banyak hal dalam matematika, termasuk koordinat dan citra
+                                    digital.</p>
+                                <ul class="list-inside space-y-2 mt-3">
+                                    <li><strong class="font-semibold">Koordinat Cartesian:</strong> Titik dalam sistem
+                                        koordinat ini dapat berupa pasangan bilangan (x, y), misalnya titik A pada
+                                        koordinat (5, 10).</li>
+                                    <li><strong class="font-semibold">Matriks:</strong> Matriks adalah kumpulan elemen
+                                        yang disusun dalam baris dan kolom, seperti matriks yang digunakan dalam
+                                        representasi citra.</li>
+                                </ul>
+                            </li>
+                            <li
+                                class="hover:shadow-lg p-4 rounded-md hover:bg-green-100">
+                                <strong class="text-xl font-semibold text-emerald-600">Representasi Citra:</strong>
+                                <p class="mt-2 text-justify">Citra digital direpresentasikan dalam bentuk matriks dua dimensi, di
+                                    mana setiap elemen (piksel) menggambarkan nilai intensitas yang merepresentasikan
+                                    warna atau kecerahan. Dalam citra digital, setiap piksel memiliki koordinat (x, y)
+                                    dan nilai intensitas f(x, y) yang menggambarkan nilai warna atau kecerahan piksel
+                                    tersebut.</p>
+                                <ul class="list-inside space-y-2 mt-3">
+                                    <li><strong class="font-semibold">Citra Digital:</strong> Citra yang terdiri dari
+                                        piksel-piksel yang disusun dalam matriks dua dimensi.</li>
+                                    <li><strong class="font-semibold">Koordinat dan Intensitas:</strong> Setiap piksel
+                                        memiliki koordinat (x, y) dan intensitas f(x, y) yang menunjukkan nilai warna
+                                        atau kecerahan.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- End Rangkuman -->
+
+
+                <!-- Button Next and Back -->
+                <div class="w-5/6 mx-5 shadow-none rounded-md flex justify-between">
+                    <button onclick="window.location.href='/learning/07'"
+                        class="bg-emerald-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-emerald-200 shadow-md">
+                        Kembali
+                    </button>
+                    <button onclick="window.location.href='/learning/09'"
+                        class="bg-blue-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-blue-200 shadow-md">
+                        Selanjutnya
+                    </button>
+                </div>
+                <!-- End Button Next and Back -->
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function hideFlashMessages() {
+            const flashMessages = document.getElementById('flash-messages');
+            if (flashMessages) {
+                setTimeout(() => {
+                    flashMessages.style.opacity = 0;
+                    setTimeout(() => {
+                        flashMessages.style.display = 'none';
+                    }, 600); // Match this duration with the transition duration below
+                }, 3000); // Display flash messages for 3 seconds
+            }
+        }
+
+        // Call the function to hide flash messages
+        hideFlashMessages();
+    </script>
+    <script>
+        document.querySelector('#menuToggleBtn').addEventListener('click', () => {
+            let sidebar = document.querySelector('#sidebar');
+            sidebar.classList.toggle('translate-x-[-100%]')
+            sidebar.classList.toggle('w-[0px]')
+            sidebar.classList.toggle('hidden')
+        });
+
+        function toggleMenu(element) {
+            let list = element.nextElementSibling;
+            let icon = element.querySelector('ion-icon');
+
+            list.classList.toggle('hidden');
+            list.classList.toggle('opacity-100');
+
+            if (list.classList.contains('hidden')) {
+                icon.setAttribute('name', 'chevron-down-outline');
+            } else {
+                icon.setAttribute('name', 'chevron-up-outline');
+            }
+        }
+    </script>
+</body>
+
+</html>

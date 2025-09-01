@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Rangkuman Bab 6</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/learning.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-gray-100 w-full overflow-scroll h-full flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <!-- Rangkuman -->
+                <div
+                    class="max-w-4xl w-full my-5 pt-3 mt-20 bg-gradient-to-r from-emerald-500 to-emerald-600 shadow-xl">
+                    <h2 class="text-2xl font-bold text-white text-center mb-4">Rangkuman Bab 6</h2>
+                    <div class="px-8 py-6 bg-white shadow-md text-gray-800">
+                        <ul class="space-y-4 text-base leading-relaxed">
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Kriteria Steganografi yang Baik:
+                                    </strong>
+                                    <ul class="list-disc list-inside ml-5 mt-2 space-y-1">
+                                        <li>Fidelity: Citra tetap terlihat alami setelah disisipi pesan (tidak
+                                            terdeteksi secara visual).</li>
+                                        <li>Robustness: Pesan tetap bisa diekstraksi meskipun gambar
+                                            dimanipulasi (kompresi, rotasi, cropping, dll).</li>
+                                        <li>Recovery: Data rahasia harus dapat diambil kembali secara utuh
+                                            dan valid.</li>
+                                        <li>Capacity: Kapasitas penyisipan data besar tanpa menurunkan
+                                            kualitas visual citra secara signifikan.</li>
+                                    </ul>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Structural Similarity Index Metric (SSIM):
+                                    </strong>
+                                    <ul class="list-disc list-inside ml-5 mt-2 space-y-1">
+                                        <li>Mengukur tingkat kemiripan antara dua gambar (asli vs stego)</li>
+                                        <li>Komponen Penilaian:
+                                            <ul class="list-disc list-inside ml-5 mt-2 space-y-1">
+                                                <li>Luminance (L): Perbandingan kecerahan</li>
+                                                <li>Contrast (C): Perbandingan terang-gelap</li>
+                                                <li>Structural (S): Perbandingan pola/detail</li>
+                                            </ul>
+                                        </li>
+                                        <li>Rentang Nilai: -1 sampai 1 (semakin mendekati 1, gambar semakin
+                                            mirip)</li>
+                                    </ul>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- End Rangkuman -->
+
+
+                <!-- Button Next and Back -->
+                <div class="max-w-4xl w-full mb-3 px-5 shadow-none bg-white py-4 flex justify-between items-center">
+                    <button onclick="window.location.href='/learning/chapter/6/2/{{user_id}}'"
+                        class="bg-emerald-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-emerald-200 shadow-md">
+                        Halaman Sebelumnya
+                    </button>
+                    <p class="hidden md:block md:text-base">Copyright © 2025 by StegoLearn</p>
+                    <button onclick="window.location.href='/quiz/start/6/{{user_id}}'"
+                        class="bg-blue-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-blue-200 shadow-md">
+                        Halaman Selanjutnya
+                    </button>
+                </div>
+                <!-- End Button Next and Back -->
+
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/flash_hidden.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dropdown_sidebar.js') }}"></script> 
+</body>
+
+</html>

@@ -1,0 +1,780 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Kuis Bab 6</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Tambahkan di template base.html atau file HTML utama -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+        hljs.highlightAll();
+    </script>
+
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        <div class="flex flex-col justify-between w-[450px] duration-300 bg-white shadow-lg" id="sidebar">
+            <div class="flex flex-col border-b-[2px] border-r-[2px] border-gray-400">
+                <div
+                    class="text-3xl text-center bg-gradient-to-r from-emerald-500 to-blue-500 font-bold px-8 py-3 text-transparent bg-clip-text">
+                    <a href="/" class="text-2xl text-center font-bold px-8 py-3 text-transparent bg-clip-text">
+                        Kuis Bab 6
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-6 overflow-auto h-full px-4 border-r-[2px] border-gray-400">
+                <div class="main-wrapper relative group pb-5">
+
+                    <!-- Waktu Pengerjaan -->
+                    <div
+                        class="bg-white p-2 mt-6 rounded-lg text-center border-2 border-gray-300 mb-6 overflow-hidden transform hover:scale-95 transition-transform duration-300">
+                        <div class="text-xl font-semibold">
+                            <span class="bg-white text-black px-4 py-2 rounded-md inline-block">
+                                Sisa Waktu: <span id="timer" class="text-red-600">15:00</span>
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Progres Bar -->
+                    <div class="bg-white p-4 mt-6 rounded-lg  border-2 border-gray-300 mb-6">
+                        <div class="grid grid-cols-5 gap-4">
+                            <button id="tombol-soal-1" onclick="goToSoal(1)"
+                                class="bg-white border-2 px-3 py-2 rounded-md">1</button>
+                            <button id="tombol-soal-2" onclick="goToSoal(2)"
+                                class="bg-white border-2 px-3 py-2 rounded-md">2</button>
+                            <button id="tombol-soal-3" onclick="goToSoal(3)"
+                                class="bg-white border-2 px-3 py-2 rounded-md">3</button>
+                            <button id="tombol-soal-4" onclick="goToSoal(4)"
+                                class="bg-white border-2 px-3 py-2 rounded-md">4</button>
+                            <button id="tombol-soal-5" onclick="goToSoal(5)"
+                                class="bg-white border-2 px-3 py-2 rounded-md">5</button>
+                            <button id="tombol-soal-6" onclick="goToSoal(6)"
+                                class="bg-white border-2 px-3 py-2 rounded-md">6</button>
+                            <button id="tombol-soal-7" onclick="goToSoal(7)"
+                                class="bg-white border-2 px-3 py-2 rounded-md">7</button>
+                            <button id="tombol-soal-8" onclick="goToSoal(8)"
+                                class="bg-white border-2 px-3 py-2 rounded-md">8</button>
+                            <button id="tombol-soal-9" onclick="goToSoal(9)"
+                                class="bg-white border-2 px-3 py-2 rounded-md">9</button>
+                            <button id="tombol-soal-10" onclick="goToSoal(10)"
+                                class="bg-white border-2 px-3 py-2 rounded-md">10</button>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white p-2 mt-6 rounded-lg border-2 border-gray-300 mb-6 overflow-hidden transform hover:scale-95 transition-transform duration-300">
+                        <div class="text-base font-semibold">
+                            <span class="bg-white text-black px-4 pt-2 rounded-md inline-block">
+                                Keterangan:
+                            </span>
+                        </div>
+                        <div class="text-base">
+                            <span class="bg-white text-black px-4 py-1 rounded-md inline-block">
+                                🟩 Soal Sudah dijawab
+                            </span>
+                        </div>
+                        <div class="text-base">
+                            <span class="bg-white text-black px-4 pb-2 rounded-md inline-block">
+                                ⬜️ Soal Belum dijawab
+                            </span>
+                        </div>
+                        <div class="text-base">
+                            <span class="bg-white text-black px-4 pb-2 rounded-md inline-block">
+                                🟥 Soal yang dijawab salah
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--end Sidebar -->
+
+        <div class="w-full bg-white">
+
+            <!-- Konten -->
+            <div class="bg-white w-full overflow-scroll h-full flex flex-col items-center">
+                <!-- Latihan -->
+                <div class="w-full bg-white">
+
+                    <!-- Soal 1: Pilihan Ganda -->
+                    <div id="soal-1" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="my-4 flex items-center justify-center bg-emerald-400 gap-2 rounded-sm">
+                            <span class="text-lg font-semibold text-white px-3 py-2 rounded">Soal 1 dari 10</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">
+                                yang dimaksud dengan kriteria "Fidelity" dalam steganografi citra
+                                adalah…
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal1-a" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Kemampuan untuk menyembunyikan data tanpa mempengaruhi
+                                kualitas visual citra.</button>
+                            <button type="button" id="soal1-b" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Kemampuan untuk mengenkripsi data rahasia yang disembunyikan</button>
+                            <button type="button" id="soal1-c" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Kemampuan untuk mengungkapkan data rahasia meskipun citra telah
+                                dimanipulasi</button>
+                            <button type="button" id="soal1-d" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Kemampuan citra untuk menyembunyikan data sebanyak mungkin.
+                            </button>
+                            <button type="button" id="soal1-e" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Kemampuan untuk memperbaiki kualitas citra setelah pemrosesan.</button>
+                        </div>
+                    </div>
+
+                    <!-- Soal 2: Pilihan Ganda -->
+                    <div id="soal-2" class="soal-item px-6 bg-white   rounded-lg">
+                        <div class="my-4 flex items-center justify-center bg-emerald-400 gap-2 rounded-sm">
+                            <span class="text-lg font-semibold text-white px-3 py-2 rounded">Soal 2 dari 10</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">
+                                Kriteria "Robustness" dalam steganografi memastikan bahwa pesan
+                                rahasia...
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal2-a" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Dapat disembunyikan dengan kualitas citra yang lebih tinggi</button>
+                            <button type="button" id="soal2-b" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Tidak mudah rusak meskipun citra mengalami perubahan atau
+                                manipulasi seperti pemotongan atau rotasi.</button>
+                            <button type="button" id="soal2-c" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Dapat ditemukan oleh pengamat dengan mudah.</button>
+                            <button type="button" id="soal2-d" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Tidak membutuhkan proses pengolahan citra lebih lanjut.</button>
+                            <button type="button" id="soal2-e" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Mampu mengenkripsi data dengan sangat baik.</button>
+                        </div>
+                    </div>
+
+                    <!-- Soal 3: Pilihan Ganda -->
+                    <div id="soal-3" class="soal-item px-6 bg-white   rounded-lg">
+                        <div class="my-4 flex items-center justify-center bg-emerald-400 gap-2 rounded-sm">
+                            <span class="text-lg font-semibold text-white px-3 py-2 rounded">Soal 3 dari 10</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">
+                                kriteria "Recovery" penting dalam steganografi citra karena…
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal3-a" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Agar pesan rahasia dapat diambil kembali setelah disembunyikan.</button>
+                            <button type="button" id="soal3-b" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Agar pesan rahasia tidak terlihat oleh pengamat.</button>
+                            <button type="button" id="soal3-c" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Agar data rahasia tetap tersembunyi sepanjang waktu.</button>
+                            <button type="button" id="soal3-d" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Agar citra dapat dikompresi tanpa kehilangan data.</button>
+                            <button type="button" id="soal3-e" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Agar citra tidak mengalami perubahan apapun setelah penyisipan pesan.</button>
+                        </div>
+                    </div>
+
+                    <!-- Soal 4: Pilihan Ganda -->
+                    <div id="soal-4" class="soal-item px-6 bg-white  rounded-lg">
+                        <div class="my-4 flex items-center justify-center bg-emerald-400 gap-2 rounded-sm">
+                            <span class="text-lg font-semibold text-white px-3 py-2 rounded">Soal 4 dari 10</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">
+                                yang dimaksud dengan kriteria "Capacity" dalam steganografi adalah…
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal4-a" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Jumlah data yang dapat disembunyikan tanpa merusak kualitas citra</button>
+                            <button type="button" id="soal4-b" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Kecepatan proses penyisipan data rahasia ke dalam citra.</button>
+                            <button type="button" id="soal4-c" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Kemampuan citra untuk tetap utuh setelah mengalami pengolahan.</button>
+                            <button type="button" id="soal4-d" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Kemampuan untuk mengenkripsi data rahasia dalam citra</button>
+                            <button type="button" id="soal4-e" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Kemampuan citra untuk menyimpan data dalam jumlah besar</button>
+                        </div>
+
+                        <div id="feedback-4" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 5: Pilihan Ganda -->
+                    <div id="soal-5" class="soal-item px-6 bg-white   rounded-lg">
+                        <div class="my-4 flex items-center justify-center bg-emerald-400 gap-2 rounded-sm">
+                            <span class="text-lg font-semibold text-white px-3 py-2 rounded">Soal 5 dari 10</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">
+                                Tujuan utama dari penggunaan SSIM dalam pengolahan citra adalah…
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal5-a" onclick="checkJawaban5(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Mengukur ukuran file gambar</button>
+                            <button type="button" id="soal5-b" onclick="checkJawaban5(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menghitung perbedaan warna secara global</button>
+                            <button type="button" id="soal5-c" onclick="checkJawaban5(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Mengukur tingkat kemiripan antara dua gambar</button>
+                            <button type="button" id="soal5-d" onclick="checkJawaban5(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menentukan resolusi gambar</button>
+                            <button type="button" id="soal5-e" onclick="checkJawaban5(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Mengubah kontras gambar</button>
+                        </div>
+                    </div>
+
+                    <!-- Soal 6: Pilihan Ganda -->
+                    <div id="soal-6" class="soal-item px-6 bg-white   rounded-lg">
+                        <div class="my-4 flex items-center justify-center bg-emerald-400 gap-2 rounded-sm">
+                            <span class="text-lg font-semibold text-white px-3 py-2 rounded">Soal 6 dari 10</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">
+                                Komponen yang dibandingkan dalam perhitungan SSIM adalah…
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal6-a" onclick="checkJawaban6(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Hue, Saturation, Brightness</button>
+                            <button type="button" id="soal6-b" onclick="checkJawaban6(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                RGB, Luma, Alpha</button>
+                            <button type="button" id="soal6-c" onclick="checkJawaban6(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Luminance, Contrast, Structural</button>
+                            <button type="button" id="soal6-d" onclick="checkJawaban6(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Noise, Entropy, Pixel Depth</button>
+                            <button type="button" id="soal6-e" onclick="checkJawaban6(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Sharpness, Brightness, Darkness</button>
+                        </div>
+                    </div>
+
+                    <!-- Soal 7: Pilihan Ganda -->
+                    <div id="soal-7" class="soal-item px-6 bg-white   rounded-lg">
+                        <div class="my-4 flex items-center justify-center bg-emerald-400 gap-2 rounded-sm">
+                            <span class="text-lg font-semibold text-white px-3 py-2 rounded">Soal 7 dari 10</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">
+                                Nilai maksimum dari SSIM adalah…
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal7-a" onclick="checkJawaban7(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                0</button>
+                            <button type="button" id="soal7-b" onclick="checkJawaban7(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                100</button>
+                            <button type="button" id="soal7-c" onclick="checkJawaban7(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                1</button>
+                            <button type="button" id="soal7-d" onclick="checkJawaban7(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Tak hingga</button>
+                            <button type="button" id="soal7-e" onclick="checkJawaban7(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                -1</button>
+                        </div>
+                    </div>
+
+                    <!-- Soal 8: Pilihan Ganda -->
+                    <div id="soal-8" class="soal-item px-6 bg-white   rounded-lg">
+                        <div class="my-4 flex items-center justify-center bg-emerald-400 gap-2 rounded-sm">
+                            <span class="text-lg font-semibold text-white px-3 py-2 rounded">Soal 8 dari 10</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">
+                                yang terjadi jika nilai SSIM mendekati 0 adalah…
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal8-a" onclick="checkJawaban8(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Gambar semakin tajam</button>
+                            <button type="button" id="soal8-b" onclick="checkJawaban8(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Gambar semakin mirip</button>
+                            <button type="button" id="soal8-c" onclick="checkJawaban8(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Gambar sangat berbeda</button>
+                            <button type="button" id="soal8-d" onclick="checkJawaban8(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Gambar kehilangan resolusi</button>
+                            <button type="button" id="soal8-e" onclick="checkJawaban8(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Gambar menjadi lebih terang</button>
+                        </div>
+                    </div>
+
+                    <!-- Soal 9: Pilihan Ganda -->
+                    <div id="soal-9" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="my-4 flex items-center justify-center bg-emerald-400 gap-2 rounded-sm">
+                            <span class="text-lg font-semibold text-white px-3 py-2 rounded">Soal 9 dari 10</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded mb-4">
+                            <p class="font-semibold pb-3">
+                                Diberikan dua matriks citra grayscale (asli dan hasil steganografi)
+                                sebagai berikut:
+                            </p>
+                            <div class="flex flex-col md:flex-row gap-8 justify-start text-center pb-3">
+                                <!-- Kanal R -->
+                                <div>
+                                    <h2 class="font-bold mb-2">Citra Asli (x)</h2>
+                                    <div class="grid grid-cols-2 gap-1 bg-gray-100 p-2 rounded">
+                                        <div class="p-2 bg-gray-200">180</div>
+                                        <div class="p-2 bg-gray-200">170</div>
+                                        <div class="p-2 bg-gray-200">178</div>
+                                        <div class="p-2 bg-gray-200">162</div>
+                                    </div>
+                                </div>
+
+                                <!-- Kanal G -->
+                                <div>
+                                    <h2 class=" font-bold mb-2">Citra Stego (y)</h2>
+                                    <div class="grid grid-cols-2 gap-1 bg-gray-100 p-2 rounded">
+                                        <div class="p-2 bg-gray-200">181</div>
+                                        <div class="p-2 bg-gray-200">169</div>
+                                        <div class="p-2 bg-gray-200">179</div>
+                                        <div class="p-2 bg-gray-200">161</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="font-semibold">
+                                Nilai variansi (Variance) yang tepat dari citra asli (x) di atas adalah...
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal9-a" onclick="checkJawaban9(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">66,667
+                            </button>
+                            <button type="button" id="soal9-b" onclick="checkJawaban9(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                65,667
+                            </button>
+                            <button type="button" id="soal9-c" onclick="checkJawaban9(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                67,667
+                            </button>
+                            <button type="button" id="soal9-d" onclick="checkJawaban9(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                68,667
+                            </button>
+                            <button type="button" id="soal9-e" onclick="checkJawaban9(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                69,667
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Soal 10: Pilihan Ganda -->
+                    <div id="soal-10" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="my-4 flex items-center justify-center bg-emerald-400 gap-2 rounded-sm">
+                            <span class="text-lg font-semibold text-white px-3 py-2 rounded">Soal 10 dari 10</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded mb-4">
+                            <p class="font-semibold pb-3">
+                                Diberikan dua matriks citra grayscale (asli dan hasil steganografi)
+                                sebagai berikut:
+                            </p>
+                            <div class="flex flex-col md:flex-row gap-8 justify-start text-center pb-3">
+                                <!-- Kanal R -->
+                                <div>
+                                    <h2 class="font-bold mb-2">Citra Asli (x)</h2>
+                                    <div class="grid grid-cols-2 gap-1 bg-gray-100 p-2 rounded">
+                                        <div class="p-2 bg-gray-200">180</div>
+                                        <div class="p-2 bg-gray-200">170</div>
+                                        <div class="p-2 bg-gray-200">178</div>
+                                        <div class="p-2 bg-gray-200">162</div>
+                                    </div>
+                                </div>
+
+                                <!-- Kanal G -->
+                                <div>
+                                    <h2 class=" font-bold mb-2">Citra Stego (y)</h2>
+                                    <div class="grid grid-cols-2 gap-1 bg-gray-100 p-2 rounded">
+                                        <div class="p-2 bg-gray-200">181</div>
+                                        <div class="p-2 bg-gray-200">169</div>
+                                        <div class="p-2 bg-gray-200">179</div>
+                                        <div class="p-2 bg-gray-200">161</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="font-semibold">
+                                Nilai kovariansi (Covariance) yang tepat dari kedua citra di atas adalah...
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal10-a" onclick="checkJawaban10(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">75,333
+                            </button>
+                            <button type="button" id="soal10-b" onclick="checkJawaban10(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                76,333
+                            </button>
+                            <button type="button" id="soal10-c" onclick="checkJawaban10(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                77,333
+                            </button>
+                            <button type="button" id="soal10-d" onclick="checkJawaban10(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                79,333
+                            </button>
+                            <button type="button" id="soal10-e" onclick="checkJawaban10(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                79,333
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between mt-4 p-6">
+                        <button onclick="prevSoal()" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">Soal
+                            Sebelumnya</button>
+                        <button id="btn-next" class="px-4 py-2 bg-teal-500 text-white rounded hover:bg-emerald-600">Soal
+                            Selanjutnya</button>
+                    </div>
+
+                </div>
+            </div>
+            <!-- End Konten -->
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        let currentSoal = 1;
+        const totalSoal = 10;
+
+        const kunciJawaban = {
+            1: "soal1-a",
+            2: "soal2-b",
+            3: "soal3-a",
+            4: "soal4-a",
+            5: "soal5-c",
+            6: "soal6-c",
+            7: "soal7-c",
+            8: "soal8-c",
+            9: "soal9-c",
+            10: "soal10-b"
+        };
+
+        const jawabanUser = {};
+
+        function showSoal(no) {
+            for (let i = 1; i <= totalSoal; i++) {
+                const el = document.getElementById(`soal-${i}`);
+                if (el) el.classList.toggle('hidden', i !== no);
+            }
+
+            updateTombolNavigasi();
+        }
+
+        function goToSoal(no) {
+            currentSoal = no;
+            showSoal(currentSoal);
+        }
+
+        function nextSoal() {
+            if (currentSoal < totalSoal) {
+                currentSoal++;
+                showSoal(currentSoal);
+            }
+        }
+
+        function prevSoal() {
+            if (currentSoal > 1) {
+                currentSoal--;
+                showSoal(currentSoal);
+            }
+        }
+
+        function updateTombolNavigasi() {
+            const btnNext = document.getElementById("btn-next");
+            if (currentSoal === totalSoal) {
+                btnNext.textContent = "Kirim Jawaban";
+                btnNext.onclick = () => cekHasil(false);
+            } else {
+                btnNext.textContent = "Soal Selanjutnya";
+                btnNext.onclick = nextSoal;
+            }
+        }
+
+        function checkJawaban1(el) {
+            jawabanUser[1] = el.id;
+            tandaiTombol(1);
+            highlightJawaban(el);
+        }
+
+        function checkJawaban2(el) {
+            jawabanUser[2] = el.id;
+            tandaiTombol(2);
+            highlightJawaban(el);
+        }
+
+        function checkJawaban3(el) {
+            jawabanUser[3] = el.id;
+            tandaiTombol(3);
+            highlightJawaban(el);
+        }
+
+        function checkJawaban4(el) {
+            jawabanUser[4] = el.id;
+            tandaiTombol(4);
+            highlightJawaban(el);
+        }
+
+        function checkJawaban5(el) {
+            jawabanUser[5] = el.id;
+            tandaiTombol(5);
+            highlightJawaban(el);
+        }
+
+        function checkJawaban6(el) {
+            jawabanUser[6] = el.id;
+            tandaiTombol(6);
+            highlightJawaban(el);
+        }
+
+        function checkJawaban7(el) {
+            jawabanUser[7] = el.id;
+            tandaiTombol(7);
+            highlightJawaban(el);
+        }
+
+        function checkJawaban8(el) {
+            jawabanUser[8] = el.id;
+            tandaiTombol(8);
+            highlightJawaban(el);
+        }
+
+        function checkJawaban9(el) {
+            jawabanUser[9] = el.id;
+            tandaiTombol(9);
+            highlightJawaban(el);
+        }
+
+        function checkJawaban10(el) {
+            jawabanUser[10] = el.id;
+            tandaiTombol(10);
+            highlightJawaban(el);
+        }
+
+        function highlightJawaban(selectedBtn) {
+            const parent = selectedBtn.parentElement;
+            Array.from(parent.children).forEach(btn => btn.classList.remove('bg-green-200'));
+            selectedBtn.classList.add('bg-green-200');
+        }
+
+        function tandaiTombol(no, isCorrect = null) {
+            const tombol = document.getElementById(`tombol-soal-${no}`);
+            if (tombol) {
+                tombol.classList.remove('bg-white', 'bg-green-300', 'bg-red-300');
+                if (isCorrect === true) {
+                    tombol.classList.add('bg-green-300');
+                } else if (isCorrect === false) {
+                    tombol.classList.add('bg-red-300');
+                } else {
+                    tombol.classList.add('bg-green-300'); // default saat menjawab
+                }
+            }
+        }
+
+        function tandaiJawabanBenarSalah(no, userAnswer, kunci) {
+            const options = document.querySelectorAll(`#soal-${no} button`);
+            options.forEach(btn => {
+                btn.classList.remove('bg-red-200', 'border-2', 'border-red-500');
+            });
+
+            // Jika jawaban salah, tandai merah
+            if (userAnswer !== kunci) {
+                const salahBtn = document.getElementById(userAnswer);
+                if (salahBtn) {
+                    salahBtn.classList.add('bg-red-200', 'border-2', 'border-red-500');
+                }
+            }
+        }
+
+        function cekHasil(force = false) {
+            if (!force) {
+                for (let i = 1; i <= totalSoal; i++) {
+                    if (!jawabanUser[i] || typeof jawabanUser[i] !== "string" || jawabanUser[i].trim() === "") {
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Belum Semua Soal Dijawab',
+                            text: `Silakan jawab soal nomor ${i} terlebih dahulu.`,
+                        });
+                        return;
+                    }
+                }
+            }
+
+            let benar = 0,
+                salah = 0;
+            for (let i = 1; i <= totalSoal; i++) {
+                const benarJawab = jawabanUser[i] === kunciJawaban[i];
+                if (benarJawab) {
+                    benar++;
+                } else {
+                    salah++;
+                }
+                tandaiTombol(i, benarJawab); // ini bagian penting
+                tandaiJawabanBenarSalah(i, jawabanUser[i], kunciJawaban[i]); // 👈 ini bagian penting
+            }
+
+
+            const totalBenar = benar;
+            const totalSalah = salah;
+            const score = Math.round((totalBenar / totalSoal) * 100);
+            const csrfToken = "{{ csrf_token() }}";
+            const user_kkm = parseInt("{{ user_kkm }}"); // Pastikan ini integer
+
+            fetch('/api/learning/6/quiz/6/{{ user_id }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrfToken
+                    },
+                    body: JSON.stringify({
+                        userID: '{{ user_id }}',
+                        chapter: '6',
+                        score_type: 'quiz',
+                        total_benar: totalBenar,
+                        total_salah: totalSalah,
+                        score: score
+                    })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    const lulus = score >= user_kkm;
+                    const htmlContent = `
+            <div class="p-3 bg-white rounded-xl shadow-md space-y-4 text-gray-800">
+                <div>
+                    <p class="text-lg font-semibold">
+                        Nilai:
+                        <span class="text-2xl font-bold ${lulus ? 'text-green-600' : 'text-red-600'}">${score}</span>
+                    </p>
+                </div>
+
+                <div class="space-y-1 text-lg">
+                    <p>
+                        Jawaban Benar:
+                        <span class="font-medium text-green-600">${totalBenar}</span>
+                    </p>
+                    <p>
+                        Jawaban Salah:
+                        <span class="font-medium text-red-600">${totalSalah}</span>
+                    </p>
+                </div>
+
+                <div class="mt-4 p-4 rounded-lg flex items-center gap-2 ${lulus ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                    <p class="font-medium">
+                        ${lulus
+                            ? 'Selamat! Kamu bisa melanjutkan ke materi berikutnya.'
+                            : 'Maaf, kamu belum memenuhi nilai minimal. Silakan ulangi kuis ini.'}
+                    </p>
+                </div>
+            </div>
+        `;
+
+                    Swal.fire({
+                        icon: lulus ? 'success' : 'error',
+                        title: 'Kuis Selesai!',
+                        html: htmlContent,
+                        confirmButtonText: 'Lanjut',
+                        customClass: {
+                            confirmButton: 'bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded focus:outline-none',
+                            popup: 'rounded-lg shadow-lg',
+                            title: 'text-xl font-bold',
+                        },
+                        buttonsStyling: false,
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.href = data.next_url;
+                        }
+                    });
+                })
+                .catch(err => {
+                    console.error('Gagal update progress:', err);
+                    alert("Gagal menyimpan progres, coba lagi nanti.");
+                });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => showSoal(currentSoal));
+    </script>
+
+
+    <script>
+        const timerElement = document.getElementById('timer');
+        let totalSeconds = 20 * 60;
+
+        const timerInterval = setInterval(() => {
+            let minutes = Math.floor(totalSeconds / 60);
+            let seconds = totalSeconds % 60;
+            timerElement.textContent =
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+            if (totalSeconds <= 0) {
+                clearInterval(timerInterval);
+
+                Swal.fire({
+                    position: "center",
+                    icon: "error",
+                    title: "Waktu Pengerjaan Kuis Berakhir!",
+                    text: "Jawaban akan dikirim secara otomatis.",
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+
+                setTimeout(() => {
+                    cekHasil(true);
+                }, 2000);
+
+            }
+
+            totalSeconds--;
+        }, 1000);
+    </script>
+
+
+</body>
+
+</html>

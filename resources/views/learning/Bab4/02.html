@@ -1,0 +1,562 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Materi 10</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/learning.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-gray-100 w-full overflow-scroll h-full flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <!-- Materi  -->
+                <div class="max-w-4xl  mb-5 mt-20 bg-white shadow-lg">
+                    <!-- Judul Bab -->
+                    <div class="bg-emerald-500 px-6 py-4 text-center">
+                        <h2 class="text-2xl font-bold text-white">Image Steganografi</h2>
+                    </div>
+
+                    <!-- Tujuan Pembelajaran -->
+                    <div class="px-6 py-5">
+                        <h3 class="text-2xl font-semibold text-emerald-500 mb-3">Tujuan Pembelajaran</h3>
+                        <div class="border-4 border-dashed border-emerald-300 rounded-md p-5 bg-gray-100">
+                            <ul class="list-disc list-inside space-y-3 text-gray-800">
+                                <li class="flex items-center">
+                                    <span class="mr-2 text-orange-500">✅</span>
+                                    Memahami konsep image steganografi.
+                                </li>
+                                <li class="flex items-center">
+                                    <span class="mr-2 text-orange-500">✅</span>
+                                    Menjelaskan perbedaan antara metode ranah spasial dan
+                                    ranah transformasi dalam steganografi.
+
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Pengantar Materi -->
+                    <div class="px-6 py-4 border-t border-gray-300 space-y-4 text-justify">
+                        <p class="text-justify">
+                            Dalam konteks digital, salah satu bentuk steganografi yang paling
+                            populer adalah image steganography atau steganografi citra, yaitu
+                            proses menyembunyikan informasi rahasia ke dalam file gambar digital
+                            tanpa menimbulkan kecurigaan atau perubahan visual yang mencolok.
+                        </p>
+                        <div class="flex flex-col items-center">
+                            <img src="{{ url_for('static', filename='img/10.png') }}"
+                                alt="Proses Penyisipan pesan rahasia ke dalam Citra digital." class="w-2/3">
+                            <p class="text-sm text-gray-800 mt-2"><b>Gambar 10</b> Proses Penyisipan pesan rahasia ke
+                                dalam Citra digital.
+                            </p>
+                        </div>
+                        <p class="text-justify">
+                            Teknik ini memungkinkan komunikasi rahasia yang aman di era
+                            digital yang penuh dengan ancaman terhadap privasi dan keamanan
+                            data. Seiring berkembangnya teknologi komunikasi dan multimedia,
+                            kebutuhan akan keamanan informasi yang tersembunyi semakin
+                            penting, terutama untuk menjaga privasi, melindungi hak cipta, serta
+                            mendukung kebutuhan penyimpanan informasi rahasia dalam
+                            berbagai bidang, seperti militer, kedokteran, perbankan, hingga dunia
+                            akademik. Gambar digital menjadi media yang ideal untuk steganografi
+                            karena ukuran file-nya besar dan memiliki banyak redundansi data,
+                            sehingga dapat digunakan untuk menyisipkan informasi tanpa
+                            mengganggu kualitas visual gambar tersebut. Secara umum, teknik
+                            steganografi pada gambar dapat dibagi ke dalam dua kategori utama
+                            berdasarkan domain penyisipannya, yaitu:
+                        </p>
+                        <div class="mx-4 text-justify">
+                            <ul class="list-decimal space-y-3">
+                                <li>
+                                    <b>Metode Domain Spasial</b>
+                                    <p class="text-justify mt-2">Ada banyak versi steganografi spasial, semuanya secara
+                                        langsung
+                                        mengubah beberapa bit dalam nilai piksel gambar untuk
+                                        60
+                                        menyembunyikan data. Steganografi berbasis Least Significant Bit (LSB)
+                                        adalah salah satu teknik paling sederhana yang menyembunyikan
+                                        pesan rahasia di bit-bit LSB nilai piksel tanpa menghasilkan distorsi yang
+                                        terlihat secara kasat mata. Perubahan pada nilai LSB umumnya tidak
+                                        dapat dilihat oleh mata manusia.</p>
+                                    <p class="text-justify pt-2 font-bold">Teknik domain spasial secara umum
+                                        diklasifikasikan menjadi:</p>
+                                    <ul class="list-decimal space-y-3 px-4 pt-3">
+                                        <li>Least Significant Bit (LSB)</li>
+                                        <li>Pixel Value Differencing (PVD)</li>
+                                        <li>Metode Penyisipan Data Berbasis Tepi (Edges Based Data
+                                            Embedding Method/EBE)
+                                        </li>
+                                        <li>Metode Penyisipan Piksel Acak (Random Pixel Embedding/RPE)</li>
+                                        <li>Metode Pemetaan Piksel ke Data Tersembunyi</li>
+                                        <li>Metode Pelabelan atau Konektivitas</li>
+                                        <li>Metode Berdasarkan Intensitas Piksel</li>
+                                        <li>Metode Berdasarkan Tekstur</li>
+                                        <li>Metode Pergeseran Histogram</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <b>Teknik Domain Transformasi</b>
+                                    <p class="text-justify mt-2">Ini adalah cara yang lebih kompleks untuk
+                                        menyembunyikan
+                                        informasi dalam sebuah gambar. Berbagai algoritma dan transformasi
+                                        digunakan pada gambar untuk menyisipkan informasi di dalamnya.
+                                        Penyisipan data di domain frekuensi sinyal jauh lebih kuat dibandingkan
+                                        prinsip penyisipan di domain waktu. Sebagian besar sistem steganografi
+                                        yang kuat saat ini beroperasi dalam domain transformasi
+                                    </p>
+                                    <p class="text-justify mt-2">Ini adalah cara yang lebih kompleks untuk
+                                        menyembunyikan
+                                        informasi dalam sebuah gambar. Berbagai algoritma dan transformasi
+                                        digunakan pada gambar untuk menyisipkan informasi di dalamnya.
+                                        Penyisipan data di domain frekuensi sinyal jauh lebih kuat dibandingkan
+                                        prinsip penyisipan di domain waktu. Sebagian besar sistem steganografi
+                                        yang kuat saat ini beroperasi dalam domain transformasi
+                                    </p>
+                                    <p class="text-justify mt-2">Teknik domain transformasi memiliki keunggulan
+                                        dibandingkan
+                                        teknik domain spasial karena menyembunyikan informasi di area
+                                        gambar yang kurang terpengaruh oleh kompresi, pemangkasan, dan
+                                        pemrosesan gambar. Beberapa teknik domain transformasi bahkan tidak tergantung
+                                        pada format gambar dan dapat bertahan terhadap konversi format
+                                        baik lossless maupun lossy
+                                    </p>
+                                    <p class="text-justify pt-2 font-bold">Teknik domain transformasi secara umum
+                                        diklasifikasikan menjadi:
+                                    </p>
+                                    <ul class="list-decimal space-y-3 px-4 pt-3">
+                                        <li>Teknik Transformasi Fourier Diskrit (Discrete Fourier Transform/DFT)</li>
+                                        <li>Teknik Transformasi Kosinus Diskrit (Discrete Cosine Transform/DCT)
+                                        </li>
+                                        <li>Teknik Transformasi Wavelet Diskrit (Discrete Wavelet Transform/DWT)
+                                        </li>
+                                        <li>Metode Lossless atau Reversible (DCT)
+                                        </li>
+                                        <li>Penyisipan pada Bit Koefisien</li>
+                                    </ul>
+
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Latihan -->
+                <div class="max-w-4xl w-full bg-white shadow-lg my-5">
+                    <!-- Header -->
+                    <div class="px-5 py-2 bg-emerald-500 mb-5">
+                        <h2 class="text-xl font-semibold text-white">Aktivitas 10</h2>
+                    </div>
+
+                    <!-- Soal 1: Pilihan Ganda -->
+                    <div id="soal-1" class="soal-item px-6 bg-white   rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <button onclick="Intruksi()"
+                                class="flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white font-semibold rounded-lg hover:bg-emerald-300 transition duration-200 shadow">
+                                <ion-icon name="information-circle-outline" class="text-xl"></ion-icon>
+                                Instruksi Pengerjaan
+                            </button>
+                        </div>
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 1</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">
+                                Kelemahan utama dari teknik steganografi pada domain spasial jika dibandingkan dengan
+                                domain transformasi adalah...
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal1-a" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Terlalu rumit untuk dipahami oleh pengguna awam</button>
+                            <button type="button" id="soal1-b" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Tidak dapat digunakan pada file gambar digital</button>
+                            <button type="button" id="soal1-c" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Rentan terhadap serangan kompresi dan perubahan format file</button>
+                            <button type="button" id="soal1-d" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menyembunyikan informasi dalam histogram piksel</button>
+                            <button type="button" id="soal1-e" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Tidak dapat menyimpan data dalam jumlah besar</button>
+                        </div>
+
+                        <div id="feedback" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 2: Pilihan Ganda -->
+                    <div id="soal-2" class="soal-item px-6 bg-white   rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 2</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">
+                                Dalam praktik steganografi digital, gambar digital sering dipilih sebagai media
+                                penyisipan pesan rahasia dibandingkan dengan teks atau audio karena...
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal2-a" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Karena gambar memiliki ukuran file paling kecil.</button>
+                            <button type="button" id="soal2-b" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Karena gambar mudah diubah formatnya tanpa kehilangan data.</button>
+                            <button type="button" id="soal2-c" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Karena gambar memiliki banyak redundansi data yang memungkinkan penyisipan tanpa
+                                mengganggu visual.</button>
+                            <button type="button" id="soal2-d" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Karena gambar tidak bisa dikompresi.</button>
+                            <button type="button" id="soal2-e" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Karena gambar lebih mudah disisipkan watermark.</button>
+                        </div>
+
+                        <div id="feedback-2" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 3: Pilihan Ganda -->
+                    <div id="soal-3" class="soal-item px-6 bg-white   rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 3</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">
+                                Pernyataan berikut yang paling tepat menggambarkan perbedaan utama antara teknik domain
+                                spasial dan transformasi dalam image steganografi adalah…
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal3-a" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Domain spasial bekerja pada bagian metadata gambar, sedangkan transformasi bekerja pada
+                                watermark</button>
+                            <button type="button" id="soal3-b" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Teknik domain spasial menyisipkan informasi langsung ke dalam piksel, sedangkan
+                                transformasi bekerja pada domain frekuensi gambar</button>
+                            <button type="button" id="soal3-c" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Transformasi hanya digunakan pada gambar hitam putih, sedangkan spasial digunakan pada
+                                gambar berwarna</button>
+                            <button type="button" id="soal3-d" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Teknik spasial hanya berlaku pada format gambar .png</button>
+                            <button type="button" id="soal3-e" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Domain transformasi menyisipkan pesan di luar file gambar</button>
+                        </div>
+
+                        <div id="feedback-3" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 4: Pilihan Ganda -->
+                    <div id="soal-4" class="soal-item px-6 bg-white  rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 4</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">
+                                Jika ingin menyisipkan data rahasia berdasarkan kontras antar piksel dalam gambar,
+                                teknik yang paling relevan untuk digunakan adalah...
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal4-a" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                DWT</button>
+                            <button type="button" id="soal4-b" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                DCT</button>
+                            <button type="button" id="soal4-c" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                PVD</button>
+                            <button type="button" id="soal4-d" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                LSB</button>
+                            <button type="button" id="soal4-e" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Histogram Equalization</button>
+                        </div>
+
+                        <div id="feedback-4" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <div class="flex justify-between mt-4 p-6">
+                        <button onclick="prevSoal()" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">Soal
+                            Sebelumnya</button>
+                        <button onclick="nextSoal()"
+                            class="px-4 py-2 bg-teal-500 text-white rounded hover:bg-teal-600">Soal
+                            Selanjutnya</button>
+                    </div>
+
+                </div>
+
+                <!-- Button Next and Back -->
+                <div class="max-w-4xl w-full mb-3 px-5 shadow-none bg-white py-4 flex justify-between items-center">
+                    <button onclick="window.location.href='/learning/chapter/4/1/{{user_id}}'"
+                        class="bg-emerald-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-emerald-200 shadow-md">
+                        Halaman Sebelumnya
+                    </button>
+                    <p class="hidden md:block md:text-base">Copyright © 2025 by StegoLearn</p>
+                    <button onclick="window.location.href='/learning/chapter/4/3/{{user_id}}'"
+                        class="bg-blue-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-blue-200 shadow-md">
+                        Halaman Selanjutnya
+                    </button>
+                </div>
+                <!-- End Button Next and Back -->
+            </div>
+            <!-- End Konten -->
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ url_for('static', filename='js/flash_hidden.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dropdown_sidebar.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/instruct_pilgan.js') }}"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <script>
+        let currentSoal = 1;
+        const totalSoal = 4; // Ubah sesuai jumlah soal
+
+        // Inisialisasi status jawaban
+        const statusJawaban = Array(totalSoal + 1).fill(false); // indeks mulai dari 1
+
+
+        function showSoal(no) {
+            for (let i = 1; i <= totalSoal; i++) {
+                const el = document.getElementById(`soal-${i}`);
+                if (el) {
+                    el.classList.toggle('hidden', i !== no);
+                }
+            }
+        }
+
+        function nextSoal() {
+            if (statusJawaban[currentSoal]) {
+                if (currentSoal < totalSoal) {
+                    currentSoal++;
+                    showSoal(currentSoal);
+                }
+            } else {
+                Swal.fire({
+                    icon: 'warning',
+                    title: '⚠️ Oops!',
+                    text: '😅 Kamu harus menjawab soal ini dengan benar terlebih dahulu!',
+                    confirmButtonText: 'Mengerti 👍',
+                    confirmButtonColor: '#10B981' // emerald
+                });
+            }
+
+        }
+
+
+        function prevSoal() {
+            if (currentSoal > 1) {
+                currentSoal--;
+                showSoal(currentSoal);
+            }
+        }
+
+        // Tampilkan soal pertama saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => showSoal(currentSoal));
+    </script>
+
+    <script>
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        function checkJawaban1(el) {
+            const container = document.getElementById("feedback");
+            const jawabanBenar =
+                "Rentan terhadap serangan kompresi dan perubahan format file";
+            const semuaTombol = document.querySelectorAll("#soal-1 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[1] = true; // ✅ update status soal 1 jadi benar
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[1] = false;
+            }
+        }
+
+        function checkJawaban2(el) {
+            const container = document.getElementById("feedback-2");
+            const jawabanBenar =
+                "Karena gambar memiliki banyak redundansi data yang memungkinkan penyisipan tanpa mengganggu visual.";
+            const semuaTombol = document.querySelectorAll("#soal-2 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[2] = true; // ✅ update status soal 1 jadi benar
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[2] = false;
+            }
+        }
+
+        function checkJawaban3(el) {
+            const container = document.getElementById("feedback-3");
+            const jawabanBenar =
+                "Teknik domain spasial menyisipkan informasi langsung ke dalam piksel, sedangkan transformasi bekerja pada domain frekuensi gambar";
+            const semuaTombol = document.querySelectorAll("#soal-3 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[3] = true; // ✅ update status soal 1 jadi benar
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[3] = false;
+            }
+        }
+
+        function checkJawaban4(el) {
+            const container = document.getElementById("feedback-4");
+            const jawabanBenar = "PVD";
+            const semuaTombol = document.querySelectorAll("#soal-4 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[4] = true; // ✅ update status soal 1 jadi benar
+
+                // 🔄 Kirim progres ke server sebelum tampilkan alert
+                fetch('/api/progress/learning/4/activity/10/{{ user_id }}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            "X-CSRFToken": csrfToken
+                        },
+                        body: JSON.stringify({
+                            userID: '{{ user_id }}',
+                            activity: 'aktivitas10',
+                            progres: 4
+                        })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log('Progress updated:', data);
+
+                        // 🎉 Setelah sukses update, tampilkan SweetAlert
+                        Swal.fire({
+                            title: 'Selamat! 🎉',
+                            text: 'Kamu telah menyelesaikan materi ini. Silakan lanjut ke halaman berikutnya.',
+                            icon: 'success',
+                            confirmButtonText: 'Lanjut'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                window.location.href = data.next_url; // ➡️ Arahkan ke halaman selanjutnya
+                            }
+                        });
+                    })
+                    .catch(err => {
+                        console.error('Gagal update progress:', err);
+                        Swal.fire({
+                            title: 'Oops!',
+                            text: 'Gagal menyimpan progres. Coba lagi nanti.',
+                            icon: 'error'
+                        });
+                    });
+
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[4] = false;
+            }
+        }
+    </script>
+</body>
+
+</html>

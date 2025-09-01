@@ -1,0 +1,368 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Materi 07</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/learning.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-white w-full overflow-scroll h-full pt-14 flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <!-- Mater Bab3 02 -->
+                <div class="w-5/6 my-5 mx-5 bg-gray-100 rounded-md shadow-lg">
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-lg font-semibold text-white">B. Citra Keabuan <i>(Citra Grayscale)</i>
+                        </h2>
+                    </div>
+                    <p class="py-5 px-5 text-justify">Citra grayscale adalah citra yang hanya memiliki 1 buah kanal
+                        sehingga yang ditampilkan hanyalah nilai intensitas atau dikenal juga dengan istilah derajat
+                        keabuan. Karena jenis citra ini hanya memiliki 1 kanal saja, maka citra grayscale memiliki
+                        tempat penyimpanan yang lebih hemat. Jenis citra ini disebut juga sebagai 8-bit image karena
+                        untuk setiap nilai pikselnya memerlukan penyimpanan sebesar 8-bit. Foto hitam putih maupun
+                        gambar yang ditampilkan oleh televisi hitam putih sebenarnya menggunakan citra grayscale, bukan
+                        dalam warna hitam dan putih. Namun di kalangan masyarakat istilah foto hitam putih maupun
+                        televisi hitam putih sudah terbiasa digunakan dalam kehidupan sehari-hari. Gambar menunjukkan
+                        citra grayscale dilihat dari dekat dengan beberapa nilai intensitas piksel.
+                    </p>
+                    <div class="flex flex-col items-center">
+                        <img src="{{ url_for('static', filename='img/13.png') }}" alt="RGB Matrix" class="h-80">
+                        <p class="text-sm text-gray-800 mt-2"><b>Gambar 12</b> Citra grayscale dengan nilai piksel antara 0
+                            sampai dengan 255.</p>
+                    </div>
+                    <p class="py-5 px-5 text-justify">Secara teori ada beberapa cara dalam mengonversi citra berwarna
+                        RGB ke dalam citra grayscale. Cara yang paling mudah adalah dengan meratakan semua nilai piksel
+                        RGB sesuai dengan persamaan berikut.</p>
+                    <p class="pb-5 px-5 text-center text-2xl">\( y = \frac{1}{3}(R + G + B) \)
+                    </p>
+                    <p class="pb-5 px-5 text-justify">Namun hasil konversi yang diberikan dengan menggunakan
+                        persamaan tersebut tidak terlalu bagus. Untuk mendapatkan hasil konversi yang lebih baik,
+                        persamaan di bawah ini dapat digunakan.
+                    </p>
+                    <p class="pb-5 px-5 text-center text-2xl">\( y=0.299R+0.587G+0.144B \)
+                    </p>
+                </div>
+                <!--End Mater Bab3 02 -->
+
+                <!-- Percobaan -->
+                <div class="w-5/6 mx-auto bg-gray-100 rounded-md shadow-lg my-5">
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Percobaan</h2>
+                    </div>
+                    <div class="flex flex-col gap-4 p-5 items-center">
+                        <!-- Div kiri untuk upload gambar -->
+                        <div class="w-8/12 bg-white rounded-md shadow-md items-center">
+                            <div class="mb-4 bg-gray-300">
+                                <h3 class="text-lg text-center p-2 font-semibold">Upload Gambar</h3>
+                            </div>
+                            <div class="flex flex-col items-center mb-4">
+                                <img src="{{ url_for('static', filename='img/15.png') }}" alt="RGB Matrix" class="h-20">
+                                <p class="text-base text-center text-black mt-2">Cobalah Masukkan Gambar Grayscale
+                                    dengan <br>
+                                    maksimal ukuran 50 x 50 piksel dan lihatlah hasilnya</p>
+                            </div>
+                            <input type="file" id="fileInput" name="image" accept=".jpg, .jpeg, .png" class="hidden">
+                            <div class="pb-3 flex justify-center">
+                                <button id="uploadButton"
+                                    class="flex items-center p-3 bg-green-500 text-white rounded hover:bg-green-300">
+                                    <ion-icon name="cloud-upload" class="mr-2"></ion-icon> Upload
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Div kanan untuk output -->
+                        <div id="output" class="w-full bg-white rounded-md shadow-md hidden">
+                            <div class="mb-4 bg-gray-300">
+                                <h3 class="text-lg text-center p-2 font-semibold">Output Matrik</h3>
+                            </div>
+                            <div
+                                class="border m-3 border-gray-300 rounded-md h-max flex items-center justify-center bg-gray-50 p-3">
+                                <!-- Div untuk menampilkan MathJax -->
+                                <div id="outputMatrix" class="text-gray-800 text-sm text-center w-full">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Penjelasan -->
+                    <div id="explanation" class="w-full bg-white rounded-md shadow-md hidden h-max">
+                        <div class="mb-4 bg-gray-300">
+                            <h3 class="text-lg text-center p-2 font-semibold">Penjelasan</h3>
+                        </div>
+                        <div
+                            class="border m-3 border-gray-300 rounded-md flex items-center justify-center bg-gray-50 p-3">
+                            <!-- Div untuk menampilkan MathJax -->
+                            <div class="text-gray-800 text-sm text-justify w-full">
+                                <p class="text-gray-700 text-sm">
+                                    Dari hasil output yang ditampilkan, kita dapat mengetahui bahwa citra yang Anda
+                                    unggah
+                                    direpresentasikan dalam bentuk matriks yang terdiri dari nilai intensitas keabuan.
+                                    Setiap
+                                    elemen dalam
+                                    matriks ini menggambarkan tingkat kecerahan pada setiap piksel citra grayscale, di
+                                    mana
+                                    nilai 0
+                                    merepresentasikan warna hitam dan nilai 255 merepresentasikan warna putih.
+                                </p>
+                                <p class="text-gray-700 text-sm mt-2">
+                                    Dengan memanfaatkan data ini, kita dapat lebih memahami bagaimana sebuah citra
+                                    grayscale
+                                    disimpan dan dimanipulasi oleh sistem komputer. Misalnya, nilai intensitas tinggi
+                                    akan
+                                    menghasilkan
+                                    piksel yang tampak lebih terang, sementara nilai rendah akan menghasilkan piksel
+                                    yang lebih
+                                    gelap.
+                                </p>
+                                <p class="text-gray-700 text-sm mt-2">
+                                    Contoh ini menunjukkan pentingnya representasi matriks dalam berbagai aplikasi
+                                    seperti
+                                    pengolahan citra, deteksi tepi, dan analisis visual lainnya.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Percobaan -->
+
+                <!-- Latihan -->
+                <div class="w-5/6 mx-auto bg-white rounded-lg shadow-lg my-5">
+                    <!-- Header -->
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Latihan</h2>
+                    </div>
+
+                    <form action="{{ url_for('learning_11') }}" method="post" class="divide-y divide-gray-300">
+                        <!-- Soal 1 -->
+                        <div class="py-6 px-6">
+                            <h3
+                                class="text-lg font-medium text-gray-800 {{  soal1_status }} bg-gray-200 p-3 rounded">
+                                Yang dimaksud dengan citra grayscale adalah...
+                            </h3>
+                            <div class="mt-4 space-y-3">
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="A" class="mr-2"
+                                        {% if user_answer == 'A' %}checked{% endif %}>
+                                    Citra yang memiliki tiga kanal
+                                    warna: merah, hijau, dan biru.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="B" class="mr-2"
+                                        {% if user_answer == 'B' %}checked{% endif %}>
+                                    Citra yang hanya memiliki satu
+                                    kanal, menampilkan nilai intensitas piksel.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="C" class="mr-2"
+                                        {% if user_answer == 'C' %}checked{% endif %}>
+                                    Citra dengan warna hitam putih
+                                    tanpa gradasi.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="D" class="mr-2"
+                                        {% if user_answer == 'D' %}checked{% endif %}>
+                                    Citra yang menggunakan
+                                    penyimpanan lebih besar dari citra RGB.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="E" class="mr-2"
+                                        {% if user_answer == 'E' %}checked{% endif %}>
+                                    Citra dengan warna berdasarkan
+                                    nilai saturasi dan hue.
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Soal 2 -->
+                        <div class="py-6 px-6">
+                            <h3
+                                class="text-lg font-medium text-gray-800 {{  soal2_status }} bg-gray-200 p-3 rounded">
+                                Citra grayscale lebih hemat tempat penyimpanan dibandingkan citra RGB karena...
+                            </h3>
+                            <div class="mt-4 space-y-3">
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="A" class="mr-2"
+                                        {% if user_answer == 'A' %}checked{% endif %}>
+                                    Karena hanya membutuhkan 1
+                                    kanal dengan penyimpanan 8-bit per piksel.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="B" class="mr-2"
+                                        {% if user_answer == 'B' %}checked{% endif %}>
+                                    Karena menggunakan tiga kanal
+                                    warna dengan intensitas rendah.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="C" class="mr-2"
+                                        {% if user_answer == 'C' %}checked{% endif %}>
+                                    Karena tidak memiliki warna
+                                    selain hitam dan putih.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="D" class="mr-2"
+                                        {% if user_answer == 'D' %}checked{% endif %}>
+                                    Karena pikselnya lebih sedikit
+                                    dibandingkan citra berwarna.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="E" class="mr-2"
+                                        {% if user_answer == 'E' %}checked{% endif %}>
+                                    Karena hanya menyimpan warna
+                                    dominan pada setiap piksel.
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Validasi -->
+                        <div class="py-6 px-6 text-center">
+                            <button type="submit"
+                                class="px-6 py-2 bg-gradient-to-r from-blue-500 to-indigo-500 text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:from-blue-600 hover:to-indigo-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2">Cek
+                                Jawaban</button>
+                        </div>
+                    </form>
+                </div>
+                <!-- End Latihan -->
+
+                <!-- Button Next and Back -->
+                <div class="w-5/6 mx-5 mb-3 shadow-none rounded-md flex justify-between">
+                    <button onclick="window.location.href='/learning/10'"
+                        class="bg-emerald-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-emerald-200 shadow-md">
+                        Kembali
+                    </button>
+                    <button onclick="window.location.href='/learning/12'"
+                        class="bg-blue-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-blue-200 shadow-md">
+                        Selanjutnya
+                    </button>
+                </div>
+                <!-- End Button Next and Back -->
+            </div>
+            <!-- End Konten -->
+        </div>
+    </div>
+
+    <script>
+        function hideFlashMessages() {
+            const flashMessages = document.getElementById('flash-messages');
+            if (flashMessages) {
+                setTimeout(() => {
+                    flashMessages.style.opacity = 0;
+                    setTimeout(() => {
+                        flashMessages.style.display = 'none';
+                    }, 600); // Match this duration with the transition duration below
+                }, 3000); // Display flash messages for 3 seconds
+            }
+        }
+
+        // Call the function to hide flash messages
+        hideFlashMessages();
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const uploadButton = document.getElementById("uploadButton");
+            const fileInput = document.getElementById("fileInput");
+            const outputDiv = document.getElementById("outputMatrix");
+            const outputDiv2 = document.getElementById("output");
+            const explanationDiv = document.getElementById("explanation");
+
+            uploadButton.addEventListener("click", () => {
+                fileInput.click();
+            });
+
+            fileInput.addEventListener("change", async () => {
+                const file = fileInput.files[0];
+                if (file) {
+                    const formData = new FormData();
+                    formData.append("image", file);
+
+                    try {
+                        const response = await fetch("/upload/learning/11", {
+                            method: "POST",
+                            body: formData
+                        });
+
+                        const data = await response.json();
+
+                        if (data.pixels) {
+                            // Format pixel matrix as LaTeX
+                            const matrix = data.pixels.map(row =>
+                                row.map(pixel => `\\text{${pixel}}`).join(' & ')
+                            ).join(' \\\\ ');
+
+                            const latex = `\\begin{bmatrix} ${matrix} \\end{bmatrix}`;
+
+                            // Adjust font size for better readability
+                            outputDiv.style.fontSize = '0.45rem';
+
+                            // Display the matrix using MathJax
+                            outputDiv.innerHTML = latex;
+                            MathJax.typeset(); // Render MathJax
+
+                            // Show explanation
+                            outputDiv2.classList.remove("hidden");
+                            explanationDiv.classList.remove("hidden");
+                            MathJax.typeset(); // Render MathJax in explanation
+                        } else {
+                            outputDiv.style.fontSize = '1rem';
+                            outputDiv.innerHTML =
+                                `<span class="text-gray-400">Gagal memuat matriks (gambar terlalu besar).</span>`;
+                            explanationDiv.classList.add("hidden");
+                        }
+                    } catch (error) {
+                        outputDiv.innerHTML =
+                            `<span class="text-gray-400">Terjadi kesalahan: ${error.message}</span>`;
+                        explanationDiv.classList.add("hidden");
+                    }
+                }
+            });
+        });
+    </script>
+
+
+    <script>
+        document.querySelector('#menuToggleBtn').addEventListener('click', () => {
+            let sidebar = document.querySelector('#sidebar');
+            sidebar.classList.toggle('translate-x-[-100%]')
+            sidebar.classList.toggle('w-[0px]')
+            sidebar.classList.toggle('hidden')
+        });
+
+        function toggleMenu(element) {
+            let list = element.nextElementSibling;
+            let icon = element.querySelector('ion-icon');
+
+            list.classList.toggle('hidden');
+            list.classList.toggle('opacity-100');
+
+            if (list.classList.contains('hidden')) {
+                icon.setAttribute('name', 'chevron-down-outline');
+            } else {
+                icon.setAttribute('name', 'chevron-up-outline');
+            }
+        }
+    </script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+
+</html>

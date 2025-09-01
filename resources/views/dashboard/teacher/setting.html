@@ -1,0 +1,183 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Guru</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/teacher_dashboard.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <div class="main-content bg-gray-100 w-full overflow-scroll h-full flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <div class="max-w-3xl mx-auto mt-20 p-8 bg-white rounded-xl shadow-lg border border-gray-200">
+                    <h1 class="text-3xl font-semibold text-gray-800 mb-6">Pengaturan Akun</h1>
+
+                    <!-- Form Update -->
+                    <form method="POST" action="{{ url_for('dashboard_teacher_setting', user_id=current_user.id) }}"
+                        class="space-y-6">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <!-- Full Name -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-gray-700">Nama Lengkap</label>
+                            <input type="text" name="full_name" value="{{user.full_name}}"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                required>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-gray-700">NIM</label>
+                            <input type="nim" name="nim" value="{{user.nim_nip}}"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                required>
+                        </div>
+
+                        <!-- Username -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-gray-700">Email</label>
+                            <input type="email" name="email" value="{{user.email}}"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                required>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-gray-700">Password Baru</label>
+                            <input type="password" name="password"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                required>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-gray-700">Konfirmasi Password</label>
+                            <input type="password" name="confirm_password"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                required>
+                        </div>
+
+                        <!-- Save Changes Button -->
+                        <div class="flex justify-between mt-8">
+                            <button type="submit"
+                                class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white py-2 px-6 rounded-md transition-colors duration-300">Simpan
+                                Perubahan</button>
+                        </div>
+                    </form>
+
+                    <hr class="my-6 border-t border-gray-300">
+
+                    <!-- Delete Account Section -->
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Hapus Akun</h2>
+                    <p class="text-gray-600 mb-6">Perlu diingat bahwa penghapusan akun tidak dapat
+                        dibatalkan dan semua data terkait akun akan hilang.</p>
+
+                    <!-- Delete Account Form -->
+                    <form method="POST" action="/delete_akun/{{ user.id }}" id="delete-account-form" class="mt-6">
+                        <!-- CSRF Token -->
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <!-- Delete Button -->
+                        <button type="submit"
+                            class="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white py-2 px-6 rounded-md transition-colors duration-300">
+                            Hapus Akun
+                        </button>
+                    </form>
+
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+
+    <!-- SweetAlert2 Script -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // SweetAlert konfirmasi sebelum penghapusan akun
+        document.getElementById('delete-account-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // Mencegah form langsung dikirim
+    
+            // SweetAlert2 Konfirmasi
+            Swal.fire({
+                title: 'Apakah Anda yakin?',
+                text: 'Akun Anda akan dihapus secara permanen!',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, hapus akun!',
+                cancelButtonText: 'Batal',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Kirim form jika pengguna mengonfirmasi
+                    this.submit();
+                }
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Event listener untuk filter dan pencarian
+            const filterElements = ['#filter-kelas', '#filter-tipe', '#filter-bab', '#sort-nilai',
+                '#search-nama'
+            ];
+
+            filterElements.forEach(id => {
+                const element = document.querySelector(id);
+                element.addEventListener('change', updateUrlParams);
+            });
+
+            function updateUrlParams() {
+                let params = new URLSearchParams();
+
+                // Ambil nilai dari masing-masing elemen filter
+                const kelas = document.querySelector('#filter-kelas').value;
+                const tipe = document.querySelector('#filter-tipe').value;
+                const bab = document.querySelector('#filter-bab').value;
+                const urut = document.querySelector('#sort-nilai').value;
+                const searchNama = document.querySelector('#search-nama').value;
+
+                // Tambahkan parameter ke URL
+                if (kelas) params.append('kelas', kelas);
+                if (tipe) params.append('tipe', tipe);
+                if (bab) params.append('bab', bab);
+                if (urut) params.append('urut', urut);
+                if (searchNama) params.append('nama', searchNama);
+
+                // Ubah URL tanpa reload
+                const newUrl = window.location.pathname + '?' + params.toString();
+                window.history.pushState({
+                    path: newUrl
+                }, '', newUrl);
+                window.location.reload(); // reload page dengan parameter baru
+            }
+        });
+    </script>
+
+    <script src="{{ url_for('static', filename='js/flash_hidden.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dropdown_sidebar.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,515 @@
+{% if current_user.is_authenticated %}
+<!-- Sidebar -->
+<div class="flex flex-col justify-between w-[450px] duration-300 bg-white shadow-lg" id="sidebar">
+    <div class="flex flex-col border-b-[2px] border-r-[2px] border-gray-400">
+        <div
+            class="text-3xl text-center bg-gradient-to-r from-emerald-500 to-blue-500 font-bold px-8 py-3 text-transparent bg-clip-text">
+            <a href="/"
+                class="text-3xl text-center bg-gradient-to-r from-emerald-500 to-blue-500 font-bold px-8 py-3 text-transparent bg-clip-text">
+                StegoLearn
+            </a>
+        </div>
+    </div>
+
+    <div class="flex flex-col gap-6 overflow-auto h-full px-4 border-r-[2px] border-gray-400">
+        <div class="main-wrapper relative group pb-5">
+
+            <!-- Progres Bar -->
+            <div
+                class="bg-white p-4 mt-6 rounded-lg  border-2 border-gray-300 mb-6 overflow-hidden transform hover:scale-95 transition-transform duration-300">
+                <p class="text-gray-600">Progres Belajarmu: <strong>{{ current_user.progres }}%</strong></p>
+                <div class="w-full bg-gray-200 rounded-full h-2.5 mt-2">
+                    <div class="bg-emerald-500 h-2.5 rounded-full transition-all duration-1000 ease-out"
+                        style="width: {{ current_user.progres }}%">
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="main-wrapper relative group">
+                <span onclick="toggleMenu(this)"
+                    class="border-2 border-gray-300 py-2 px-3 flex justify-between cursor-pointer shadow-sm hover:shadow-md transition duration-300 ease-in-out mb-2 bg-white hover:bg-gray-100 rounded-lg">
+                    Pendahuluan
+                    <ion-icon name="chevron-down-outline"></ion-icon>
+                </span>
+                <ul
+                    class="dropdown-menu text-gray-700 bg-white w-full mt-2
+                            {% if request.path in [
+                                '/learning/chapter/1/1/' ~ current_user.id|string,
+                                '/learning/chapter/1/2/' ~ current_user.id|string,
+                                '/learning/chapter/1/3/' ~ current_user.id|string,
+                                '/quiz/start/1/' ~ current_user.id|string
+                            ] %}
+                            {% else %} hidden {% endif %}">
+                    <li class="pb-1">
+                        <a href="/learning/chapter/1/1/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/learning/chapter/1/1/' ~ current_user.id|string or request.path == '/start_learning/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">Pengenalan
+                            Steganografi
+                        </a>
+
+                    </li>
+                    <li class="pb-1">
+                        <a href="/learning/chapter/1/2/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/learning/chapter/1/2/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Perbedaan Steganografi vs Kriptografi</span>
+                                {% if current_user.progres < 6 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                    <li class="pb-1">
+                        <a href="/learning/chapter/1/3/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/learning/chapter/1/3/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Rangkuman</span>
+                                {% if current_user.progres < 9 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                    <li class="pb-1">
+                        <a href="/quiz/start/1/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/quiz/start/1/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Kuis 1</span>
+                                {% if current_user.progres < 12 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="main-wrapper relative group">
+                <span onclick="toggleMenu(this)"
+                    class="border-2 border-gray-300 py-2 px-3 flex justify-between cursor-pointer shadow-sm hover:shadow-md transition duration-300 ease-in-out my-2 bg-white hover:bg-gray-100 rounded-lg">
+                    Pengantar Citra Digital
+                    <ion-icon name="chevron-down-outline"></ion-icon>
+                </span>
+                <ul class="dropdown-menu text-gray-700 bg-white w-full mt-2
+                            {% if request.path in [
+                                '/learning/chapter/2/1/' ~ current_user.id|string,
+                                '/learning/chapter/2/2/' ~ current_user.id|string,
+                                '/learning/chapter/2/3/' ~ current_user.id|string,
+                                '/learning/chapter/2/4/' ~ current_user.id|string,
+                                '/quiz/start/2/' ~ current_user.id|string
+                            ] %}
+                            {% else %} hidden {% endif %}">
+                    <li class="pb-1">
+                        <a href="/learning/chapter/2/1/{{ user_id }}" class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+                                {% if request.path == '/learning/chapter/2/1/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm
+                                {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200 text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Pengertian Citra Digital</span>
+                                {% if current_user.progres < 16 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+
+                    <li class="pb-1">
+                        <a href="/learning/chapter/2/2/{{ user_id }}" class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+                                {% if request.path == '/learning/chapter/2/2/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm
+                                {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200 text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Jenis Citra</span>
+                                {% if current_user.progres < 20 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+
+                    <li class="pb-1">
+                        <a href="/learning/chapter/2/3/{{ user_id }}" class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+           {% if request.path == '/learning/chapter/2/3/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm
+           {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200 text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Konversi Citra dengan Python</span>
+                                {% if current_user.progres < 24 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+
+                    <li class="pb-1">
+                        <a href="/learning/chapter/2/4/{{ user_id }}" class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+           {% if request.path == '/learning/chapter/2/4/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm
+           {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200 text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Rangkuman</span>
+                                {% if current_user.progres < 26 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+
+                    <li class="pb-1">
+                        <a href="/quiz/start/2/{{ user_id }}" class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+           {% if request.path == '/quiz/start/2/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm
+           {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200 text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Kuis 2</span>
+                                {% if current_user.progres < 28 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+
+            <div class="main-wrapper relative group">
+                <span onclick="toggleMenu(this)"
+                    class="border-2 border-gray-300 py-2 px-3 flex justify-between cursor-pointer shadow-sm hover:shadow-md transition duration-300 ease-in-out my-2 bg-white hover:bg-gray-100 rounded-lg">
+                    Bit-Plane dalam Gambar Digital
+                    <ion-icon name="chevron-down-outline"></ion-icon>
+                </span>
+                <ul
+                    class="dropdown-menu text-gray-700 bg-white w-full mt-2
+                            {% if request.path in [
+                                '/learning/chapter/3/1/' ~ current_user.id|string,
+                                '/learning/chapter/3/2/' ~ current_user.id|string,
+                                '/learning/chapter/3/3/' ~ current_user.id|string,
+                                '/learning/chapter/3/4/' ~ current_user.id|string,
+                                '/quiz/start/3/' ~ current_user.id|string
+                            ] %}
+                            {% else %} hidden {% endif %}">
+                    <li class="pb-1">
+                        <a href="/learning/chapter/3/1/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/learning/chapter/3/1/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Konversi Bilangan</span>
+                                {% if current_user.progres < 30 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+
+                    <li class="pb-1">
+                        <a href="/learning/chapter/3/2/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/learning/chapter/3/2/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+
+                            <div class="flex justify-between items-center w-full">
+                                <span>Bit-Plane Slicing pada Citra Grayscale</span>
+                                {% if current_user.progres < 34 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+
+                    <li class="pb-1">
+                        <a href="/learning/chapter/3/3/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/learning/chapter/3/3/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+
+                            <div class="flex justify-between items-center w-full">
+                                <span>Bit-Plane Slicing Dengan Python</span>
+                                {% if current_user.progres < 38 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                    <li class="pb-1">
+                        <a href="/learning/chapter/3/4/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/learning/chapter/3/4/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Rangkuman</span>
+                                {% if current_user.progres < 40 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li class="pb-1">
+
+                    <li class="pb-1">
+                        <a href="/quiz/start/3/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/quiz/start/3/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Kuis 3</span>
+                                {% if current_user.progres < 42 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="main-wrapper relative group">
+                <span onclick="toggleMenu(this)"
+                    class="border-2 border-gray-300 py-2 px-3 flex justify-between cursor-pointer shadow-sm hover:shadow-md transition duration-300 ease-in-out my-2 bg-white hover:bg-gray-100 rounded-lg">
+                    Steganografi Pada Gambar Digital
+                    <ion-icon name="chevron-down-outline"></ion-icon>
+                </span>
+                <ul
+                    class="dropdown-menu text-gray-700 bg-white w-full mt-2
+                            {% if request.path in [
+                                '/learning/chapter/4/1/' ~ current_user.id|string,
+                                '/learning/chapter/4/2/' ~ current_user.id|string,
+                                '/learning/chapter/4/3/' ~ current_user.id|string,
+                                '/learning/chapter/4/4/' ~ current_user.id|string,
+                                '/quiz/start/4/' ~ current_user.id|string
+                            ] %}
+                            {% else %} hidden {% endif %}">
+                    <li class="pb-1">
+                        <a href="/learning/chapter/4/1/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/learning/chapter/4/1/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Steganografi Digital</span>
+                                {% if current_user.progres < 46 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                    <li class="pb-1">
+                        <a href="/learning/chapter/4/2/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/learning/chapter/4/2/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Image Steganografi</span>
+                                {% if current_user.progres < 48 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                    <li class="pb-1">
+                        <a href="/learning/chapter/4/3/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/learning/chapter/4/3/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Metode Least Significant Bit (LSB)</span>
+                                {% if current_user.progres < 52 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                    <li class="pb-1">
+                        <a href="/learning/chapter/4/4/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/learning/chapter/4/4/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Rangkuman</span>
+                                {% if current_user.progres < 56 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                    <li class="pb-1">
+                        <a href="/quiz/start/4/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/quiz/start/4/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Kuis 4</span>
+                                {% if current_user.progres < 58 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="main-wrapper relative group">
+                <span onclick="toggleMenu(this)"
+                    class="border-2 border-gray-300 py-2 px-3 flex justify-between cursor-pointer shadow-sm hover:shadow-md transition duration-300 ease-in-out my-2 bg-white hover:bg-gray-100 rounded-lg">
+                    Teknik Penyisipan LSB
+                    <ion-icon name="chevron-down-outline"></ion-icon>
+                </span>
+                <ul
+                    class="dropdown-menu text-gray-700 bg-white w-full mt-2
+                            {% if request.path in [
+                                '/learning/chapter/5/1/' ~ current_user.id|string,
+                                '/learning/chapter/5/2/' ~ current_user.id|string,
+                                '/learning/chapter/5/3/' ~ current_user.id|string,
+                                '/quiz/start/5/' ~ current_user.id|string
+                            ] %}
+                            {% else %} hidden {% endif %}">
+                    <li class="pb-1">
+                        <a href="/learning/chapter/5/1/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/learning/chapter/5/1/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>LSB Squential</span>
+                                {% if current_user.progres < 60 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                    <li class="pb-1">
+                        <a href="/learning/chapter/5/2/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/learning/chapter/5/2/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>LSB
+                                    Knight Tour</span>
+                                {% if current_user.progres < 64 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                    <li class="pb-1">
+                        <a href="/learning/chapter/5/3/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/learning/chapter/5/3/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Rangkuman</span>
+                                {% if current_user.progres < 68 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                    <li class="pb-1">
+                        <a href="/quiz/start/5/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/quiz/start/5/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Kuis 5</span>
+                                {% if current_user.progres < 70 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="main-wrapper relative group">
+                <span onclick="toggleMenu(this)"
+                    class="border-2 border-gray-300 py-2 px-3 flex justify-between cursor-pointer shadow-sm hover:shadow-md transition duration-300 ease-in-out my-2 bg-white hover:bg-gray-100 rounded-lg">
+                    Evaluasi Hasil Steganografi
+                    <ion-icon name="chevron-down-outline"></ion-icon>
+                </span>
+                <ul
+                    class="dropdown-menu text-gray-700 bg-white w-full mt-2
+                            {% if request.path in [
+                                '/learning/chapter/6/1/' ~ current_user.id|string,
+                                '/learning/chapter/6/2/' ~ current_user.id|string,
+                                '/learning/chapter/6/3/' ~ current_user.id|string,
+                                '/quiz/start/6/' ~ current_user.id|string
+                            ] %}
+                            {% else %} hidden {% endif %}">
+                    <li class="pb-1">
+                        <a href="/learning/chapter/6/1/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/learning/chapter/6/1/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Kriteria Stegano yang baik</span>
+                                {% if current_user.progres < 76 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                    <li class="pb-1">
+                        <a href="/learning/chapter/6/2/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/learning/chapter/6/2/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Structural
+                                    Similarity Index Metric (SSIM)</span>
+                                {% if current_user.progres < 80 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                    <li class="pb-1">
+                        <a href="/learning/chapter/6/3/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/learning/chapter/6/3/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Rangkuman</span>
+                                {% if current_user.progres < 82 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                    <li class="pb-1">
+                        <a href="/quiz/start/6/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/quiz/start/6/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Kuis
+                                    6</span>
+                                {% if current_user.progres < 84 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="main-wrapper relative group">
+                <span onclick="toggleMenu(this)"
+                    class="border-2 border-gray-300 py-2 px-3 flex justify-between cursor-pointer shadow-sm hover:shadow-md transition duration-300 ease-in-out my-2 bg-white hover:bg-gray-100 rounded-lg">
+                    Penutup
+                    <ion-icon name="chevron-down-outline"></ion-icon>
+                </span>
+                <ul
+                    class="dropdown-menu text-gray-700 bg-white w-full mt-2
+                            {% if request.path in [
+                                '/learning/summary/final/' ~ current_user.id|string,
+                                '/learning/start/final/' ~ current_user.id|string,
+                            ] %}
+                            {% else %} hidden {% endif %}">
+                    <li class="pb-1">
+                        <a href="/learning/summary/final/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/learning/summary/final/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Rangkuman Materi</span>
+                                {% if current_user.progres < 90 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                    <li class="pb-1">
+                        <a href="/quiz/start/final/{{user_id}}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/learning/start/final/' ~ current_user.id|string %} bg-emerald-500 text-white text-sm {% else %} hover:bg-emerald-500 hover:text-white text-sm bg-gray-200  text-gray-700 {% endif %}">
+                            <div class="flex justify-between items-center w-full">
+                                <span>Ujian Akhir</span>
+                                {% if current_user.progres < 96 %}
+                                <span>🔒</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end Sidebar -->
+{% endif %}

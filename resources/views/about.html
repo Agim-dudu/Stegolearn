@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="bg-gradient-to-r from-emerald-400 to-blue-500 flex flex-col h-screen overflow-hidden">
+
+  <!-- Navbar -->
+  <nav class="py-4 px-20 bg-white shadow-lg md:flex md:items-center md:justify-between">
+    <div class="flex justify-between items-center w-full">
+      <!-- Logo di kiri -->
+      <span class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-blue-500">
+        StegoLearn
+      </span>
+
+      <!-- Menu button untuk mobile -->
+      <span class="text-3xl cursor-pointer mx-2 md:hidden block">
+        <ion-icon name="menu" onclick="Menu(this)"></ion-icon>
+      </span>
+    </div>
+
+    <!-- List menu di tengah dan tombol di kanan -->
+    <ul
+      class="md:flex md:items-center md:justify-center z-50 md:static absolute bg-white w-full left-0 md:w-auto md:py-0 py-4 md:pl-0 pl-7 md:opacity-100 opacity-0 top-[-400px] transition-all ease-in duration-300">
+      <li class="mx-4 my-6 md:my-0">
+        <a href="/"
+          class="text-lg font-semibold transition duration-300 {% if request.path == '/' %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+          Beranda
+        </a>
+      </li>
+      <li class="mx-4 my-6 md:my-0">
+        <a href="/list_bab"
+          class="text-lg font-semibold transition duration-300 {% if request.path == '/list_bab' %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+          Materi
+        </a>
+      </li>
+      {% if current_user.is_authenticated %}
+      <li class="mx-4 my-6 md:my-0">
+        <a href="/editor/{{ current_user.id }}"
+          class="text-lg font-semibold transition duration-300 {% if request.path.startswith('/editor') %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+          Editor
+        </a>
+      </li>
+      {% else %}
+      <li class="mx-4 my-6 md:my-0">
+        <a href="/editor"
+          class="text-lg font-semibold transition duration-300 {% if request.path.startswith('/editor') %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+          Editor
+        </a>
+      </li>
+      {% endif %}
+      <li class="mx-4 my-6 md:my-0">
+        <a href="/about"
+          class="text-lg font-semibold transition duration-300 {% if request.path == '/about' %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+          Tentang
+        </a>
+      </li>
+      <li class="mx-4 my-6 md:my-0">
+        <a href="/petunjuk"
+          class="text-lg font-semibold transition duration-300 {% if request.path == '/petunjuk' %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+          Petunjuk
+        </a>
+      </li>
+
+
+      <!-- Conditionally display login/logout button -->
+      <li class=" md:pl-10 md:my-0 ml-auto">
+        {% if current_user.is_authenticated %}
+        {% if current_user.role == 1 %}
+        <div class="flex gap-4">
+          <button onclick="window.location.href='/dashboard_teacher/{{ current_user.id }}'"
+            class="bg-blue-400 text-white font-semibold duration-300 px-4 py-2 hover:bg-blue-300 rounded-sm shadow-lg transform hover:scale-105">
+            Dashboard
+          </button>
+          <button onclick="window.location.href='/logout'"
+            class="bg-red-500 text-white font-semibold duration-300 px-4 py-2 hover:bg-red-300 rounded-sm shadow-lg transform hover:scale-105">
+            Keluar
+          </button>
+        </div>
+        {% elif current_user.role == 0 %}
+        <div class="flex gap-4">
+          <button onclick="window.location.href='/dashboard_student/{{ current_user.id }}'"
+            class="bg-blue-400 text-white font-semibold duration-300 px-4 py-2 hover:bg-blue-300 rounded-sm shadow-lg transform hover:scale-105">
+            Dashboard
+          </button>
+          <button onclick="window.location.href='/logout'"
+            class="bg-red-500 text-white font-semibold duration-300 px-4 py-2 hover:bg-red-300 rounded-sm shadow-lg transform hover:scale-105">
+            Keluar
+          </button>
+        </div>
+        {% elif current_user.role == 2 %}
+        <div class="flex gap-4">
+          <button onclick="window.location.href='/dashboard_admin/{{ current_user.id }}'"
+            class="bg-blue-400 text-white font-semibold duration-300 px-4 py-2 hover:bg-blue-300 rounded-sm shadow-lg transform hover:scale-105">
+            Dashboard
+          </button>
+          <button onclick="window.location.href='/logout'"
+            class="bg-red-500 text-white font-semibold duration-300 px-4 py-2 hover:bg-red-300 rounded-sm shadow-lg transform hover:scale-105">
+            Keluar
+          </button>
+        </div>
+        {% endif %}
+        {% else %}
+        <button onclick="window.location.href='/login'"
+          class="bg-emerald-500 text-white font-semibold duration-300 px-6 py-2 mx-4 hover:bg-emerald-300 rounded-sm shadow-lg transform hover:scale-105">
+          Masuk
+        </button>
+        {% endif %}
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Konten utama -->
+  <main class="overflow-y-auto p-4">
+    <div class="flex-grow flex items-center justify-center px-4 py-5 md:px-20">
+      <div class="grid grid-cols-1 gap-6 md:gap-8 w-full max-w-6xl p-6 rounded-lg">
+        <div>
+          <div class="bg-white shadow-lg rounded-lg transform hover:scale-105 transition-transform duration-300">
+            <div class="p-4 flex items-center bg-gradient-to-r from-emerald-500 to-blue-500 text-white">
+              <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16" class="me-3"
+                height="24" width="24" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2zm8.93 4.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM8 5.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z">
+                </path>
+              </svg>
+              <div class="text-xl font-semibold">INFORMASI MEDIA</div>
+            </div>
+            <div class="p-5">
+              <p class="mb-4 text-center">Media pembelajaran ini dikembangkan sebagai syarat kelulusan program S-1
+                Pendidikan Komputer dengan judul:</p>
+              <p class="font-semibold text-lg text-center">PENGEMBANGAN MEDIA PEMBELAJARAN INTERAKTIF BERBASIS WEB PADA
+                MATERI IMAGE STEGANOGRAFI DENGAN METODE TUTORIAL</p>
+              <div class="mt-5">
+                <table class="w-full text-left">
+                  <tbody>
+                    <tr>
+                      <td class="py-2 font-semibold">Nama</td>
+                      <td class="py-2">: M. Gymnastiar</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 font-semibold">Email</td>
+                      <td class="py-2">: <a href="2110131210004@mhs.ulm.ac.id"
+                          class="text-blue-500">2110131210004@mhs.ulm.ac.id</a></td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 font-semibold">Dosen Pembimbing 1</td>
+                      <td class="py-2">: Dr. Harja Santana Purba, M.Kom</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 font-semibold">Dosen Pembimbing 2</td>
+                      <td class="py-2">: Novan Alkaf Bahraini Saputra, S.Kom, M.T</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 font-semibold">Program Studi</td>
+                      <td class="py-2">: S-1 Pendidikan Komputer</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 font-semibold">Fakultas</td>
+                      <td class="py-2">: Fakultas Keguruan dan Ilmu Pendidikan (FKIP)</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 font-semibold">Instansi</td>
+                      <td class="py-2">: Universitas Lambung Mangkurat</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="bg-white shadow-lg rounded-lg transform hover:scale-105 transition-transform duration-300">
+            <div class="p-4 flex items-center bg-gradient-to-r from-emerald-500 to-blue-500 text-white">
+              <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16" class="me-3"
+                height="24" width="24" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M8 0a8 8 0 1 0 8 8A8 8 0 0 0 8 0zM4.293 7.293a1 1 0 0 1 1.414 0L8 8.586l2.293-2.293a1 1 0 0 1 1.414 1.414l-2.293 2.293L8 12.586 5.707 10.293a1 1 0 0 1 0-1.414z">
+                </path>
+              </svg>
+              <div class="text-xl font-semibold">VISI MISI</div>
+            </div>
+            <div class="p-5">
+              <h2 class="text-lg font-semibold mb-2">Visi:</h2>
+              <p class="mb-4">Menjadi lembaga pendidikan yang unggul dalam pengembangan teknologi dan media pembelajaran
+                berbasis web.</p>
+              <h2 class="text-lg font-semibold mb-2">Misi:</h2>
+              <ul class="list-disc pl-5">
+                <li>Mengembangkan dan menyajikan media pembelajaran interaktif berbasis web yang berkualitas.</li>
+                <li>Mendukung proses pembelajaran dengan teknologi yang inovatif dan efektif.</li>
+                <li>Memberikan kontribusi yang signifikan dalam bidang pendidikan melalui pengembangan teknologi.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="fixed bottom-0 w-full h-50 py-2 bg-white shadow-inner">
+    <div class="text-center text-gray-700">
+      <p>&copy; 2024 StegoLearn. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function Menu(e) {
+      let list = document.querySelector('ul');
+      e.name === 'menu' ? (e.name = "close", list.classList.add('top-[70px]'), list.classList.add('opacity-100')) : (e
+        .name = "menu", list.classList.remove('top-[70px]'), list.classList.remove('opacity-100'));
+    }
+  </script>
+</body>
+
+</html>

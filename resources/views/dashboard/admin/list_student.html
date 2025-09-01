@@ -1,0 +1,198 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <script src="{{ url_for('static', filename='js/flash_hidden.js') }}"></script>
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/admin_dashboard.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <div class="main-content bg-white w-full overflow-scroll h-full flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <div class="max-w-6xl w-full mx-auto mt-20 px-6">
+                    <div
+                    class="mb-6 p-4 bg-white shadow-lg rounded-lg flex flex-wrap items-center justify-between gap-4">
+
+                        <!-- Filter & Sort -->
+                        <div class="flex gap-3 flex-wrap items-center">
+                            <label for="sort-by" class="text-sm font-medium text-gray-600">Urutkan:</label>
+                            <select id="sort-by"
+                                class="border border-gray-300 px-3 py-2 rounded-lg text-sm focus:ring-2 focus:ring-blue-400 focus:outline-none transition-all">
+                                <option value="">---- Pilih ----</option>
+                                <option value="nama_asc">Nama A-Z</option>
+                                <option value="nama_desc">Nama Z-A</option>
+                            </select>
+                        </div>
+
+                        <!-- Search -->
+                        <div class="flex items-center gap-2">
+                            <label for="search-nim" class="text-sm font-medium text-gray-600">Cari:</label>
+                            <input type="text" id="search-nim" placeholder="NIM siswa..."
+                                class="border border-gray-300 px-3 py-2 rounded-lg text-sm focus:ring-2 focus:ring-blue-400 focus:outline-none transition-all w-full md:w-64" />
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="w-full bg-white p-6 rounded-xl shadow-md border border-gray-100 hover:shadow-lg transition-all duration-300 mt-6">
+                        <div class="flex items-center gap-2 mb-5">
+                            <ion-icon name="stats-chart" class="text-xl text-purple-500"></ion-icon>
+                            <h3 class="text-xl font-semibold text-gray-700">Daftar Siswa</h3>
+                        </div>
+                        <div class="flex items-center gap-2 mb-6">
+                            <a href="/dashboard_admin/create_student/{{ user_id }}"
+                                class="flex items-center gap-3 px-2 py-2 rounded-lg bg-blue-500 hover:bg-blue-300 hover:text-black text-white transition-all duration-200">
+                                <ion-icon name="book-outline" class="text-xl"></ion-icon>
+                                <span>Tambah Siswa</span>
+                            </a>
+                        </div>
+                        <table class="w-full text-sm text-left text-gray-600">
+                            <thead class="border-b text-gray-500 uppercase text-xs bg-blue-200 rounded-lg">
+                                <tr>
+                                    <th class="py-3 px-3">Nama</th>
+                                    <th class="py-3 px-3">Nim</th>
+                                    <th class="py-3 px-3">Email</th>
+                                    <th class="py-3 px-3">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if siswa %}
+                                {% for student in siswa %}
+                                <tr
+                                    class="border-t border-gray-200 hover:bg-blue-50 hover:scale-[1.01] hover:text-gray-800 transition-all duration-200 cursor-pointer">
+                                    <td class="py-3 px-3">{{ student.full_name }}</td>
+                                    <td class="py-3 px-3">{{ student.nim_nip }}</td>
+                                    <td class="py-3 px-3">{{ student.email }}</td>
+                                    <td class="py-3 px-3">
+                                        <!-- Edit Siswa -->
+                                        <a href="/dashboard_admin/edit_student/{{ user_id }}/{{ student.id }}"
+                                            class="text-blue-600 hover:underline">Edit</a> |
+                                        <button type="button" onclick="confirmDelete('{{ student.id }}')"
+                                            class="text-red-600 hover:text-red-800 cursor-pointer focus:outline-none">
+                                            Hapus
+                                        </button>
+                                    </td>
+                                    <form id="delete-form-{{ student.id }}" method="POST"
+                                        action="{{ url_for('dashboard_admin_delete_student', user_id=current_user.id, student_id=student.id) }}"
+                                        style="display: none;">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    </form>
+                                </tr>
+                                {% endfor %}
+                                {% else %}
+                                <tr>
+                                    <td colspan="5" class="py-4 text-center text-gray-500">
+                                        Belum ada data siswa yang tersedia.
+                                    </td>
+                                </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInput = document.getElementById('search-nim');
+            const rows = document.querySelectorAll('table tbody tr');
+            const noResultMessage = document.querySelector('td[colspan="5"]'); // Pesan tidak ditemukan
+    
+            searchInput.addEventListener('input', function () {
+                const keyword = this.value.toLowerCase();
+                let found = false; // Indicator for results found
+    
+                rows.forEach(row => {
+                    const nimCell = row.querySelector('td:nth-child(2)'); // Kolom ke-3 = NIM
+                    const nimText = nimCell ? nimCell.textContent.toLowerCase() : '';
+    
+                    if (nimText.includes(keyword)) {
+                        row.style.display = '';
+                        found = true;
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+    
+                // Jika tidak ada hasil ditemukan, tampilkan pesan
+                if (found) {
+                    noResultMessage.style.display = 'none';
+                } else {
+                    noResultMessage.style.display = 'block';
+                }
+            });
+    
+            // Sorting Logic
+            const sortBy = document.getElementById('sort-by');
+            sortBy.addEventListener('change', function () {
+                const order = this.value;
+                let sortedRows = Array.from(rows);
+    
+                if (order === 'nama_asc') {
+                    sortedRows.sort((a, b) => {
+                        const nameA = a.querySelector('td:nth-child(2)').textContent.toLowerCase();
+                        const nameB = b.querySelector('td:nth-child(2)').textContent.toLowerCase();
+                        return nameA.localeCompare(nameB);
+                    });
+                } else if (order === 'nama_desc') {
+                    sortedRows.sort((a, b) => {
+                        const nameA = a.querySelector('td:nth-child(2)').textContent.toLowerCase();
+                        const nameB = b.querySelector('td:nth-child(2)').textContent.toLowerCase();
+                        return nameB.localeCompare(nameA);
+                    });
+                }
+    
+                // Append sorted rows back to the table
+                const tbody = document.querySelector('table tbody');
+                tbody.innerHTML = ''; // Clear existing rows
+                sortedRows.forEach(row => tbody.appendChild(row));
+            });
+        });
+    </script>
+    <script>
+        function confirmDelete(classId) {
+            Swal.fire({
+                title: 'Apakah kamu yakin?',
+                text: "Data siswa yg dipilih akan dihapus secara permanen",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Ya, hapus!',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById('delete-form-' + classId).submit();
+                }
+            });
+        }
+    </script>
+    <script src="{{ url_for('static', filename='js/dropdown_sidebar.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/flash_hidden.js') }}"></script>
+</body>
+
+</html>

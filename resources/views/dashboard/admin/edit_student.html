@@ -1,0 +1,148 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/admin_dashboard.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <div class="main-content bg-white w-full overflow-scroll h-full flex flex-col items-center">
+
+                <!-- Flash Message -->
+                {% include 'message/flash_message.html' %}
+                <!-- End Flash Message -->
+
+                <div class="max-w-3xl w-full mx-auto mt-20 bg-white rounded-xl shadow-lg border border-gray-200">
+                    <div class="bg-emerald-500 p-4">
+                        <h1 class="text-2xl font-semibold text-white text-center">Edit Siswa</h1>
+                    </div>
+
+                    <form method="POST"
+                        action="{{ url_for('dashboard_admin_edit_student', user_id=current_user.id, student_id=student.id) }}"
+                        class="space-y-6 my-4 mx-8">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <div>
+                            <label class="block text-base font-medium text-gray-700 mb-2">Nama Lengkap</label>
+                            <input type="text" name="full_name" value="{{ student.full_name }}"
+                                class="w-full border border-gray-300 rounded-lg px-4 py-3 bg-gray-100 focus:outline-none text-gray-600 placeholder-gray-400 focus:ring-2 focus:ring-blue-500"
+                                required>
+                        </div>
+
+                        <div>
+                            <label class="block text-base font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" name="email" value="{{ student.email }}"
+                                class="w-full border border-gray-300 rounded-lg px-4 py-3 bg-gray-100 focus:outline-none text-gray-600 placeholder-gray-400 focus:ring-2 focus:ring-blue-500"
+                                required>
+                        </div>
+
+                        <div>
+                            <label class="block text-base font-medium text-gray-700 mb-2">NIM/NIP</label>
+                            <input type="text" name="nim_nip" value="{{ student.nim_nip }}"
+                                class="w-full border border-gray-300 rounded-lg px-4 py-3 bg-gray-100 focus:outline-none text-gray-600 placeholder-gray-400 focus:ring-2 focus:ring-blue-500"
+                                required>
+                        </div>
+
+                        <div>
+                            <label class="block text-base font-medium text-gray-700 mb-2">Password Baru
+                                (opsional)</label>
+                            <input type="password" name="password"
+                                placeholder="Kosongkan jika tidak ingin mengubah password"
+                                class="w-full border border-gray-300 rounded-lg px-4 py-3 bg-gray-100 focus:outline-none text-gray-600 placeholder-gray-400 focus:ring-2 focus:ring-blue-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-base font-medium text-gray-700 mb-2">Kelas yang Dijalani</label>
+                            <ul class="list-disc list-inside text-gray-600">
+                                {% for kelas in kelas_dimasuk %}
+                                <li>{{ kelas.class_obj.classes }}</li>
+                                {% else %}
+                                <li>Tidak ada kelas terdaftar</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="flex justify-between">
+                            <button type="submit"
+                                class="bg-green-500 hover:bg-green-700 text-white py-3 px-8 rounded-lg shadow-md transition duration-300 focus:outline-none focus:ring-2 focus:ring-green-500">
+                                Simpan Siswa
+                            </button>
+                            <a href="javascript:history.back()"
+                                class="bg-blue-500 hover:bg-blue-700 text-white py-3 px-8 rounded-lg shadow-md transition duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-center">
+                                Kembali
+                            </a>
+                        </div>
+                    </form>
+
+
+
+                </div>
+
+
+
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Event listener untuk filter dan pencarian
+            const filterElements = ['#filter-kelas', '#filter-tipe', '#filter-bab', '#sort-nilai',
+                '#search-nama'
+            ];
+
+            filterElements.forEach(id => {
+                const element = document.querySelector(id);
+                element.addEventListener('change', updateUrlParams);
+            });
+
+            function updateUrlParams() {
+                let params = new URLSearchParams();
+
+                // Ambil nilai dari masing-masing elemen filter
+                const kelas = document.querySelector('#filter-kelas').value;
+                const tipe = document.querySelector('#filter-tipe').value;
+                const bab = document.querySelector('#filter-bab').value;
+                const urut = document.querySelector('#sort-nilai').value;
+                const searchNama = document.querySelector('#search-nama').value;
+
+                // Tambahkan parameter ke URL
+                if (kelas) params.append('kelas', kelas);
+                if (tipe) params.append('tipe', tipe);
+                if (bab) params.append('bab', bab);
+                if (urut) params.append('urut', urut);
+                if (searchNama) params.append('nama', searchNama);
+
+                // Ubah URL tanpa reload
+                const newUrl = window.location.pathname + '?' + params.toString();
+                window.history.pushState({
+                    path: newUrl
+                }, '', newUrl);
+                window.location.reload(); // reload page dengan parameter baru
+            }
+        });
+    </script>
+    <script src="{{ url_for('static', filename='js/flash_hidden.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dropdown_sidebar.js') }}"></script>
+</body>
+
+</html>

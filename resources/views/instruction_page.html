@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="bg-gradient-to-r from-emerald-400 to-blue-500 flex flex-col h-screen overflow-hidden">
+
+  <!-- Navbar -->
+  <nav class="py-4 px-20 bg-white shadow-lg md:flex md:items-center md:justify-between">
+    <div class="flex justify-between items-center w-full">
+      <!-- Logo di kiri -->
+      <span class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-blue-500">
+        StegoLearn
+      </span>
+
+      <!-- Menu button untuk mobile -->
+      <span class="text-3xl cursor-pointer mx-2 md:hidden block">
+        <ion-icon name="menu" onclick="Menu(this)"></ion-icon>
+      </span>
+    </div>
+
+    <!-- List menu di tengah dan tombol di kanan -->
+    <ul
+      class="md:flex md:items-center md:justify-center z-50 md:static absolute bg-white w-full left-0 md:w-auto md:py-0 py-4 md:pl-0 pl-7 md:opacity-100 opacity-0 top-[-400px] transition-all ease-in duration-300">
+      <li class="mx-4 my-6 md:my-0">
+        <a href="/" class="text-lg font-semibold transition duration-300 {% if request.path == '/' %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+          Beranda
+        </a>
+      </li>
+      <li class="mx-4 my-6 md:my-0">
+        <a href="/list_bab" class="text-lg font-semibold transition duration-300 {% if request.path == '/list_bab' %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+          Materi
+        </a>
+      </li>
+{% if current_user.is_authenticated %}
+      <li class="mx-4 my-6 md:my-0">
+        <a href="/editor/{{ current_user.id }}"
+          class="text-lg font-semibold transition duration-300 {% if request.path.startswith('/editor') %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+          Editor
+        </a>
+      </li>
+      {% else %}
+      <li class="mx-4 my-6 md:my-0">
+        <a href="/editor"
+          class="text-lg font-semibold transition duration-300 {% if request.path.startswith('/editor') %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+          Editor
+        </a>
+      </li>
+      {% endif %}
+      <li class="mx-4 my-6 md:my-0">
+        <a href="/about" class="text-lg font-semibold transition duration-300 {% if request.path == '/about' %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+          Tentang
+        </a>
+      </li>
+      <li class="mx-4 my-6 md:my-0">
+        <a href="/petunjuk" class="text-lg font-semibold transition duration-300 {% if request.path == '/petunjuk' %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+          Petunjuk
+        </a>
+      </li>      
+
+      <!-- Conditionally display login/logout button -->
+      <li class=" md:pl-10 md:my-0 ml-auto">
+        {% if current_user.is_authenticated %}
+        {% if current_user.role == 1 %}
+        <div class="flex gap-4">
+          <button onclick="window.location.href='/dashboard_teacher/{{ current_user.id }}'"
+            class="bg-blue-400 text-white font-semibold duration-300 px-4 py-2 hover:bg-blue-300 rounded-sm shadow-lg transform hover:scale-105">
+            Dashboard
+          </button>
+          <button onclick="window.location.href='/logout'"
+            class="bg-red-500 text-white font-semibold duration-300 px-4 py-2 hover:bg-red-300 rounded-sm shadow-lg transform hover:scale-105">
+            Keluar
+          </button>
+        </div>
+        {% elif current_user.role == 0 %}
+        <div class="flex gap-4">
+          <button onclick="window.location.href='/dashboard_student/{{ current_user.id }}'"
+            class="bg-blue-400 text-white font-semibold duration-300 px-4 py-2 hover:bg-blue-300 rounded-sm shadow-lg transform hover:scale-105">
+            Dashboard
+          </button>
+          <button onclick="window.location.href='/logout'"
+            class="bg-red-500 text-white font-semibold duration-300 px-4 py-2 hover:bg-red-300 rounded-sm shadow-lg transform hover:scale-105">
+            Keluar
+          </button>
+        </div>
+        {% elif current_user.role == 2 %}
+        <div class="flex gap-4">
+          <button onclick="window.location.href='/dashboard_admin/{{ current_user.id }}'"
+            class="bg-blue-400 text-white font-semibold duration-300 px-4 py-2 hover:bg-blue-300 rounded-sm shadow-lg transform hover:scale-105">
+            Dashboard
+          </button>
+          <button onclick="window.location.href='/logout'"
+            class="bg-red-500 text-white font-semibold duration-300 px-4 py-2 hover:bg-red-300 rounded-sm shadow-lg transform hover:scale-105">
+            Keluar
+          </button>
+        </div>
+        {% endif %}
+        {% else %}
+        <button onclick="window.location.href='/login'"
+          class="bg-emerald-500 text-white font-semibold duration-300 px-6 py-2 mx-4 hover:bg-emerald-300 rounded-sm shadow-lg transform hover:scale-105">
+          Masuk
+        </button>
+        {% endif %}
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Konten utama -->
+  <main class="overflow-y-auto pb-32 pt-5 px-4 min-h-screen">
+    <section class="max-w-5xl mx-auto bg-white rounded-2xl shadow-lg p-8 transition-all duration-300 ease-in-out">
+      <h1 class="text-4xl font-bold text-center text-emerald-600 mb-10">📘 Petunjuk Penggunaan StegoLearn</h1>
+
+      <div class="space-y-10">
+        <!-- Item -->
+        <div class="p-6 bg-gray-100 rounded-xl hover:shadow-md transition-all">
+          <h2 class="text-2xl font-semibold text-blue-600 mb-3">1. 🏠 Beranda</h2>
+          <p class="text-gray-700 text-lg leading-relaxed">
+            Di halaman <strong>Beranda</strong>, Anda akan menemukan informasi umum tentang StegoLearn, termasuk materi
+            pembelajaran dan fitur-fitur utama. Tempat terbaik untuk memulai!
+          </p>
+        </div>
+
+        <div class="p-6 bg-gray-100 rounded-xl hover:shadow-md transition-all">
+          <h2 class="text-2xl font-semibold text-blue-600 mb-3">2. 📚 Materi Pembelajaran</h2>
+          <p class="text-gray-700 text-lg leading-relaxed">
+            Akses berbagai bab pembelajaran tentang pemrograman dan steganografi. Pilih materi yang diinginkan dan mulai
+            belajar dengan editor interaktif.
+          </p>
+        </div>
+
+        <div class="p-6 bg-gray-100 rounded-xl hover:shadow-md transition-all">
+          <h2 class="text-2xl font-semibold text-blue-600 mb-3">3. 🧑‍💻 Editor</h2>
+          <p class="text-gray-700 text-lg leading-relaxed">
+            Tulis dan jalankan kode Python langsung dari browser Anda. Cocok untuk menguji teknik steganografi yang
+            sudah
+            dipelajari.
+          </p>
+        </div>
+
+        <div class="p-6 bg-gray-100 rounded-xl hover:shadow-md transition-all">
+          <h2 class="text-2xl font-semibold text-blue-600 mb-3">4. ℹ️ Tentang StegoLearn</h2>
+          <p class="text-gray-700 text-lg leading-relaxed">
+            Pelajari visi dan misi dari StegoLearn, serta kenali tim pengembang yang ada di balik platform edukatif ini.
+          </p>
+        </div>
+
+        <div class="p-6 bg-gray-100 rounded-xl hover:shadow-md transition-all">
+          <h2 class="text-2xl font-semibold text-blue-600 mb-3">5. 📊 Dashboard & Login</h2>
+          <p class="text-gray-700 text-lg leading-relaxed">
+            Setelah login, Anda dapat mengakses dashboard pribadi yang menampilkan progres, materi terbaru, dan hasil
+            kuis
+            Anda.
+          </p>
+        </div>
+
+        <div class="p-6 bg-gray-100 rounded-xl hover:shadow-md transition-all">
+          <h2 class="text-2xl font-semibold text-blue-600 mb-3">6. 🚪 Logout</h2>
+          <p class="text-gray-700 text-lg leading-relaxed">
+            Klik tombol <strong>Keluar</strong> untuk mengakhiri sesi Anda secara aman dan menjaga privasi Anda tetap
+            terlindungi.
+          </p>
+        </div>
+
+        <div class="p-6 bg-gray-100 rounded-xl hover:shadow-md transition-all">
+          <h2 class="text-2xl font-semibold text-blue-600 mb-3">7. 🔐 Masuk (Login)</h2>
+          <p class="text-gray-700 text-lg leading-relaxed">
+            Daftar akun baru untuk mendapatkan akses penuh ke fitur dan materi yang tersedia di StegoLearn.
+          </p>
+        </div>
+
+        <div class="p-6 bg-gray-100 rounded-xl hover:shadow-md transition-all">
+          <h2 class="text-2xl font-semibold text-blue-600 mb-3">8. 🛠️ Panduan Teknis</h2>
+          <p class="text-gray-700 text-lg leading-relaxed">
+            Butuh bantuan? Kunjungi halaman <strong>Petunjuk</strong> atau hubungi tim kami jika mengalami kendala
+            teknis
+            saat menggunakan aplikasi.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+
+  <footer class="fixed bottom-0 w-full h-50 py-2 bg-white shadow-inner">
+    <div class="text-center text-gray-700">
+      <p>&copy; 2024 StegoLearn. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function Menu(e) {
+      let list = document.querySelector('ul');
+      e.name === 'menu' ? (e.name = "close", list.classList.add('top-[70px]'), list.classList.add('opacity-100')) : (e
+        .name = "menu", list.classList.remove('top-[70px]'), list.classList.remove('opacity-100'));
+    }
+  </script>
+</body>
+
+</html>

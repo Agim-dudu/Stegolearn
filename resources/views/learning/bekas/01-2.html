@@ -1,0 +1,309 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Materi 06</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/learning.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-white w-full overflow-scroll h-full pt-14 flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <!-- Tujuan Pembelajaran -->
+                <div class="w-5/6 my-5 mx-5 pt-2 bg-emerald-500 rounded-md shadow-lg">
+                    <h2 class="text-xl font-semibold mb-4 text-white text-center">Tujuan Pembelajaran</h2>
+                    <div class="px-5 py-3 bg-gray-100">
+                        <ul class="list-disc list-inside space-y-2 text-gray-800">
+                            <li class="text-base flex items-center">
+                                <span class="mr-2 text-orange-500">✅</span>
+                                Memahami berbagai jenis citra.
+                            </li>
+                            <li class="text-base flex items-center">
+                                <span class="mr-2 text-orange-500">✅</span>
+                                Mengaplikasikan teknik konversi citra RGB ke grayscale menggunakan Python dengan library
+                                OpenCV dan Pillow.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <!--End Tujuan Pembelajaran -->
+
+                <!-- Mater Bab3 01 -->
+                <div class="w-5/6 my-5 mx-5 bg-gray-100 rounded-md shadow-lg">
+                    <p class="py-5 px-5 text-justify">Dalam dunia penelitian, terutama di bidang ilmu komputer,
+                        pengolahan citra, dan visi komputer, citra digital memegang peranan penting. Citra digital
+                        merupakan representasi visual dari data yang bisa dianalisis untuk berbagai keperluan, mulai
+                        dari deteksi pola hingga pengenalan objek. Terdapat berbagai jenis citra yang sering digunakan
+                        sebagai bahan penelitian. Masing-masing jenis citra ini memiliki karakteristik unik dan aplikasi
+                        yang berbeda, bergantung pada tujuan analisis dan teknologi yang digunakan. Beberapa di
+                        antaranya adalah:
+                    </p>
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-lg font-semibold text-white">A. Citra Berwarna <i>(Citra RGB)</i>
+                        </h2>
+                    </div>
+                    <p class="py-5 px-5 text-justify">Citra berwarna adalah citra yang memiliki 3 buah kanal warna di
+                        dalamnya. Pada umumnya jenis citra ini terbentuk dari komponen merah/red (R), hijau/green (G),
+                        dan biru/blue (B) yang dimodelkan ke dalam ruang warna RGB. RGB adalah standar yang digunakan
+                        untuk menampilkan citra berwarna pada layar televisi maupun layar komputer. Namun terdapat juga
+                        citra berwarna yang menggunakan ruang warna yang berbeda, seperti CMYK (Cyan, Magenta, Yellow,
+                        Black), HSV (Hue, Saturation, Value), YCbCr (Luma, Chroma blue, Chroma red), dan Lab (L*a*b).
+                        Gambar menunjukkan citra warna dilihat dari dekat dengan beberapa nilai intensitas piksel.
+                    </p>
+                    <div class="flex flex-col items-center">
+                        <img src="{{ url_for('static', filename='img/12.png') }}" alt="RGB Matrix" class="h-80">
+                        <p class="text-sm text-gray-800 mt-2"><b>Gambar 11</b> Citra warna dengan komponen R (red), G (green),
+                            dan B (blue).</p>
+                    </div>
+                    <p class="py-5 px-5 text-justify">Citra berwarna atau true color image sering juga disebut dengan
+                        24-bit color image karena untuk setiap nilai pikselnya memerlukan penyimpanan sebesar 24-bit.
+                        Masing-masing piksel dalam setiap kanal memiliki kemungkinan nilai sebanyak 256 kemungkinan,
+                        yakni nilai diantara 0-255. Hal tersebut membuktikan bahwa untuk setiap piksel pada satu kanal
+                        memerlukan 8-bit data. Karena citra berwarna memiliki 3 buah kanal, maka untuk satu piksel pada
+                        citra berwarna memerlukan 3 × 8-bt = 24-bit. Maka dari itu citra berwarna disebut juga sebagai
+                        24-bit. Maka dari itu citra berwarna disebut sebagai 24-bit color image. Dengan kombinasi warna
+                        yang ada, maka citra berwarn amemiliki kemungkinan sebanyak 256 × 256 × 256 = 224 = 16.777.216
+                        variasi warna.</p>
+                </div>
+                <!--End Mater Bab3 01 -->
+
+                <!-- Percobaan -->
+                <div class="w-5/6 mx-auto bg-gray-100 rounded-md shadow-lg my-5">
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Percobaan</h2>
+                    </div>
+                    <div class="flex flex-col gap-4 p-5 items-center">
+                        <!-- Div kiri untuk upload gambar -->
+                        <div class="w-8/12 bg-white rounded-md shadow-md items-center">
+                            <div class="mb-4 bg-gray-300">
+                                <h3 class="text-lg text-center p-2 font-semibold">Upload Gambar</h3>
+                            </div>
+                            <div class="flex flex-col items-center mb-4">
+                                <img src="{{ url_for('static', filename='img/15.png') }}" alt="RGB Matrix" class="h-20">
+                                <p class="text-sm text-center text-gray-800 mt-2">Cobalah Masukkan Gambar RGB dengan
+                                    maksimal ukuran <br> 50 x 50 piksel dan lihatlah hasilnya</p>
+                            </div>
+                            <input type="file" id="fileInput" name="image" accept=".jpg, .jpeg, .png" class="hidden">
+                            <div class="pb-3 flex justify-center">
+                                <button id="uploadButton"
+                                    class="flex items-center p-3 bg-green-500 text-white rounded hover:bg-green-300">
+                                    <ion-icon name="cloud-upload" class="mr-2"></ion-icon> Upload
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Div kanan untuk output -->
+                        <div id="output" class="w-full bg-white rounded-md shadow-md hidden">
+                            <div class="mb-4 bg-gray-300">
+                                <h3 class="text-lg text-center p-2 font-semibold">Output Matrik</h3>
+                            </div>
+                            <div
+                                class="border m-3 border-gray-300 rounded-md h-max flex items-center justify-center bg-gray-50 p-3">
+                                <!-- Div untuk menampilkan MathJax -->
+                                <div id="outputMatrix" class="text-gray-800 text-sm text-center w-full">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Penjelasan -->
+                    <div id="explanation" class="bg-gray-200 p-4 rounded-md mt-4 hidden">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Penjelasan</h3>
+                        <p class="text-gray-700 text-sm">
+                            Dari hasil output yang ditampilkan, kita dapat mengetahui bahwa citra yang Anda unggah
+                            direpresentasikan
+                            dalam bentuk matriks yang terdiri dari 3 nilai warna utama, yaitu <strong>Red
+                                (Merah)</strong>,
+                            <strong>Green (Hijau)</strong>, dan <strong>Blue (Biru)</strong>. Setiap elemen dalam
+                            matriks ini
+                            menggambarkan intensitas warna dari masing-masing komponen RGB di setiap piksel.
+                        </p>
+                        <p class="text-gray-700 text-sm mt-2">
+                            Dengan memanfaatkan data ini, kita dapat lebih memahami bagaimana sebuah citra digital
+                            disimpan dan
+                            dimanipulasi oleh sistem komputer. Misalnya, nilai intensitas tinggi untuk
+                            <strong>Red</strong> akan menghasilkan
+                            piksel yang tampak lebih merah, sementara nilai rendah untuk semua komponen RGB akan
+                            menghasilkan piksel yang
+                            mendekati warna hitam.
+                        </p>
+                        <p class="text-gray-700 text-sm mt-2">
+                            Contoh ini menunjukkan pentingnya representasi matriks dalam berbagai aplikasi seperti
+                            pengolahan citra,
+                            deteksi objek, dan analisis visual lainnya.
+                        </p>
+                    </div>
+                </div>
+                <!-- End Percobaan -->
+
+                <!-- Latihan -->
+                <div class="w-5/6 mx-auto bg-white rounded-lg shadow-lg my-5">
+                    <!-- Header -->
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Latihan</h2>
+                    </div>
+
+                    <form action="{{ url_for('learning_10') }}" method="post" class="divide-y divide-gray-300">
+                        <!-- Soal 1 -->
+                        <div class="py-6 px-6">
+                            <h3
+                                class="text-lg font-medium text-gray-800 {{  soal1_status }} bg-gray-200 p-3 rounded">
+                                Jumlah kemungkinan
+                                variasi warna dalam citra
+                                berwarna dengan standar 24-bit adalah...
+                            </h3>
+                            <div class="mt-4 space-y-3">
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="A" class="mr-2"
+                                        {% if user_answer == 'A' %}checked{% endif %}>
+                                    256 × 256
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="B" class="mr-2"
+                                        {% if user_answer == 'B' %}checked{% endif %}>
+                                    16.777.216
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="C" class="mr-2"
+                                        {% if user_answer == 'C' %}checked{% endif %}>
+                                    8-bit × 3
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="D" class="mr-2"
+                                        {% if user_answer == 'D' %}checked{% endif %}>
+                                    3 × 24-bit
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="E" class="mr-2"
+                                        {% if user_answer == 'E' %}checked{% endif %}>
+                                    224
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Soal 2 -->
+                        <div class="py-6 px-6">
+                            <h3
+                                class="text-lg font-medium text-gray-800 {{  soal2_status }} bg-gray-200 p-3 rounded">
+                                Citra berwarna disebut sebagai 24-bit color image karena...
+                            </h3>
+                            <div class="mt-4 space-y-3">
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="A" class="mr-2"
+                                        {% if user_answer == 'A' %}checked{% endif %}>
+                                    Karena setiap piksel pada citra memiliki nilai antara 0-24.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="B" class="mr-2"
+                                        {% if user_answer == 'B' %}checked{% endif %}>
+                                    Karena setiap piksel terdiri dari 3 kanal warna, masing-masing membutuhkan 8-bit.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="C" class="mr-2"
+                                        {% if user_answer == 'C' %}checked{% endif %}>
+                                    Karena citra memiliki ruang warna yang mendukung 24 warna.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="D" class="mr-2"
+                                        {% if user_answer == 'D' %}checked{% endif %}>
+                                    Karena citra hanya menggunakan ruang warna grayscale.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="E" class="mr-2"
+                                        {% if user_answer == 'E' %}checked{% endif %}>
+                                    Karena setiap piksel memerlukan 24-bit untuk representasi warna.
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Validasi -->
+                        <div class="py-6 px-6 text-center">
+                            <button type="submit"
+                                class="px-6 py-2 bg-gradient-to-r from-blue-500 to-indigo-500 text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:from-blue-600 hover:to-indigo-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2">Cek
+                                Jawaban</button>
+                        </div>
+                    </form>
+                </div>
+                <!-- End Latihan -->
+
+                <!-- Button Next and Back -->
+                <div class="w-5/6 mx-5 mb-3 shadow-none rounded-md flex justify-between">
+                    <button onclick="window.location.href='/learning/09'"
+                        class="bg-emerald-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-emerald-200 shadow-md">
+                        Kembali
+                    </button>
+                    <button onclick="window.location.href='/learning/11'"
+                        class="bg-blue-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-blue-200 shadow-md">
+                        Selanjutnya
+                    </button>
+                </div>
+                <!-- End Button Next and Back -->
+            </div>
+            <!-- End Konten -->
+        </div>
+    </div>
+
+    <script>
+        function hideFlashMessages() {
+            const flashMessages = document.getElementById('flash-messages');
+            if (flashMessages) {
+                setTimeout(() => {
+                    flashMessages.style.opacity = 0;
+                    setTimeout(() => {
+                        flashMessages.style.display = 'none';
+                    }, 600); // Match this duration with the transition duration below
+                }, 3000); // Display flash messages for 3 seconds
+            }
+        }
+
+        // Call the function to hide flash messages
+        hideFlashMessages();
+    </script>
+
+    <script>
+        document.querySelector('#menuToggleBtn').addEventListener('click', () => {
+            let sidebar = document.querySelector('#sidebar');
+            sidebar.classList.toggle('translate-x-[-100%]')
+            sidebar.classList.toggle('w-[0px]')
+            sidebar.classList.toggle('hidden')
+        });
+
+        function toggleMenu(element) {
+            let list = element.nextElementSibling;
+            let icon = element.querySelector('ion-icon');
+
+            list.classList.toggle('hidden');
+            list.classList.toggle('opacity-100');
+
+            if (list.classList.contains('hidden')) {
+                icon.setAttribute('name', 'chevron-down-outline');
+            } else {
+                icon.setAttribute('name', 'chevron-up-outline');
+            }
+        }
+    </script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+
+</html>

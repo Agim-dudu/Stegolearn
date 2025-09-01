@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+
+    <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+    <script defer src="{{ url_for('static', filename='js/command_handler.js') }}"></script>
+
+    <!-- Css -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- CodeMirror CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
+
+    <!-- Icon Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+</head>
+
+<body data-user-id="{{ user_id }}">
+
+    <div class="flex flex-col h-screen bg-slate-600">
+
+        <!-- Navbar -->
+        <nav class="py-4 px-20 bg-white shadow-lg border-b-2 md:flex md:items-center md:justify-between">
+            <div class="flex justify-between items-center w-full">
+                <span
+                    class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-blue-500">
+                    StegoLabs
+                </span>
+                <span class="text-3xl cursor-pointer mx-2 md:hidden block">
+                    <ion-icon name="menu" onclick="Menu(this)"></ion-icon>
+                </span>
+            </div>
+
+            <!-- List menu di tengah dan tombol di kanan -->
+            <ul
+                class="md:flex md:items-center md:justify-center z-50 md:static absolute bg-white w-full left-0 md:w-auto md:py-0 py-4 md:pl-0 pl-7 md:opacity-100 opacity-0 top-[-400px] transition-all ease-in duration-300">
+                <li class="mx-4 my-6 md:my-0">
+                    <a href="/"
+                        class="text-lg font-semibold transition duration-300 {% if request.path == '/' %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+                        Beranda
+                    </a>
+                </li>
+                <li class="mx-4 my-6 md:my-0">
+                    <a href="/list_bab"
+                        class="text-lg font-semibold transition duration-300 {% if request.path == '/list_bab' %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+                        Materi
+                    </a>
+                </li>
+                {% if current_user.is_authenticated %}
+                <li class="mx-4 my-6 md:my-0">
+                    <a href="/editor/{{ current_user.id }}"
+                        class="text-lg font-semibold transition duration-300 {% if request.path.startswith('/editor') %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+                        Editor
+                    </a>
+                </li>
+                {% else %}
+                <li class="mx-4 my-6 md:my-0">
+                    <a href="/editor"
+                        class="text-lg font-semibold transition duration-300 {% if request.path.startswith('/editor') %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+                        Editor
+                    </a>
+                </li>
+                {% endif %}
+                <li class="mx-4 my-6 md:my-0">
+                    <a href="/about"
+                        class="text-lg font-semibold transition duration-300 {% if request.path == '/about' %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+                        Tentang
+                    </a>
+                </li>
+                <li class="mx-4 my-6 md:my-0">
+                    <a href="/petunjuk"
+                        class="text-lg font-semibold transition duration-300 {% if request.path == '/petunjuk' %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+                        Petunjuk
+                    </a>
+                </li>
+
+
+                <!-- Conditionally display login/logout button -->
+                <li class=" md:pl-10 md:my-0 ml-auto">
+                    {% if current_user.is_authenticated %}
+                    {% if current_user.role == 1 %}
+                    <div class="flex gap-4">
+                        <button onclick="window.location.href='/dashboard_teacher/{{ current_user.id }}'"
+                            class="bg-blue-400 text-white font-semibold duration-300 px-4 py-2 hover:bg-blue-300 rounded-sm shadow-lg transform hover:scale-105">
+                            Dashboard
+                        </button>
+                        <button onclick="window.location.href='/logout'"
+                            class="bg-red-500 text-white font-semibold duration-300 px-4 py-2 hover:bg-red-300 rounded-sm shadow-lg transform hover:scale-105">
+                            Keluar
+                        </button>
+                    </div>
+                    {% elif current_user.role == 0 %}
+                    <div class="flex gap-4">
+                        <button onclick="window.location.href='/dashboard_student/{{ current_user.id }}'"
+                            class="bg-blue-400 text-white font-semibold duration-300 px-4 py-2 hover:bg-blue-300 rounded-sm shadow-lg transform hover:scale-105">
+                            Dashboard
+                        </button>
+                        <button onclick="window.location.href='/logout'"
+                            class="bg-red-500 text-white font-semibold duration-300 px-4 py-2 hover:bg-red-300 rounded-sm shadow-lg transform hover:scale-105">
+                            Keluar
+                        </button>
+                    </div>
+                    {% elif current_user.role == 2 %}
+                    <div class="flex gap-4">
+                        <button onclick="window.location.href='/dashboard_admin/{{ current_user.id }}'"
+                            class="bg-blue-400 text-white font-semibold duration-300 px-4 py-2 hover:bg-blue-300 rounded-sm shadow-lg transform hover:scale-105">
+                            Dashboard
+                        </button>
+                        <button onclick="window.location.href='/logout'"
+                            class="bg-red-500 text-white font-semibold duration-300 px-4 py-2 hover:bg-red-300 rounded-sm shadow-lg transform hover:scale-105">
+                            Keluar
+                        </button>
+                    </div>
+                    {% endif %}
+                    {% else %}
+                    <button onclick="window.location.href='/login'"
+                        class="bg-emerald-500 text-white font-semibold duration-300 px-6 py-2 mx-4 hover:bg-emerald-300 rounded-sm shadow-lg transform hover:scale-105">
+                        Masuk
+                    </button>
+                    {% endif %}
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="bg-gray-100 w-full overflow-scroll h-full flex flex-col items-center">
+            <div class="w-full shadow-lg bg-white min-h-3/4">
+                <!-- Konten Utama: Sidebar dan Editor -->
+                <div class="flex flex-col md:flex-row min-h-screen overflow-scroll  ">
+
+                    <!-- Sidebar (File Section) -->
+                    <div class="w-full md:w-1/5 border-b md:border-b-0 md:border-r border-gray-300">
+                        <!-- Sidebar Header -->
+                        <div class="flex justify-between items-center py-2 px-4 bg-white border-b border-gray-300">
+                            <h2 class="text-lg font-bold text-gray-700">File Anda</h2>
+                            <input type="file" id="fileInput" name="image" accept="image/*" class="hidden">
+                            <button id="uploadButton"
+                                class="flex items-center px-3 py-1 justify-center bg-green-500 text-white rounded-md hover:bg-green-400 shadow-md transition duration-200">
+                                <i class="fas fa-upload mr-2"></i>Upload Gambar
+                            </button>
+
+                        </div>
+
+                        <!-- File List -->
+                        <div class="bg-white overflow-auto px-4 py-2">
+                            <ul id="file-list" class="space-y-2">
+                                <li class="file-item flex items-center text-black px-4 py-1 hover:bg-gray-300 cursor-pointer"
+                                    data-filename="{{ file }}">
+                                    <ion-icon name="document-text" class="text-lg mr-2"></ion-icon>
+                                    <span class="truncate w-full text-xs">Memuat...</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Editor Area -->
+                    <div class="w-full md:w-4/5 flex flex-col">
+
+                        <!-- Command Buttons -->
+                        <div class="flex justify-between items-center px-4 py-2 border-b bg-white">
+                            <div id="commands" class="flex flex-wrap gap-2">
+                                <button onclick="addCell()"
+                                    class="bg-blue-500 px-3 py-1 text-white rounded hover:bg-blue-600 transition">
+                                    <i class="fas fa-plus"></i> Add Cell
+                                </button>
+                                <button onclick="downloadNotebook()"
+                                    class="bg-green-500 px-3 py-1 text-white rounded hover:bg-green-600 transition">
+                                    <i class="fas fa-download"></i> Download Notebook
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Menu Konteks -->
+                        <div data-user-id="{{ current_user.id }}" id="context-menu"
+                            class="hidden absolute bg-white border border-gray-200 shadow-lg z-50 rounded-lg py-2 w-48">
+                            <button id="copy-path"
+                                class="flex items-center gap-2 w-full text-left px-4 py-2 text-sm hover:bg-green-100">
+                                <ion-icon name="copy-outline"></ion-icon> Salin Path
+                            </button>
+                            <button id="rename-file"
+                                class="flex items-center gap-2 w-full text-left px-4 py-2 text-sm hover:bg-gray-100">
+                                <ion-icon name="create-outline"></ion-icon> Ubah Nama
+                            </button>
+                            <button id="delete-file"
+                                class="flex items-center gap-2 w-full text-left px-4 py-2 text-sm hover:bg-red-100">
+                                <ion-icon name="trash-outline"></ion-icon> Hapus
+                            </button>
+                            <button id="download-file"
+                                class="flex items-center gap-2 w-full text-left px-4 py-2 text-sm hover:bg-blue-100">
+                                <ion-icon name="download-outline"></ion-icon> Unduh
+                            </button>
+                        </div>
+
+                        <!-- Editor Content -->
+                        <div class="bg-white flex-1 overflow-y-auto px-4 py-2">
+                            <div id="cell-list" class="flex flex-col gap-4">
+                                <!-- Default Cell -->
+                                <div class="flex flex-row items-start space-x-2 bg-gray-300 p-2 rounded" id="cell-1">
+                                    <button onclick="runCell(1)" class="text-blue-500 hover:text-blue-300">
+                                        <i class="fas fa-play-circle text-2xl"></i>
+                                    </button>
+                                    <div class="cell w-full bg-white" onclick="selectCell(this)">
+                                        <textarea id="editor-1" class="w-full h-32 border rounded-md p-2"></textarea>
+                                        <div id="output-1" class="output bg-gray-200 p-2"></div>
+                                    </div>
+                                    <button onclick="deleteCell(1)" class="text-red-500 hover:text-red-700">
+                                        <i class="fas fa-trash text-xl"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- SweetAlert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- CodeMirror JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+
+</body>
+
+</html>

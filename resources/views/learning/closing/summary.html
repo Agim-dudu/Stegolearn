@@ -1,0 +1,336 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Rangkuman Materi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/learning.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-gray-100 w-full overflow-scroll h-full flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <!-- Rangkuman -->
+                <div
+                    class="max-w-4xl w-full my-5 pt-3 mt-20 bg-gradient-to-r from-emerald-500 to-emerald-600 shadow-xl">
+                    <h2 class="text-2xl font-bold text-white text-center mb-4">Rangkuman Materi</h2>
+                    <div class="px-8 py-6 bg-white shadow-md text-gray-800">
+                        <ul class="space-y-4 text-base leading-relaxed">
+                            <!-- Bab 1 -->
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Steganografi</strong> berasal dari bahasa Yunani: <em>steganos</em>
+                                    (tertutup) dan <em>graphia</em> (tulisan), yang berarti seni menyembunyikan
+                                    pesan.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Tujuan utama steganografi</strong> adalah menyembunyikan keberadaan pesan
+                                    itu sendiri agar tidak terdeteksi.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Terminologi penting dalam steganografi:</strong>
+                                    <ul class="list-disc list-inside ml-5 mt-2 space-y-1">
+                                        <li><strong>Embedded message:</strong> Pesan rahasia yang disisipkan.</li>
+                                        <li><strong>Cover-object:</strong> Media penampung pesan (gambar, teks, dll).
+                                        </li>
+                                        <li><strong>Stego-object:</strong> Media yang sudah mengandung pesan
+                                            tersembunyi.</li>
+                                        <li><strong>Stego-key:</strong> Kunci untuk menyisipkan atau mengekstrak pesan.
+                                        </li>
+                                    </ul>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Kriptografi</strong> adalah ilmu untuk mengamankan isi pesan dengan
+                                    mengubahnya menjadi bentuk yang tidak bisa dipahami oleh pihak tak berwenang.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span>Steganografi berfokus pada menyembunyikan <strong>eksistensi</strong> pesan dalam
+                                    media, sehingga tidak mencurigakan bagi pihak ketiga.</span>
+                            </li>
+
+                            <!-- Bab 2 -->
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Citra Digital</strong>: Representasi gambar 2D berbentuk matriks piksel,
+                                    setiap piksel punya koordinat (x, y) dan nilai intensitas.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Jenis Citra:</strong>
+                                    <ul class="list-disc list-inside ml-5 mt-2 space-y-1">
+                                        <li><strong>Citra RGB (24-bit):</strong> Tiga kanal warna (Merah, Hijau, Biru),
+                                            menghasilkan jutaan kombinasi warna.</li>
+                                        <li><strong>Citra Grayscale (8-bit):</strong> Satu kanal warna abu-abu, nilai
+                                            piksel antara 0–255.</li>
+                                        <li><strong>Citra Biner:</strong> Hanya dua nilai piksel, hitam (0) dan putih
+                                            (1), hasil dari thresholding citra grayscale.</li>
+                                    </ul>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Konversi Citra:</strong>
+                                    <ul class="list-disc list-inside ml-5 mt-2 space-y-1">
+                                        <li><strong>RGB → Grayscale:</strong> Mengubah citra berwarna jadi abu-abu
+                                            dengan metode rata-rata atau luminosity.</li>
+                                        <li><strong>Grayscale → Biner:</strong> Mengubah citra abu-abu jadi hitam-putih
+                                            dengan ambang batas (thresholding).</li>
+                                    </ul>
+                                </span>
+                            </li>
+
+                            <!-- Bab 3 -->
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Bit-Plane Slicing</strong> digunakan untuk memisahkan bit-bit pada citra
+                                    grayscale menjadi beberapa lapisan untuk analisis lebih lanjut.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span>Setiap bit-plane menyimpan informasi yang berbeda, dengan BP0 hingga BP-3 lebih
+                                    fokus pada detail halus, sedangkan BP-4 hingga BP-7 mengandung informasi utama
+                                    citra.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Bit-Plane Slicing berguna untuk berbagai aplikasi seperti:</strong>
+                                    <ul class="list-disc list-inside ml-5 mt-2 space-y-1">
+                                        <li><strong>Analisis citra:</strong> Untuk memisahkan detail halus dan informasi
+                                            utama.</li>
+                                        <li><strong>Steganografi:</strong> Menyembunyikan data dalam citra dengan
+                                            mengganti bit pada lapisan LSB.</li>
+                                        <li><strong>Enhancement citra:</strong> Untuk meningkatkan kualitas citra dengan
+                                            mengisolasi informasi penting.</li>
+                                    </ul>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span>Hasil ekstraksi dari 8 bit-plane menghasilkan 8 citra biner, yang masing-masing
+                                    menggambarkan kontribusi tiap bit pada citra asli.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span>Citra dengan hanya BP-0 (LSB) akan terlihat seperti noise, menunjukkan betapa
+                                    sedikitnya informasi yang terkandung dalam bit paling tidak signifikan.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span>Citra dengan hanya BP-7 (MSB) akan menampilkan gambaran utama citra, karena BP-7
+                                    membawa informasi penting yang membentuk tampilan citra secara keseluruhan.</span>
+                            </li>
+
+                            <!-- Bab 4 -->
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Steganografi Digital</strong> adalah teknik menyembunyikan informasi dalam
+                                    media digital agar tidak mudah terdeteksi.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Kategori teknik steganografi menurut Johnson & Katzenbeisser
+                                        (2000):</strong>
+                                    <ul class="list-disc list-inside ml-5 mt-2 space-y-1">
+                                        <li>Substitution Systems</li>
+                                        <li>Transform Domain Techniques</li>
+                                        <li>Spread Spectrum Techniques</li>
+                                        <li>Statistical Methods</li>
+                                        <li>Distortion Techniques</li>
+                                        <li>Cover Generation Methods</li>
+                                    </ul>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Image Steganography</strong> adalah penyisipan data rahasia ke dalam
+                                    gambar digital.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Dua metode utama dalam image steganography:</strong>
+                                    <ul class="list-disc list-inside ml-5 mt-2 space-y-1">
+                                        <li><strong>Domain Spasial:</strong> menyisipkan data langsung pada piksel
+                                            (biasanya di bit paling rendah / LSB).</li>
+                                        <li><strong>Domain Transformasi:</strong> menyisipkan data pada koefisien
+                                            transformasi (seperti DCT, DWT).</li>
+                                    </ul>
+                                </span>
+                            </li>
+
+                            <!-- Bab 5 -->
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><b>LSB Sequential</b> adalah metode steganografi gambar dengan
+                                    menyisipkan data pada bit paling tidak signifikan (LSB) secara
+                                    berurutan.
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span>Penyisipan dimulai dari piksel kiri atas dan dilanjutkan ke kanan dan
+                                    ke bawah
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Kelemahan LSB Sequential:
+                                    </strong>
+                                    <ul class="list-disc list-inside ml-5 mt-2 space-y-1">
+                                        <li>Mudah dideteksi</li>
+                                        <li>Rentan terhadap manipulasi gambar</li>
+                                        <li>Tidak menggunakan enkripsi</li>
+                                        <li>Kapasitas terbatas</li>
+                                        <li>Kurang aman untuk aplikasi nyata</li>
+                                    </ul>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Kelebihan LSB Sequential:
+                                    </strong>
+                                    <ul class="list-disc list-inside ml-5 mt-2 space-y-1">
+                                        <li>Mudah diimplementasikan</li>
+                                        <li>Proses cepat</li>
+                                        <li>Cocok untuk pembelajaran dasar steganografi</li>
+                                    </ul>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><b>LSB Knight Tour</b> adalah metode steganografi gambar yang
+                                    menyisipkan data rahasia ke dalam bit paling tidak signifikan (LSB)
+                                    menggunakan urutan piksel berdasarkan pola gerakan kuda catur.
+                                    </span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span>Gambar dibagi menjadi blok-blok 4 x 4 piksel.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span>Setiap blok dibagi lagi menjadi 4 grup piksel: Left Square, Right
+                                    Square, Right Diamond, Left Diamond.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span>Penyisipan dimulai dari piksel yang ditentukan oleh stego-key dan
+                                    mengikuti urutan grup tertentu.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span>Urutan penelusuran berdasarkan langkah kuda (Knight Tour)
+                                    membuat penyisipan lebih tersembunyi.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Kelebihan LSB Knight Tour:</strong>
+                                    <ul class="list-disc list-inside ml-5 mt-2 space-y-1">
+                                        <li class="text-justify">aman dari serangan karena pola penyisipan sulit ditebak.</li>
+                                        <li class="text-justify">Menyembunyikan jejak keberadaan data (tidak berurutan).</li>
+                                        <li class="text-justify">Lebih tahan terhadap manipulasi atau analisis statistik.</li>
+                                    </ul>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Kelemahan LSB Knight Tour:</strong>
+                                    <ul class="list-disc list-inside ml-5 mt-2 space-y-1">
+                                        <li class="text-justify">Implementasi lebih kompleks.</li>
+                                        <li class="text-justify">Butuh sinkronisasi stego-key antara pengirim dan penerima.</li>
+                                        <li class="text-justify">Piksel sisa (jika ukuran gambar tidak kelipatan 4) tidak bisa
+                                            digunakan.</li>
+                                        <li class="text-justify">Kecepatan penyisipan bisa lebih lambat dibanding LSB biasa.</li>
+                                    </ul>
+                                </span>
+                            </li>
+
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Kriteria Steganografi yang Baik:
+                                    </strong>
+                                    <ul class="list-disc list-inside ml-5 mt-2 space-y-1">
+                                        <li>Fidelity: Citra tetap terlihat alami setelah disisipi pesan (tidak
+                                            terdeteksi secara visual).</li>
+                                        <li>Robustness: Pesan tetap bisa diekstraksi meskipun gambar
+                                            dimanipulasi (kompresi, rotasi, cropping, dll).</li>
+                                        <li>Recovery: Data rahasia harus dapat diambil kembali secara utuh
+                                            dan valid.</li>
+                                        <li>Capacity: Kapasitas penyisipan data besar tanpa menurunkan
+                                            kualitas visual citra secara signifikan.</li>
+                                    </ul>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Structural Similarity Index Metric (SSIM):
+                                    </strong>
+                                    <ul class="list-disc list-inside ml-5 mt-2 space-y-1">
+                                        <li>Mengukur tingkat kemiripan antara dua gambar (asli vs stego)</li>
+                                        <li>Komponen Penilaian:
+                                            <ul class="list-disc list-inside ml-5 mt-2 space-y-1">
+                                                <li>Luminance (L): Perbandingan kecerahan</li>
+                                                <li>Contrast (C): Perbandingan terang-gelap</li>
+                                                <li>Structural (S): Perbandingan pola/detail</li>
+                                            </ul>
+                                        </li>
+                                        <li>Rentang Nilai: -1 sampai 1 (semakin mendekati 1, gambar semakin
+                                            mirip)</li>
+                                    </ul>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- End Rangkuman -->
+
+
+                <!-- Button Next and Back -->
+                <div class="max-w-4xl w-full mb-3 px-5 shadow-none bg-white py-4 flex justify-between items-center">
+                    <button onclick="window.location.href='/quiz/start/6/{{user_id}}'"
+                        class="bg-emerald-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-emerald-200 shadow-md">
+                        Halaman Sebelumnya
+                    </button>
+                    <p class="hidden md:block md:text-base">Copyright © 2025 by StegoLearn</p>
+                    <button onclick="window.location.href='/quiz/start/final/{{user_id}}'"
+                        class="bg-blue-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-blue-200 shadow-md">
+                        Halaman Selanjutnya
+                    </button>
+                </div>
+                <!-- End Button Next and Back -->
+
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/flash_hidden.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dropdown_sidebar.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,538 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Materi 02</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/learning.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-gray-100 w-full overflow-scroll h-full flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <!-- Materi  -->
+                <div class="max-w-4xl  mb-5 mt-20 bg-white rounded-md shadow-lg">
+                    <!-- Judul Bab -->
+                    <div class="bg-emerald-500 px-6 py-4 text-center">
+                        <h2 class="text-2xl font-bold text-white">Perbedaan Steganografi vs Kriptografi</h2>
+                    </div>
+
+                    <!-- Tujuan Pembelajaran -->
+                    <div class="px-6 py-5">
+                        <h3 class="text-2xl font-semibold text-emerald-500 mb-3">Tujuan Pembelajaran</h3>
+                        <div class="border-4 border-dashed border-emerald-300 rounded-md p-5 bg-gray-100">
+                            <ul class="list-disc list-inside space-y-3 text-gray-800">
+                                <li class="flex items-center">
+                                    <span class="mr-2 text-orange-500">✅</span>
+                                    Memahami kelebihan steganografi dengan kriptografi dalam
+                                    konteks keamanan komunikasi.
+                                </li>
+                                <li class="flex items-center">
+                                    <span class="mr-2 text-orange-500">✅</span>
+                                    Memahami perbedaan konsep antara steganografi dan
+                                    kriptografi dalam pengamanan informasi.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Pengantar Materi -->
+                    <div class="px-6 py-4 border-t border-gray-300 space-y-4 text-justify">
+                        <p class="text-justify">
+                            <i>Information hiding</i> mencakup berbagai disiplin ilmu yang saling
+                            melengkapi, di antaranya adalah kriptografi dan steganografi, yang
+                            masing-masing memiliki peran unik dalam menjaga kerahasiaan dan
+                            keamanan informasi. Berikut adalah penjelasan tentang keduanya.
+                        </p>
+                        <p class="text-justify">
+                            <strong>
+                                Kriptografi adalah ilmu dan seni untuk mengamankan pesan
+                                dengan cara mengubah isi (content) pesan menjadi bentuk yang tidak
+                                dapat dipahami oleh pihak yang tidak berwenang
+                            </strong>. Proses ini melibatkan
+                            penggunaan algoritma matematis untuk mengenkripsi data, sehingga
+                            pesan asli (<i>plaintext</i>) berubah menjadi bentuk yang sulit dimengerti
+                            (<i>ciphertext</i>). <strong>
+                                Tujuan utama dari kriptografi adalah melindungi
+                                kerahasiaan dan integritas pesan
+                            </strong>, sehingga meskipun pesan tersebut
+                            berhasil diakses oleh pihak ketiga, mereka tidak dapat memahami isi
+                            pesan tanpa kunci dekripsi yang benar. Dengan demikian, kriptografi
+                            memastikan bahwa hanya pihak yang berwenang yang dapat
+                            membaca pesan tersebut.
+                        </p>
+                        <div class="flex flex-col items-center">
+                            <img src="{{ url_for('static', filename='img/2.png') }}"
+                                alt="Illustrasi bagaimana cara kerja kriptografi." class="w-3/4">
+                            <p class="text-sm text-gray-800 mt-2"><b>Gambar 2</b> Illustrasi bagaimana cara kerja
+                                kriptografi.</p>
+                        </div>
+                        <p class="text-justify">Pesan yang dienkripsi menggunakan kriptografi sering kali
+                            menghasilkan <i>ciphertext</i> yang tampak mencurigakan bagi pengamat,
+                            sehingga keberadaannya dapat terdeteksi. Steganografi menjadi solusi
+                            di negara-negara yang melarang penggunaan enkripsi atau dalam
+                            kondisi di mana penggunaan kriptografi dapat menarik perhatian yang
+                            tidak diinginkan. Hal ini berbeda dengan steganografi, yang merupakan
+                            seni dan ilmu menyembunyikan keberadaan (<i>existence</i>) pesan dalam
+                            media tertentu, sehingga pihak ketiga tidak menyadari bahwa ada
+                            pesan yang disembunyikan. Media yang sering digunakan meliputi
+                            gambar, audio, video, atau teks. Berbeda dengan kriptografi yang
+                            mengamankan isi pesan, steganografi bertujuan menghindari perhatian
+                            atau mengurangi kecurigaan dari pihak yang tidak diinginkan. Pesan
+                            tersembunyi ini biasanya disisipkan ke dalam media dengan cara yang
+                            sulit dideteksi, sehingga media terlihat atau terdengar seperti biasa</p>
+                        <div class="flex flex-col items-center">
+                            <img src="{{ url_for('static', filename='img/1.png') }}"
+                                alt="Illustrasi bagaimana cara kerja Steganografi." class="w-3/4">
+                            <p class="text-sm text-gray-800 mt-2"><b>Gambar 3</b> Illustrasi bagaimana cara kerja
+                                Steganografi.</p>
+                        </div>
+                        <p class="text-justify">Dalam praktiknya, kedua teknik ini sering digabungkan untuk
+                            meningkatkan keamanan pesan. Misalnya, pesan terl ebih dahulu
+                            dienkripsi menggunakan kriptografi, kemudian disembunyikan ke dalam
+                            media menggunakan steganografi. Dengan demikian, bahkan jika
+                            pesan tersembunyi ditemukan, isi pesan tetap terlindungi karena harus
+                            didekripsi terlebih dahulu.
+                        </p>
+                        <p class="text-justify">Penggunaan gabungan ini dapat memberikan tingkat keamanan
+                            yang lebih tinggi dan sangat efektif dalam situasi di mana komunikasi
+                            harus dilakukan dengan sangat hati-hati.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Latihan -->
+                <div class="max-w-4xl w-full bg-white shadow-lg my-5">
+                    <!-- Header -->
+                    <div class="px-5 py-2 bg-emerald-500 mb-5">
+                        <h2 class="text-xl font-semibold text-white">Aktivitas 2</h2>
+                    </div>
+
+                    <!-- Soal 1: Pilihan Ganda -->
+                    <div id="soal-1" class="soal-item px-6 bg-white   rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <button onclick="Intruksi()"
+                                class="flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white font-semibold rounded-lg hover:bg-emerald-300 transition duration-200 shadow">
+                                <ion-icon name="information-circle-outline" class="text-xl"></ion-icon>
+                                Instruksi Pengerjaan
+                            </button>
+                        </div>
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 1</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold mb-3">
+                                Perhatikan pernyataan berikut:
+                            </p>
+                            <p class="text-justify mb-3"><i>
+                                    "Dalam suatu skenario, sebuah organisasi menyisipkan pesan rahasia ke dalam file
+                                    audio yang biasa digunakan untuk pelatihan daring. Tanpa ada yang menyadari, pesan
+                                    tersebut berhasil dikirimkan tanpa menarik perhatian.</i>
+                            </p>
+                            <p class="font-semibold">
+                                Pernyataan yang paling tepat menjelaskan teknik yang digunakan organisasi tersebut
+                                adalah…
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal1-a" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-200 text-left transition hover:shadow-md">
+                                Organisasi menggunakan steganografi untuk menyembunyikan pesan dalam file audio</button>
+                            <button type="button" id="soal1-b" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-200 text-left transition hover:shadow-md">
+                                Organisasi mengenkripsi pesan untuk menyulitkan akses pihak ketiga</button>
+                            <button type="button" id="soal1-c" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-200 text-left transition hover:shadow-md">
+                                Organisasi menggunakan kriptografi untuk mengaburkan isi file audio</button>
+                            <button type="button" id="soal1-d" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-200 text-left transition hover:shadow-md">
+                                Organisasi mengacak pesan agar tidak bisa dikenali oleh sistem pendeteksi</button>
+                            <button type="button" id="soal1-e" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-200 text-left transition hover:shadow-md">
+                                Organisasi mengirim pesan secara langsung tanpa perlindungan</button>
+                        </div>
+
+                        <div id="feedback" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 2: Pilihan Ganda -->
+                    <div id="soal-2" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 2</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold pb-3">
+                                Perhatikan pernyataan berikut:
+                            </p>
+                            <p class="pb-3">
+                                <i>"Seorang pengguna ingin menyampaikan informasi rahasia tanpa menimbulkan kecurigaan
+                                    terhadap keberadaan pesan tersebut. Ia menyembunyikan informasi dalam sebuah gambar
+                                    yang terlihat biasa."</i>
+                            </p>
+                            <p class="font-semibold">
+                                Dari kasus tersebut, steganografi lebih tepat digunakan dibanding kriptografi karena…
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal2-a" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Karena steganografi mengubah bentuk pesan menjadi tidak terbaca</button>
+                            <button type="button" id="soal2-b" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Karena kriptografi tidak efektif dalam menyembunyikan isi pesan</button>
+                            <button type="button" id="soal2-c" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Karena steganografi menyembunyikan eksistensi pesan sehingga tidak mencurigakan</button>
+                            <button type="button" id="soal2-d" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Karena kriptografi hanya bekerja pada teks dan bukan gambar</button>
+                            <button type="button" id="soal2-e" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Karena steganografi dapat menghapus pesan setelah dibaca</button>
+                        </div>
+
+                        <div id="feedback-2" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 3: Pilihan Ganda -->
+                    <div id="soal-3" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 3</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded mb-4">
+                            <p class="font-semibold pb-3">
+                                Perhatikan pernyataan berikut:
+                            </p>
+                            <p class="pb-3">
+                                <i>"Seseorang menggabungkan dua teknik, yaitu mengubah isi pesan agar tidak terbaca,
+                                    lalu menyisipkannya ke dalam sebuah video.</i>
+                            </p>
+                            <p class="font-semibold">
+                                Manfaat utama dari penggabungan teknik kriptografi dan steganografi ini adalah...
+                            </p>
+                        </div>
+
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal3-a" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menyulitkan proses pengiriman pesan</button>
+                            <button type="button" id="soal3-b" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Meningkatkan ukuran file secara drastis</button>
+                            <button type="button" id="soal3-c" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menyediakan dua lapis perlindungan: isi dan keberadaan pesan</button>
+                            <button type="button" id="soal3-d" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menjadikan pesan tidak mungkin didekripsi</button>
+                            <button type="button" id="soal3-e" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menghilangkan risiko kehilangan data</button>
+                        </div>
+                        <div id="feedback-3" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 4: Pilihan Ganda -->
+                    <div id="soal-4" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 4</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded mb-4">
+                            <p class="font-semibold pb-3">
+                                Berikut ini adalah pernyataan terkait kriptografi dan steganografi:
+                            </p>
+                            <ul class="list-disc list-outside space-y-2 pb-3 px-5">
+                                <li>Kriptografi menjaga kerahasiaan isi pesan</li>
+                                <li>Steganografi menyembunyikan keberadaan pesan</li>
+                                <li>Steganografi membuat pesan tidak bisa diakses sama sekali</li>
+                                <li>Kriptografi mengacak data sehingga tidak bisa dikenali secara langsung</li>
+                            </ul>
+                            <p class="font-semibold">Kombinasi yang benar tentang karakteristik masing-masing teknik
+                                adalah…</p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal4-a" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                1 dan 2</button>
+                            <button type="button" id="soal4-b" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                1 dan 3</button>
+                            <button type="button" id="soal4-c" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                2 dan 4</button>
+                            <button type="button" id="soal4-d" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                3 dan 4</button>
+                            <button type="button" id="soal4-e" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Semua pernyataan salah</button>
+                        </div>
+                        <div id="feedback-4" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <div class="flex justify-between mt-4 p-6">
+                        <button onclick="prevSoal()" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">Soal
+                            Sebelumnya</button>
+                        <button onclick="nextSoal()"
+                            class="px-4 py-2 bg-teal-500 text-white rounded hover:bg-emerald-600">Soal
+                            Selanjutnya</button>
+                    </div>
+                </div>
+
+                <!-- Button Next and Back -->
+                <div class="max-w-4xl w-full mb-3 px-5 shadow-none bg-white py-4 flex justify-between items-center">
+                    <button onclick="window.location.href='/learning/chapter/1/1/{{user_id}}'"
+                        class="bg-emerald-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-emerald-200 shadow-md">
+                        Halaman Sebelumnya
+                    </button>
+                    <p class="hidden md:block md:text-base">Copyright © 2025 by StegoLearn</p>
+                    <button onclick="window.location.href='/learning/chapter/1/3/{{user_id}}'"
+                        class="bg-blue-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-blue-200 shadow-md">
+                        Halaman Selanjutnya
+                    </button>
+                </div>
+                <!-- End Button Next and Back -->
+            </div>
+            <!-- End Konten -->
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ url_for('static', filename='js/flash_hidden.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dropdown_sidebar.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/instruct_pilgan.js') }}"></script>
+
+    <script>
+        let currentSoal = 1;
+        const totalSoal = 4; // Ubah sesuai jumlah soal
+
+        // Inisialisasi status jawaban
+        const statusJawaban = Array(totalSoal + 1).fill(false); // indeks mulai dari 1
+
+
+        function showSoal(no) {
+            for (let i = 1; i <= totalSoal; i++) {
+                const el = document.getElementById(`soal-${i}`);
+                if (el) {
+                    el.classList.toggle('hidden', i !== no);
+                }
+            }
+        }
+
+        function nextSoal() {
+            if (statusJawaban[currentSoal]) {
+                if (currentSoal < totalSoal) {
+                    currentSoal++;
+                    showSoal(currentSoal);
+                }
+            } else {
+                Swal.fire({
+                    icon: 'warning',
+                    title: '⚠️ Oops!',
+                    text: '😅 Kamu harus menjawab soal ini dengan benar terlebih dahulu!',
+                    confirmButtonText: 'Mengerti 👍',
+                    confirmButtonColor: '#10B981' // emerald
+                });
+            }
+
+        }
+
+
+        function prevSoal() {
+            if (currentSoal > 1) {
+                currentSoal--;
+                showSoal(currentSoal);
+            }
+        }
+
+        // Tampilkan soal pertama saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => showSoal(currentSoal));
+    </script>
+
+    <script>
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        function checkJawaban1(el) {
+            const container = document.getElementById("feedback");
+            const jawabanBenar = "Organisasi menggunakan steganografi untuk menyembunyikan pesan dalam file audio";
+            const semuaTombol = document.querySelectorAll("#soal-1 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[1] = true; // ✅ update status soal 1 jadi benar
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[1] = false;
+            }
+        }
+
+        function checkJawaban2(el) {
+            const container = document.getElementById("feedback-2");
+            const jawabanBenar = "Karena steganografi menyembunyikan eksistensi pesan sehingga tidak mencurigakan";
+            const semuaTombol = document.querySelectorAll("#soal-2 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[2] = true; // ✅ update status soal 1 jadi benar
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[2] = false;
+            }
+        }
+
+        function checkJawaban3(el) {
+            const container = document.getElementById("feedback-3");
+            const jawabanBenar = "Menyediakan dua lapis perlindungan: isi dan keberadaan pesan";
+            const semuaTombol = document.querySelectorAll("#soal-3 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[3] = true; // ✅ update status soal 1 jadi benar
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[3] = false;
+            }
+        }
+
+        function checkJawaban4(el) {
+            const container = document.getElementById("feedback-4");
+            const jawabanBenar = "1 dan 2";
+            const semuaTombol = document.querySelectorAll("#soal-4 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[4] = true; // ✅ update status soal 1 jadi benar
+
+                // 🔄 Kirim progres ke server sebelum tampilkan alert
+                fetch('/api/progress/learning/1/activity/2/{{ user_id }}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            "X-CSRFToken": csrfToken
+                        },
+                        body: JSON.stringify({
+                            userID: '{{ user_id }}',
+                            activity: 'aktivitas2',
+                            progres: 4
+                        })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log('Progress updated:', data);
+
+                        // 🎉 Setelah sukses update, tampilkan SweetAlert
+                        Swal.fire({
+                            title: 'Selamat! 🎉',
+                            text: 'Kamu telah menyelesaikan materi ini. Silakan lanjut ke halaman berikutnya.',
+                            icon: 'success',
+                            confirmButtonText: 'Lanjut'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                window.location.href = data.next_url; // ➡️ Arahkan ke halaman selanjutnya
+                            }
+                        });
+                    })
+                    .catch(err => {
+                        console.error('Gagal update progress:', err);
+                        Swal.fire({
+                            title: 'Oops!',
+                            text: 'Gagal menyimpan progres. Coba lagi nanti.',
+                            icon: 'error'
+                        });
+                    });
+
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[4] = false;
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Rangkuman Bab 2</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/learning.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-gray-100 w-full overflow-scroll h-full flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <!-- Rangkuman -->
+                <div
+                    class="max-w-4xl w-full my-5 pt-3 mt-20 bg-gradient-to-r from-emerald-500 to-emerald-600 shadow-xl">
+                    <h2 class="text-2xl font-bold text-white text-center mb-4">Rangkuman Bab 2</h2>
+                    <div class="px-8 py-6 bg-white shadow-md text-gray-800">
+                        <ul class="space-y-4 text-base leading-relaxed">
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Citra Digital</strong>: Representasi gambar 2D berbentuk matriks piksel,
+                                    setiap piksel punya koordinat (x, y) dan nilai intensitas.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Jenis Citra:</strong>
+                                    <ul class="list-disc list-inside ml-5 mt-2 space-y-1">
+                                        <li><strong>Citra RGB (24-bit):</strong> Tiga kanal warna (Merah, Hijau, Biru),
+                                            menghasilkan jutaan kombinasi warna.</li>
+                                        <li><strong>Citra Grayscale (8-bit):</strong> Satu kanal warna abu-abu, nilai
+                                            piksel
+                                            antara 0–255.
+                                        </li>
+                                        <li><strong>Citra Biner:</strong> Hanya dua nilai piksel, hitam (0) dan putih
+                                            (1), hasil
+                                            dari thresholding citra grayscale.</li>
+                                    </ul>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-semibold">•</span>
+                                <span><strong>Konversi Citra:</strong>
+                                    <ul class="list-disc list-inside ml-5 mt-2 space-y-1">
+                                        <li><strong>RGB → Grayscale:</strong> Mengubah citra berwarna jadi abu-abu
+                                            dengan metode rata-rata atau luminosity.</li>
+                                        <li><strong>Grayscale → Biner:</strong> Mengubah citra abu-abu jadi hitam-putih
+                                            dengan ambang batas (thresholding).</li>
+                                    </ul>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- End Rangkuman -->
+
+
+                <!-- Button Next and Back -->
+                <div class="max-w-4xl w-full mb-3 px-5 shadow-none bg-white py-4 flex justify-between items-center">
+                    <button onclick="window.location.href='/learning/chapter/2/3/{{user_id}}'"
+                        class="bg-emerald-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-emerald-200 shadow-md">
+                        Halaman Sebelumnya
+                    </button>
+                    <p class="hidden md:block md:text-base">Copyright © 2025 by StegoLearn</p>
+                    <button onclick="window.location.href='/quiz/start/2/{{user_id}}'"
+                        class="bg-blue-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-blue-200 shadow-md">
+                        Halaman Selanjutnya
+                    </button>
+                </div>
+                <!-- End Button Next and Back -->
+
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/flash_hidden.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dropdown_sidebar.js') }}"></script> 
+</body>
+
+</html>

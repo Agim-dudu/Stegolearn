@@ -1,0 +1,711 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Materi 09</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+    <!-- CodeMirror Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- SweetAlert Stylesheet -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/learning.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-white w-full overflow-scroll h-full pt-14 flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <!-- Aktivitas -->
+                <div class="w-5/6 mx-auto bg-gray-100 rounded-md shadow-lg my-5">
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Ayo Lakukan
+                        </h2>
+                    </div>
+                    <p class="py-5 px-5 text-justify font-bold">Aktivitas Individu: Konversi Citra RGB ke Grayscale dan
+                        Biner.</p>
+                    <p class="pb-5 px-5 text-justify">Pada aktivitas ini, Anda akan menggunakan Bahasa pemrograman
+                        python untuk membuat program Konversi Citra RGB ke Grayscale dan Biner menggunakan pustaka PIL
+                        (Pillow) dan OpenCV untuk memuat dan memproses gambar.</p>
+                    <p class="pb-5 px-5 text-justify font-bold">a. Menggunakan Library OpenCV</p>
+                    <p class="pb-5 px-5 text-justify">OpenCV adalah library yang sangat populer untuk pemrosesan gambar.
+                        Berikut adalah cara mengubah gambar RGB ke grayscale dan citra biner menggunakan OpenCV.</p>
+                    <p class="pb-5 px-5 text-justify font-bold">Petunjuk Pengerjaan:</p>
+                    <ul class="px-10 list-decimal space-y-2 mb-5">
+                        <li class="text-base text-left">Unduh gambar patung bekantan pada link berikut:
+                        </li>
+                        <li class="text-base text-left">masukkan gambar terlebih dahulu ke dalam folder yang sudah
+                            disediakan.
+                        </li>
+                        <li class="text-base text-left">Selanjutnya tuliskan code program seperti di bawah ini untuk
+                            konversi gambar yang telah di unduh menjadi grayscale mengguakan library OpenCV.
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-200 rounded-t-md">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                                <button id="copyCodeBtn"
+                                    class="flex items-center p-1 px-2 text-base bg-yellow-500 text-white rounded hover:bg-yellow-300">
+                                    <ion-icon name="copy" class="mr-2"></ion-icon> Salin Kode
+                                </button>
+                            </div>
+                            <div class="mb-3">
+                                <textarea id="code" name="code" class="w-full h-full focus:outline-none" readonly>
+# Contoh kode Python
+import cv2
+# Membaca Gambar RGB
+image = cv2.imread("path_gambar_kalian")
+# Mengubah Gambar RGB ke Grayscale
+gray_image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+# Menyimpan Gambar
+cv2.imwrite("nama.jpg", gray_image)</textarea>
+                            </div>
+                        </li>
+                        <li class="text-base text-left">Hasilnya citra yang kamu unduh tadi dirubah menjadi citra
+                            grayscale
+                        </li>
+                        <li class="text-base text-left">Selanjutnya ubah dan tambahkan kode berikut ini untuk
+                            mengonversinya menjadi citra biner.
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-200 rounded-t-md">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                                <button id="copyCodeBtn1"
+                                    class="flex items-center p-1 px-2 text-base bg-yellow-500 text-white rounded hover:bg-yellow-300">
+                                    <ion-icon name="copy" class="mr-2"></ion-icon> Salin Kode
+                                </button>
+                            </div>
+                            <div class="mb-3">
+                                <textarea id="code1" name="code1" class="w-full h-full focus:outline-none" readonly>
+# Contoh kode Python
+import cv2
+# Membaca Gambar RGB
+image = cv2.imread("path_gambar_kalian")
+# Mengubah Gambar RGB ke Grayscale
+gray_image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+# Mengubah Gambar Grayscale ke Biner
+binary_image = cv2.threshold(gray_image, 127, 255, cv2.THRESH_BINARY)
+# Menyimpan Gambar
+cv2.imwrite("nama.jpg", binary_image)</textarea>
+                            </div>
+                        </li>
+                        <li class="text-base text-left">Sampai disini kalian maka kalian sudah berhasil mengubah gambar
+                            rgb menjadi citra grayscale dan biner menggunakan library OpenCV.
+                        </li>
+                    </ul>
+                    <p class="pb-5 px-5 text-justify font-bold">b. Menggunakan Library Pillow</p>
+                    <p class="pb-5 px-5 text-justify">Pillow adalah library lain yang lebih ringan untuk pemrosesan
+                        gambar. Berikut adalah cara mengonversi RGB ke grayscale dan citra biner dengan menggunakan
+                        Pillow.</p>
+                    <p class="pb-5 px-5 text-justify font-bold">Petunjuk Pengerjaan:</p>
+                    <ul class="px-10 list-decimal space-y-2 mb-5">
+                        <li class="text-base text-left">Unduh gambar patung bekantan pada link berikut:
+                        </li>
+                        <li class="text-base text-left">masukkan gambar terlebih dahulu ke dalam folder yang sudah
+                            disediakan.
+                        </li>
+                        <li class="text-base text-left">Selanjutnya tuliskan code program seperti di bawah ini untuk
+                            konversi gambar yang telah di unduh menjadi grayscale mengguakan library Pillow.
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-200 rounded-t-md">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                                <button id="copyCodeBtn2"
+                                    class="flex items-center p-1 px-2 text-base bg-yellow-500 text-white rounded hover:bg-yellow-300">
+                                    <ion-icon name="copy" class="mr-2"></ion-icon> Salin Kode
+                                </button>
+                            </div>
+                            <div class="mb-3">
+                                <textarea id="code2" name="code2" class="w-full h-full focus:outline-none" readonly>
+# Contoh kode Python
+from PIL import Image
+# Membaca Gambar RGB
+image = Image.open("path_gambar_kalian")
+# Mengubah Gambar RGB ke Grayscale
+gray_image = image.convert('L')
+# Menyimpan Gambar
+gray_image.save("nama.png")</textarea>
+                            </div>
+                        </li>
+                        <li class="text-base text-left">Hasilnya citra yang kamu unduh tadi dirubah menjadi citra
+                            grayscale
+                        </li>
+                        <li class="text-base text-left">Selanjutnya ubah dan tambahkan kode berikut ini untuk
+                            mengonversinya menjadi citra biner.
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-200 rounded-t-md">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                                <button id="copyCodeBtn3"
+                                    class="flex items-center p-1 px-2 text-base bg-yellow-500 text-white rounded hover:bg-yellow-300">
+                                    <ion-icon name="copy" class="mr-2"></ion-icon> Salin Kode
+                                </button>
+                            </div>
+                            <div class="mb-3">
+                                <textarea id="code3" name="code3" class="w-full h-full focus:outline-none" readonly>
+# Contoh kode Python
+from PIL import Image
+# Membaca Gambar RGB
+image = Image.open("path_gambar_kalian")
+# Mengubah Gambar RGB ke Grayscale
+gray_image = image.convert('L')
+# Mengubah Gambar Grayscale ke Biner
+binary_image = gray_image.point(lambda p: 255 if p > 127 else 0)
+# Menyimpan Gambar
+binary_image.save("nama.png")</textarea>
+                            </div>
+                        </li>
+                        <li id="editor" class="text-base text-left">Sampai disini kalian maka kalian sudah berhasil
+                            mengubah
+                            gambar rgb menjadi citra grayscale dan biner menggunakan library Pillow.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Code Editor-->
+                <div class="w-5/6 mx-auto bg-gray-100 rounded-md shadow-lg my-5">
+                    <div class="flex items-center justify-between py-2 px-5 bg-gray-200 rounded-t-md">
+                        <span class="text-base font-semibold text-black">Kode</span>
+                        <!-- Hidden Input File -->
+                        <input type="file" id="fileInput" name="image" accept=".jpg, .jpeg, .png" accept="image/*"
+                            class="hidden">
+                        <div class="flex space-x-2"> <button id="uploadButton"
+                                class="flex items-center p-1 px-2 text-base bg-green-500 text-white rounded hover:bg-green-300">
+                                <ion-icon name="cloud-upload" class="mr-2"></ion-icon> Upload
+                            </button>
+                            <button id="copyPathBtn"
+                                class="flex items-center p-1 px-2 text-base bg-yellow-500 text-white rounded hover:bg-yellow-300">
+                                <ion-icon name="copy" class="mr-2"></ion-icon> Salin Path
+                            </button>
+                            <button id="runButton"
+                                class="flex items-center p-1 px-2 text-base bg-blue-500 text-white rounded hover:bg-blue-300">
+                                <ion-icon name="play" class="mr-2"></ion-icon> Jalankan
+                            </button></div>
+                    </div>
+                    <form id="editorForm" method="POST" action="/learning/13/running">
+                        {% if code %}
+                        <textarea id="code4" name="code4" class="w-full h-full focus:outline-none">{{ code }}</textarea>
+                        {% else %}
+                        <textarea id="code4" name="code4"
+                            class="w-full h-full focus:outline-none">#Tulis Disini...</textarea>
+                        {% endif %}
+                    </form>
+                    <!-- Output Section -->
+                    <div class="col-span-12 md:col-span-4 h-full">
+                        <!-- Output Header -->
+                        <div class="flex items-center justify-between p-3 bg-gray-300">
+                            <div class="flex items-center">
+                                <ion-icon name="eye-outline" class="mr-2"></ion-icon>
+                                <h2 class="text-black font-extrabold">Output</h2>
+                            </div>
+                            {% if image_path and output %}
+                            <div class="flex gap-3">
+                                <a href="{{ image_path }}" download
+                                    class="flex items-center p-1 px-2 text-base bg-blue-500 text-white rounded hover:bg-blue-300">
+                                    <ion-icon name="download" class="mr-2"></ion-icon> Unduh Gambar
+                                </a>
+                                <a href="{{ code_path }}" download
+                                    class="flex items-center p-1 px-2 text-base bg-green-500 text-white rounded hover:bg-blue-300">
+                                    <ion-icon name="download" class="mr-2"></ion-icon> Unduh Kode
+                                </a>
+                                <a href=""
+                                    class="flex items-center text-base py-1 px-2 bg-red-500 text-white rounded hover:bg-blue-300">
+                                    <ion-icon name="trash" class="mr-2"></ion-icon> Hapus
+                                </a>
+                            </div>
+                            {% elif image_path %}
+                            <div class="flex gap-3">
+                                <a href="{{ image_path }}" download
+                                    class="flex items-center p-1 px-2 text-base bg-blue-500 text-white rounded hover:bg-blue-300">
+                                    <ion-icon name="download" class="mr-2"></ion-icon> Unduh Gambar
+                                </a>
+                                <a href="{{ code_path }}" download
+                                    class="flex items-center p-1 px-2 text-base bg-green-500 text-white rounded hover:bg-green-300">
+                                    <ion-icon name="download" class="mr-2"></ion-icon> Unduh Kode
+                                </a>
+                                <a href=""
+                                    class="flex items-center text-base py-1 px-2 bg-red-500 text-white rounded hover:bg-red-300">
+                                    <ion-icon name="trash" class="mr-2"></ion-icon> Hapus
+                                </a>
+                            </div>
+                            {% elif output %}
+                            <a href="{{ code_path }}" download
+                                class="flex items-center p-1 px-2 text-base bg-green-500 text-white rounded hover:bg-blue-300">
+                                <ion-icon name="download" class="mr-2"></ion-icon> Unduh Kode
+                            </a>
+                            {% endif %}
+                        </div>
+                        <!-- Output Content -->
+                        <div class="p-3 h-full bg-gray-50 text-sm text-gray-800">
+                            <div class="output-container">
+                                {% if image_path %}
+                                <!-- Gambar hasil pengolahan -->
+                                <div class="flex justify-center items-center space-x-10">
+                                    <!-- Gambar Asli -->
+                                    <div>
+                                        <h3 class="text-center text-lg font-semibold">Gambar Asli</h3>
+                                        <img src="{{ image_upload }}" alt="Gambar Asli"
+                                            class="max-w-full max-h-72 object-contain border border-gray-300 shadow-md" />
+                                    </div>
+
+                                    <!-- Gambar Grayscale -->
+                                    <div>
+                                        <h3 class="text-center text-lg font-semibold">Output</h3>
+                                        <img src="{{ image_path }}" alt="Hasil Stegano"
+                                            class="max-w-full max-h-72 object-contain border border-gray-300 shadow-md" />
+                                    </div>
+                                </div>
+                                {% endif %}
+
+                                {% if output %}
+                                <!-- Output teks dari kode yang dieksekusi -->
+                                <pre class="font-medium text-xl mt-4">{{ output }}</pre>
+                                {% endif %}
+
+                                {% if not image_path and not output %}
+                                <p class="text-gray-500 font-medium text-xl">Tidak ada output....</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Code Editor-->
+
+                <!-- Cari Tahu-->
+                <div class="w-5/6 mx-auto bg-gray-100 rounded-md shadow-lg my-5">
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Ayo Cari Tahu
+                        </h2>
+                    </div>
+                    <p class="py-5 px-5 text-justify">Setelah kalian melakuakan aktivitas diatas ayo kita
+                        bedah dan cari
+                        tahu proses dan cara kerja dari kode program pertama yang telah kalian buat.</p>
+                    <ul class="px-10 list-decimal space-y-2 mb-5">
+                        <li class="text-base text-left font-bold">Memuat Pustaka Yang diperlukan
+                            <ul class="px-4 list-disc space-y-2 mb-5">
+                                <li class="text-base text-left font-normal pt-3"><b>PIL (Pillow):</b>
+                                    Digunakan untuk
+                                    memuat dan
+                                    memproses
+                                    citra. PIL adalah pustaka Python yang sangat berguna untuk berbagai
+                                    operasi
+                                    manipulasi citra.
+                                </li>
+                                <li class="text-base text-left font-normal"><b>OpenCV:</b>Digunakan untuk memuat dan
+                                    memproses citra. OpenCV adalah pustaka Python yang sangat berguna untuk berbagai
+                                    operasi manipulasi citra.</li></ul>
+                                    <div
+                                        class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-200 rounded-t-md">
+                                        <span class="text-base font-semibold text-black">Code Program</span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <textarea id="code5" name="code5" class="w-full h-full focus:outline-none"
+                                            readonly>
+import cv2
+from PIL import Image</textarea>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="text-base text-left font-bold">Memuat Citra
+                            <ul class="px-4 list-disc space-y-2 mb-5">
+                                <li class="text-base text-left font-normal pt-3">Menggunakan
+                                    <b>cv2.imread</b>untuk memuat citra dari file. Anda harus mengganti
+                                    <b>'path_gambar_kalian'</b> dengan path yang sesuai dari citra yang
+                                    ingin Anda
+                                    gunakan.
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">Menggunakan
+                                    <b>Image.open()</b>untuk memuat citra dari file. Anda harus mengganti
+                                    <b>'path_gambar_kalian'</b> dengan path yang sesuai dari citra yang
+                                    ingin Anda
+                                    gunakan.
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">File citra dapat berupa
+                                    format umum
+                                    seperti JPG, PNG, BMP, dll..</li></ul>
+                                    <div
+                                        class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-200 rounded-t-md">
+                                        <span class="text-base font-semibold text-black">Code Program</span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <textarea id="code6" name="code6" class="w-full h-full focus:outline-none"
+                                            readonly>
+image = Image.open("path_gambar_kalian")
+image = cv2.imread("path_gambar_kalian")</textarea>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="text-base text-left font-bold">Konversi Citra RGB ke Grayscale
+                            <ul class="px-4 list-disc space-y-2 mb-5">
+                                <li class="text-base text-left font-normal pt-3">Menggunakan <b>cv2.cvtColor</b> untuk
+                                    mengubah citra rgb ke grayscale dengan library OpenCV.
+                                </li>
+                                <li class="text-base text-left font-normal">Menggunakan <b>image.convert</b> untuk
+                                    mengubah citra rgb ke grayscale dengan library Pillow.
+                                </li></ul>
+                                <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-200 rounded-t-md">
+                                    <span class="text-base font-semibold text-black">Code Program</span>
+                                </div>
+                                <div class="mb-3">
+                                    <textarea id="code7" name="code7" class="w-full h-full focus:outline-none" readonly>
+gray_image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+gray_image = image.convert('L')</textarea>
+                                </div>
+                        </li>
+                    </ul>
+                    </li>
+                    <li class="text-base text-left font-bold">Konversi Citra Grayscale ke Biner
+                        <ul class="px-4 list-disc space-y-2 mb-5">
+                            <li class="text-base text-left font-normal pt-3">Menggunakan <b>cv2.threshold</b> untuk
+                                mengubah citra grayscale ke binary dengan library OpenCV.
+                            </li>
+                            <li class="text-base text-left font-normal">Menggunakan <b>gray_image.point</b> untuk
+                                mengubah citra grayscale ke binary dengan library Pillow.</li></ul>
+                                <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-200 rounded-t-md">
+                                    <span class="text-base font-semibold text-black">Code Program</span>
+                                </div>
+                                <div class="mb-3">
+                                    <textarea id="code8" name="code8" class="w-full h-full focus:outline-none" readonly>
+binary_image = cv2.threshold(gray_image, 127, 255, cv2.THRESH_BINARY)
+binary_image = gray_image.point(lambda p: 255 if p > 127 else 0)</textarea>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                    </ul>
+                </div>
+                <!-- End Cari Tahu-->
+
+                <!-- Latihan -->
+                <div class="w-5/6 mx-auto bg-white rounded-lg shadow-lg my-5">
+                    <!-- Header -->
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Latihan</h2>
+                    </div>
+
+                    <form action="{{ url_for('learning_13') }}" method="post" class="divide-y divide-gray-300">
+                        <!-- Soal 1 -->
+                        <div class="py-6 px-6">
+                            <h3 class="text-lg font-medium text-gray-800 {{  soal1_status }} bg-gray-200 p-3 rounded">
+                                Fungsi dari cv2.cvtColor dalam library OpenCV adalah...
+                            </h3>
+                            <div class="mt-4 space-y-3">
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="A" class="mr-2"
+                                        {% if user_answer == 'A' %}checked{% endif %}>
+                                    Membaca gambar dari file.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="B" class="mr-2"
+                                        {% if user_answer == 'B' %}checked{% endif %}>
+                                    Mengonversi gambar RGB ke format grayscale.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="C" class="mr-2"
+                                        {% if user_answer == 'C' %}checked{% endif %}>
+                                    Menyimpan gambar dalam format tertentu.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="D" class="mr-2"
+                                        {% if user_answer == 'D' %}checked{% endif %}>
+                                    Mengubah gambar grayscale menjadi biner.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="E" class="mr-2"
+                                        {% if user_answer == 'E' %}checked{% endif %}>
+                                    Menambahkan filter pada gambar.
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Soal 2 -->
+                        <div class="py-6 px-6">
+                            <h3 class="text-lg font-medium text-gray-800 {{  soal2_status }} bg-gray-200 p-3 rounded">
+                                Tuliskan kode prrogram yang digunakan dalam library Pillow untuk mengonversi gambar
+                                grayscale menjadi biner...
+                            </h3>
+                            <div class="mt-4 space-y-3">
+                                <textarea name="soal2" rows="4" cols="50"
+                                    class="w-full p-2 border border-gray-300 rounded-md"
+                                    placeholder="Tuliskan jawaban Anda di sini...">{{ user_answer_soal2 }}</textarea>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Validasi -->
+                        <div class="py-6 px-6 text-center">
+                            <button type="submit"
+                                class="px-6 py-2 bg-gradient-to-r from-blue-500 to-indigo-500 text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:from-blue-600 hover:to-indigo-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2">Cek
+                                Jawaban</button>
+                        </div>
+                    </form>
+                </div>
+                <!-- End Latihan -->
+
+                <!-- Button Next and Back -->
+                <div class="w-5/6 mx-5 mb-3 shadow-none rounded-md flex justify-between">
+                    <button onclick="window.location.href='/learning/12'"
+                        class="bg-emerald-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-emerald-200 shadow-md">
+                        Kembali
+                    </button>
+                    <button onclick="window.location.href='/learning/14'"
+                        class="bg-blue-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-blue-200 shadow-md">
+                        Selanjutnya
+                    </button>
+                </div>
+                <!-- End Button Next and Back -->
+
+            </div>
+            <!-- End Konten -->
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
+
+    <script>
+        function hideFlashMessages() {
+            const flashMessages = document.getElementById('flash-messages');
+            if (flashMessages) {
+                setTimeout(() => {
+                    flashMessages.style.opacity = 0;
+                    setTimeout(() => {
+                        flashMessages.style.display = 'none';
+                    }, 600); // Match this duration with the transition duration below
+                }, 3000); // Display flash messages for 3 seconds
+            }
+        }
+
+        // Call the function to hide flash messages
+        hideFlashMessages();
+    </script>
+
+    <script>
+        // Fungsi untuk menyalin kode
+        function copyCode(textareaId, buttonId) {
+            document.getElementById(buttonId).addEventListener('click', function () {
+                // Ambil elemen textarea
+                var codeTextArea = document.getElementById(textareaId);
+
+                // Salin teks ke clipboard menggunakan API Clipboard
+                navigator.clipboard.writeText(codeTextArea.value).then(function () {
+                    // Tampilkan notifikasi menggunakan SweetAlert
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Kode berhasil disalin!',
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+                }).catch(function (error) {
+                    // Jika terjadi kesalahan saat menyalin
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal menyalin kode!',
+                        text: error.message
+                    });
+                });
+            });
+        }
+
+        // Tambahkan event listener ke setiap tombol
+        copyCode('code', 'copyCodeBtn');
+        copyCode('code1', 'copyCodeBtn1');
+        copyCode('code2', 'copyCodeBtn2');
+        copyCode('code3', 'copyCodeBtn3');
+    </script>
+
+
+    <script>
+        // Fungsi untuk inisialisasi CodeMirror
+        function initializeCodeMirror(elementId, height) {
+            const editor = CodeMirror.fromTextArea(document.getElementById(elementId), {
+                mode: "python",
+                theme: "dracula",
+                matchBrackets: true,
+                lineNumbers: true,
+                lineWrapping: true,
+            });
+
+            editor.setSize("100%", height);
+            editor.getWrapperElement().style.fontSize = "15px";
+            return editor;
+        }
+
+        // Daftar textarea yang akan diinisialisasi
+        const editors = [{
+                id: "code",
+                height: 210
+            },
+            {
+                id: "code1",
+                height: 260
+            },
+            {
+                id: "code2",
+                height: 210
+            },
+            {
+                id: "code3",
+                height: 260
+            },
+            {
+                id: "code4",
+                height: 280
+            },
+            {
+                id: "code5",
+                height: 60
+            },
+            {
+                id: "code6",
+                height: 60
+            },
+            {
+                id: "code7",
+                height: 60
+            },
+            {
+                id: "code8",
+                height: 60
+            },
+        ];
+
+        // Inisialisasi CodeMirror untuk semua textarea
+        editors.forEach(editorConfig => {
+            initializeCodeMirror(editorConfig.id, editorConfig.height);
+        });
+    </script>
+
+    <script>
+        document.querySelector('#menuToggleBtn').addEventListener('click', () => {
+            let sidebar = document.querySelector('#sidebar');
+            sidebar.classList.toggle('translate-x-[-100%]')
+            sidebar.classList.toggle('w-[0px]')
+            sidebar.classList.toggle('hidden')
+        });
+
+        function toggleMenu(element) {
+            let list = element.nextElementSibling;
+            let icon = element.querySelector('ion-icon');
+
+            list.classList.toggle('hidden');
+            list.classList.toggle('opacity-100');
+
+            if (list.classList.contains('hidden')) {
+                icon.setAttribute('name', 'chevron-down-outline');
+            } else {
+                icon.setAttribute('name', 'chevron-up-outline');
+            }
+        }
+    </script>
+    <script>
+        // Ambil tombol dan form
+        const runButton = document.getElementById('runButton');
+        const form = document.getElementById('editorForm');
+
+        // Tambahkan event listener untuk tombol Jalankan
+        runButton.addEventListener('click', function (event) {
+            event.preventDefault(); // Cegah aksi default tombol
+            form.submit(); // Kirim form
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const uploadButton = document.getElementById("uploadButton");
+            const fileInput = document.getElementById("fileInput");
+            const copyPathBtn = document.getElementById("copyPathBtn");
+
+            uploadButton.addEventListener("click", () => {
+                fileInput.click();
+            });
+
+            fileInput.addEventListener("change", async () => {
+                const file = fileInput.files[0];
+                if (file) {
+                    const formData = new FormData();
+                    formData.append("image", file);
+
+                    try {
+                        const response = await fetch("/upload/learning/13", {
+                            method: "POST",
+                            body: formData
+                        });
+
+                        const data = await response.json();
+                        if (data.path) {
+                            Swal.fire({
+                                icon: "success",
+                                title: "Berhasil!",
+                                text: "Gambar berhasil diunggah!",
+                                confirmButtonText: "OK",
+                                confirmButtonColor: "#4CAF50"
+                            });
+
+                            // Tampilkan tombol Salin Path
+                            copyPathBtn.classList.remove("hidden");
+                            copyPathBtn.addEventListener("click", () => {
+                                navigator.clipboard.writeText(data.path).then(() => {
+                                    Swal.fire({
+                                        icon: "info",
+                                        title: "Path Disalin!",
+                                        text: "Path gambar berhasil disalin ke clipboard.",
+                                        confirmButtonText: "OK",
+                                        confirmButtonColor: "#4CAF50"
+                                    });
+                                });
+                            }, {
+                                once: true
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: "error",
+                                title: "Gagal!",
+                                text: "Terjadi kesalahan saat mengunggah gambar.",
+                                confirmButtonText: "OK",
+                                confirmButtonColor: "#d33"
+                            });
+                        }
+                    } catch (error) {
+                        Swal.fire({
+                            icon: "error",
+                            title: "Gagal!",
+                            text: "Tidak dapat mengunggah gambar.",
+                            confirmButtonText: "OK",
+                            confirmButtonColor: "#d33"
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+    {% if scroll_to_editor %}
+    <script>
+        window.onload = function () {
+            var editorElement = document.getElementById('editor');
+            if (editorElement) {
+                editorElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        };
+    </script>
+    {% endif %}
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+
+</html>

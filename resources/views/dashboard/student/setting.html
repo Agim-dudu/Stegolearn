@@ -1,0 +1,161 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/student_dashboard.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <div class="main-content bg-gray-100 w-full overflow-scroll h-full flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <div class="max-w-5xl w-full mx-auto mt-20 bg-white rounded-xl shadow-lg border border-gray-200">
+                    <div class="bg-emerald-500 p-4">
+                        <h1 class="text-2xl font-semibold text-white text-center">Pengaturan Profile</h1>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mx-10 my-4">
+                        <!-- Kolom Foto Profil -->
+                        <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                            {% if user.img == "profile.png" %}
+                            <img src="{{ url_for('static', filename='static/profile/default/' ~ user.img) }}"
+                            alt="Profile Picture" class="h-52 rounded-lg shadow object-cover mb-4">
+                            {% else %}
+                            <img src="{{ url_for('static', filename='static/profile/img/' ~ user.img) }}"
+                            alt="Profile Picture" class="h-52 rounded-lg shadow object-cover mb-4">
+                            {% endif %}
+                            <h2 class="mt-4 text-xl font-semibold text-gray-800">{{ user.full_name }}</h2>
+                            <p class="text-sm text-gray-500">{{ user.email }}</p>
+                            <!-- Tombol Upload Gambar (Optional) -->
+                            <form method="POST" action="/dashboard_student/upload_profile_picture/{{ user.id }}" enctype="multipart/form-data" class="mt-4">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <input type="file" name="profile_picture"
+                                       class="text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" />
+                                <button type="submit"
+                                        class="mt-2 bg-blue-600 text-white px-4 py-1 rounded-md hover:bg-blue-700 text-sm">
+                                    Ganti Foto
+                                </button>
+                            </form>
+                        </div>
+                
+                        <!-- Kolom Form Data -->
+                        <div class="md:col-span-2 space-y-6">
+                            <form method="POST" action="{{ url_for('dashboard_student_setting', user_id=current_user.id) }}"
+                                  class="space-y-6">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                
+                                <!-- Nama Lengkap -->
+                                <div>
+                                    <label class="block text-base mb-2 font-medium text-gray-700">Nama Lengkap</label>
+                                    <input type="text" name="full_name" value="{{ user.full_name }}"
+                                           class="w-full border border-gray-300 rounded-lg px-4 py-3 bg-gray-100 focus:outline-none text-gray-600 placeholder-gray-400 focus:ring-2 focus:ring-blue-500" required>
+                                </div>
+                
+                                <!-- NIM -->
+                                <div>
+                                    <label class="block text-base mb-2 font-medium text-gray-700">NIM</label>
+                                    <input type="text" name="nim" value="{{ user.nim_nip }}"
+                                           class="w-full border border-gray-300 rounded-lg px-4 py-3 bg-gray-100 focus:outline-none text-gray-600 placeholder-gray-400 focus:ring-2 focus:ring-blue-500" required>
+                                </div>
+                
+                                <!-- Email -->
+                                <div>
+                                    <label class="block text-base mb-2 font-medium text-gray-700">Email</label>
+                                    <input type="email" name="email" value="{{ user.email }}"
+                                           class="w-full border border-gray-300 rounded-lg px-4 py-3 bg-gray-100 focus:outline-none text-gray-600 placeholder-gray-400 focus:ring-2 focus:ring-blue-500" required>
+                                </div>
+                
+                                <!-- Password Baru -->
+                                <div>
+                                    <label class="block text-base mb-2 font-medium text-gray-700">Password Baru</label>
+                                    <input type="password" name="password"
+                                           class="w-full border border-gray-300 rounded-lg px-4 py-3 bg-gray-100 focus:outline-none text-gray-600 placeholder-gray-400 focus:ring-2 focus:ring-blue-500">
+                                </div>
+                
+                                <!-- Konfirmasi Password -->
+                                <div>
+                                    <label class="block text-base mb-2 font-medium text-gray-700">Konfirmasi Password</label>
+                                    <input type="password" name="confirm_password"
+                                           class="w-full border border-gray-300 rounded-lg px-4 py-3 bg-gray-100 focus:outline-none text-gray-600 placeholder-gray-400 focus:ring-2 focus:ring-blue-500">
+                                </div>
+                
+                                <!-- Tombol Simpan -->
+                                <div class="flex justify-end">
+                                    <button type="submit"
+                                            class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition shadow">
+                                        Simpan Perubahan
+                                    </button>
+                                </div>
+                            </form>
+                
+                            <!-- Divider -->
+                            <hr class="my-6 border-t border-gray-300">
+                
+                            <!-- Hapus Akun -->
+                            <div>
+                                <h2 class="text-lg font-semibold text-red-600 mb-2">Hapus Akun</h2>
+                                <p class="text-gray-600 mb-4">Menghapus akun akan menghilangkan seluruh data secara permanen.</p>
+                                <form id="delete-account-form" method="POST" action="/delete_akun/{{ user.id }}">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit"
+                                            class="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition shadow">
+                                        Hapus Akun
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- SweetAlert2 Script -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // SweetAlert konfirmasi sebelum penghapusan akun
+        document.getElementById('delete-account-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // Mencegah form langsung dikirim
+    
+            // SweetAlert2 Konfirmasi
+            Swal.fire({
+                title: 'Apakah Anda yakin?',
+                text: 'Akun Anda akan dihapus secara permanen!',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, hapus akun!',
+                cancelButtonText: 'Batal',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Kirim form jika pengguna mengonfirmasi
+                    this.submit();
+                }
+            });
+        });
+    </script>
+    <script src="{{ url_for('static', filename='js/flash_hidden.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dropdown_sidebar.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,311 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Materi 01</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/learning.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-white w-full overflow-scroll h-full pt-14 flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <!-- Tujuan Pembelajaran -->
+                <div class="w-5/6 my-5 mx-5 pt-2 bg-emerald-500 rounded-md shadow-lg">
+                    <h2 class="text-xl font-semibold mb-4 text-white text-center">Tujuan Pembelajaran</h2>
+                    <div class="px-5 py-3 bg-gray-100">
+                        <ul class="list-disc list-inside space-y-2 text-gray-800">
+                            <li class="text-base flex items-center">
+                                <span class="mr-2 text-orange-500">✅</span>
+                                Memahami tiga komponen pembentuk persepsi visual
+                            </li>
+                            <li class="text-base flex items-center">
+                                <span class="mr-2 text-orange-500">✅</span>
+                                Memahami apa saja proses digitalisasi citra
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- End Tujuan Pembelajaran -->
+
+                <!-- Materi -->
+                <div class="w-5/6 my-5 mx-5 pt-2 bg-gray-100 rounded-md shadow-lg">
+                    <p class="pb-5 pt-2 px-5 text-justify">Penglihatan manusia merupakan proses kompleks yang melibatkan
+                        interaksi antara cahaya, objek, dan sistem penglihatan kita. Persepsi visual, yaitu cara kita
+                        memandang dan memahami dunia di sekitar, dibentuk oleh cara sistem visual kita menangkap dan
+                        mengolah citra yang masuk. Untuk memahami lebih dalam tentang proses ini, kita perlu menelusuri
+                        tiga komponen utama yang menjadi dasar pembentukan persepsi visual.</p>
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-lg font-semibold text-white">A. Tiga Komponen Pembentuk Persepsi Visual
+                        </h2>
+                    </div>
+                    <p class="py-5 px-5 text-justify">Pengolahan citra digital harus dipahami secara lebih dasar yaitu
+                        bahwa semuanya bermula dari sebuah konsep sederhana yaitu persepsi visual. Artinya terlihatnya
+                        sebuah citra oleh manusia adalah persepsi yang dibentuk oleh system pengelihatan manusia. Secara
+                        lebih umum, persepsi visual ini bisa dimodelkan menjadi Sumber Cahaya – Objek – Sensor (mata
+                        manusia).</p>
+                    <p class="px-5 pb-5 text-justify">Ada tiga komponen sehingga terbentuknya sebuah persepsi terhadap
+                        sebuah tampilan, yaitu Sumber Cahaya – Objek – Sensor. Jika ada salaah satu saja komponen tidak
+                        ada atau rusak, maka persepsi visual tidak akan terjadi atau terganggu. Misalkan saja jika
+                        sensor yang digunakan adalah mata manusia. Jika mata buta, maka manusia tidak bisa melihat
+                        walaupun benda dan sumber cahaya ada. Begitu juga jika dalam ruangan yang benar-benar gelap,
+                        maka kitab isa melihat benda apa pun. Jika mata buta warna, maka persepsi terhadap warna akan
+                        terganggu. Akibatnya warnayang seharusnya dipersepsikan merah pada mata normal misalnya, akan
+                        terlihat hijau pada penderita protanopia dan deuteranopia.</p>
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-base font-semibold text-white">1. Sumber Cahaya</h2>
+                    </div>
+                    <p class="py-5 px-5 text-justify">Sumber cahaya sebagai salah satu yang mempengaruhi terhadap
+                        persepsi visual juga dapat memberikan kesan yang berbeda apabila menggunakan sumber cahaya yang
+                        berbeda. Berikut ini beberapa contoh bahwa pengaruh cahaya terhadap persepsi manusia terhadap
+                        warna dalam kehidupan sehari-hari:</p>
+                    <ul class="px-10 list-disc space-y-2">
+                        <li class="text-base text-justify">
+                            Pemeriksaan keaslian uang menggunakan sinar ultraviolet. Pada uang kertas, bagian-bagian
+                            tertentu dicetak dengan tinta khusus yang berpendar ketika dikenai cahaya ultraviolet.
+                            Ilustrasi terdapat pada Gambar 1.
+                            <div class="flex flex-col items-center mt-4">
+                                <img src="{{ url_for('static', filename='img/1.png') }}" alt="RGB Matrix"
+                                    class="w-96 h-96">
+                                <p class="text-sm text-gray-800 mt-2"><b>Gambar 1</b> Contoh uang seratus ribu rupiah
+                                    sebelum dan sesudah dikenai sinar ultraviolet.</p>
+                            </div>
+                        </li>
+                        <li class="text-base text-justify">
+                            Konsep tentang pengaruh sumber cahaya ini juga menjadi penjelasan mengapa cacat yang
+                            terdapat pada pakaian yang dijual di pasar pakaian bekas tidak terlalu terlihat jelas. Cacat
+                            itu bisa berupa warna yang sudah pudar, warna yang agak berbeda antara satu bagian pakaian
+                            dengan bagian lainnya, bolong kecil, dsb. Penyebabnya adalah pencahayaan yang sangat minim
+                            sehingga toko terlihat remang-remang sehingga sulit mengenali cacat tersebut.
+                            <div class="flex flex-col items-center mt-4">
+                                <img src="{{ url_for('static', filename='img/2.png') }}" alt="Toko Pakaian Bekas"
+                                    class="h-80">
+                                <p class="text-sm text-gray-800 mt-4"><b>Gambar 2</b> Toko Pakaian Bekas.</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="px-5 mt-5 py-2 bg-emerald-500">
+                        <h2 class="text-base font-semibold text-white">2. Objek</h2>
+                    </div>
+                    <p class="pt-5 px-5 text-justify">Selain sumber cahaya, objek yang dilihat manusia dapat
+                        mempengaruhi terhadap persepsi visual. Misalnya objek yang dilihat adalah matahari. Bunga
+                        matahari memiliki warna kuning karena kelopak pada bunga matahari menyerap gelombang cahaya
+                        kuning dari sinar matahari. Kemudian kelopak bunga matahari akan memantulkan gelombang cahaya
+                        kuning dan diterima oleh mata manusia. Begitu pula dengan lukisan, cat, mobil, warna mata, dan
+                        objek-objek lainnya.</p>
+                    <div class="flex flex-col items-center mt-4">
+                        <img src="{{ url_for('static', filename='img/3.png') }}" alt="Toko Pakaian Bekas" class="h-80">
+                        <p class="text-sm text-gray-800 mt-2"><b>Gambar 3</b> Tiga komponen pembentuk persepsi visual
+                            manusia.</p>
+                    </div>
+                    <p class="pt-5 px-5 text-justify">Dalam kehidupan sehari-hari, salah satu yang harus diwaspadai
+                        perilaku oknum yang memanfaatkan prinsip ini misalnya</p>
+                    <ul class="px-10 list-disc space-y-2">
+                        <li class="text-base text-justify">
+                            Penggunaan kantong plastik berwarna merah untuk melapisi bagian dalam dari buah semangka
+                            dan disimpan di etalase sebagai pajangan. Tujuannya tentu saja agar semangkanya terlihat
+                            lebih merah yang berarti lebih manis.
+                        </li>
+                        <li class="text-base text-justify">
+                            Penggunaan pewarna pada nanas agar terlihat lebih keoranyean atau kekuningan.
+                        </li>
+                        <li class="text-base text-justify">
+                            Penggunaan pewarna hijau pada sayuran seperti labu siam agar terlihat lebih segar.
+                        </li>
+                    </ul>
+                    <p class="px-5 text-justify">Semuannya menerapkan prinsip bahwa presepsi manusia dipengaruhi jika
+                        tampilan objek diubah.</p>
+                    <div class="px-5 mt-5 py-2 bg-emerald-500">
+                        <h2 class="text-lg font-semibold text-white">3. Sensor</h2>
+                    </div>
+                    <p class="pt-5 px-5 text-justify">Hal terakhir yang memengaruhi persepsi visual adalah sensor.
+                        Sensor sebagai media untuk menangkap visualisasi terhadap objek yang dilihat akan memberikan
+                        presepsi yang berbeda tergantung dengan sensor yang digunakan. Misalnya saja sensor yang
+                        digunakan adalah mata manusia Apabila mausia melihat taman bunga dengan jenis bunga dan warna
+                        bunga yang beragam, tentunya kita akan melihat taman bunga yang memilik warna yang
+                        bermacam-macam. Hal tersebut akan berbeda jika yang meliha adalah seekor anjing. Anjing memliki
+                        mata yang berbeda dengan manusia sehingga penglihatan anjing akan memiliki persepsi visual yang
+                        berbeda pula dengan manusia, hal ini dapat dilihat pada Gambar 5. Selain itu, penggunaan sensor
+                        lain seperti sensor kamera akan memberikan kualitas gambar yang berbeda bergantung terhadap
+                        kualitas alat-alat di dalam kamera tersebut.</p>
+                    <div class="flex flex-col items-center mt-4 mb-5">
+                        <img src="{{ url_for('static', filename='img/18.png') }}" alt="Toko Pakaian Bekas" class="h-72">
+                        <p class="text-sm text-gray-800 mt-4"><b>Gambar 4 </b>Perbedaan persepsi visual antara manusia
+                            dan anjing.</p>
+                    </div>
+                </div>
+                <!-- End Materi -->
+
+                <!-- Latihan -->
+                <div class="w-5/6 mx-auto bg-white rounded-lg shadow-lg my-5">
+                    <!-- Header -->
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Latihan</h2>
+                    </div>
+
+                    <form action="{{ url_for('learning_chapter1_1', user_id=user_id) }}" method="post" class="divide-y divide-gray-300">
+                        <!-- Soal 1 -->
+                        <div class="py-6 px-6">
+                            <h3
+                                class="text-lg font-medium text-gray-800 {{  soal1_status }} bg-gray-200 p-3 rounded">
+                                Tiga komponen utama pembentuk persepsi visual yaitu...
+                            </h3>
+                            <div class="mt-4 space-y-3">
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="A" class="mr-2"
+                                        {% if user_answer == 'A' %}checked{% endif %}>
+                                    Sumber cahaya, Objek, dan Sensor.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="B" class="mr-2"
+                                        {% if user_answer == 'B' %}checked{% endif %}>
+                                    Mata, Otot, dan Cahaya.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="C" class="mr-2"
+                                        {% if user_answer == 'C' %}checked{% endif %}>
+                                    Objek, Gelombang Suara, dan Lensa.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="D" class="mr-2"
+                                        {% if user_answer == 'D' %}checked{% endif %}>
+                                    Lensa, Objek, dan Retina.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="E" class="mr-2"
+                                        {% if user_answer == 'E' %}checked{% endif %}>
+                                    Sensor, Retina, dan Gelombang
+                                    Cahaya.
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Soal 2 -->
+                        <div class="py-6 px-6">
+                            <h3
+                                class="text-lg font-medium text-gray-800 {{  soal2_status }} bg-gray-200 p-3 rounded">
+                                Penglihatan manusia tidak berfungsi di ruangan yang gelap total karena...
+                            </h3>
+                            <div class="mt-4 space-y-3">
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="A" class="mr-2"
+                                        {% if user_answer == 'A' %}checked{% endif %}>
+                                    Karena mata manusia hanya
+                                    memproses objek yang bergerak.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="B" class="mr-2"
+                                        {% if user_answer == 'B' %}checked{% endif %}>
+                                    Karena sumber cahaya tidak
+                                    tersedia untuk memantulkan cahaya ke objek.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="C" class="mr-2"
+                                        {% if user_answer == 'C' %}checked{% endif %}>
+                                    Karena sensor mata berhenti
+                                    bekerja di ruangan gelap.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="D" class="mr-2"
+                                        {% if user_answer == 'D' %}checked{% endif %}>
+                                    Karena cahaya terlalu terang
+                                    sehingga mata tidak dapat melihat.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="E" class="mr-2"
+                                        {% if user_answer == 'E' %}checked{% endif %}>
+                                    Karena tidak ada objek yang
+                                    bisa dilihat.
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Validasi -->
+                        <div class="py-6 px-6 text-center">
+                            <button type="submit"
+                                class="px-6 py-2 bg-gradient-to-r from-blue-500 to-indigo-500 text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:from-blue-600 hover:to-indigo-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2">Cek
+                                Jawaban</button>
+                        </div>
+                    </form>
+                </div>
+                <!-- End Latihan -->
+
+                <!-- Button Next and Back -->
+                <div class="w-5/6 mx-5 mb-3 shadow-none rounded-md flex justify-between">
+                    <button onclick="window.location.href='/'"
+                        class="bg-emerald-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-emerald-200 shadow-md">
+                        Kembali
+                    </button>
+                    <button onclick="window.location.href='/learning/02'"
+                        class="bg-blue-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-blue-200 shadow-md">
+                        Selanjutnya
+                    </button>
+                </div>
+                <!-- End Button Next and Back -->
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function hideFlashMessages() {
+            const flashMessages = document.getElementById('flash-messages');
+            if (flashMessages) {
+                setTimeout(() => {
+                    flashMessages.style.opacity = 0;
+                    setTimeout(() => {
+                        flashMessages.style.display = 'none';
+                    }, 600); // Match this duration with the transition duration below
+                }, 3000); // Display flash messages for 3 seconds
+            }
+        }
+
+        // Call the function to hide flash messages
+        hideFlashMessages();
+    </script>
+    <script>
+        document.querySelector('#menuToggleBtn').addEventListener('click', () => {
+            let sidebar = document.querySelector('#sidebar');
+            sidebar.classList.toggle('translate-x-[-100%]')
+            sidebar.classList.toggle('w-[0px]')
+            sidebar.classList.toggle('hidden')
+        });
+
+        function toggleMenu(element) {
+            let list = element.nextElementSibling;
+            let icon = element.querySelector('ion-icon');
+
+            list.classList.toggle('hidden');
+            list.classList.toggle('opacity-100');
+
+            if (list.classList.contains('hidden')) {
+                icon.setAttribute('name', 'chevron-down-outline');
+            } else {
+                icon.setAttribute('name', 'chevron-up-outline');
+            }
+        }
+    </script>
+</body>
+
+</html>

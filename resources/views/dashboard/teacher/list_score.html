@@ -1,0 +1,260 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Guru</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/teacher_dashboard.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <div class="main-content bg-gray-100 w-full overflow-scroll h-full flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <div class="max-w-6xl w-full mx-auto mt-20 px-6">
+                    <div
+                        class="mb-6 p-4 bg-white shadow-lg rounded-lg flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex gap-4 flex-wrap items-center">
+                            <select id="filter-kelas"
+                                class="border border-gray-300 px-4 py-2 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                                <option value="">Semua Kelas</option>
+                                {% for kelas in classes %}
+                                <option value="{{ kelas }}">{{ kelas }}</option>
+                                {% endfor %}
+                            </select>
+
+                            <select id="filter-bab"
+                                class="border border-gray-300 px-4 py-2 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                                <option value="">Semua Bab</option>
+                                <option value="Pendahuluan">Pendahuluan</option>
+                                <option value="Pengantar Citra Digital">Pengantar Citra Digital</option>
+                                <option value="Bit-Plane dalam Gambar Digital">Bit-Plane dalam Gambar Digital</option>
+                                <option value="Steganografi Pada Gambar Digital">Steganografi Pada Gambar Digital
+                                </option>
+                                <option value="Teknik Penyisipan LSB">Teknik Penyisipan LSB</option>
+                                <option value="Evaluasi Hasil Steganografi">Evaluasi Hasil Steganografi</option>
+                                <option value="Penutup">Penutup</option>
+                            </select>
+
+                            <select id="sort-nilai"
+                                class="border border-gray-300 px-4 py-2 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                                <option value="">Urutkan Nilai</option>
+                                <option value="desc">Tertinggi</option>
+                                <option value="asc">Terendah</option>
+                            </select>
+                        </div>
+
+                        <input type="text" id="search-nama" placeholder="Cari nama siswa..."
+                            class="border border-gray-300 px-4 py-2 rounded-md text-sm w-48 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" />
+                    </div>
+
+                    <div
+                        class="w-full bg-white p-6 rounded-xl shadow-md border border-gray-100 hover:shadow-lg transition-all duration-300 mt-6">
+                        <div class="flex items-center gap-2 mb-4">
+                            <ion-icon name="stats-chart" class="text-xl text-purple-500"></ion-icon>
+                            <h3 class="text-xl font-semibold text-gray-700">Daftar Nilai Siswa</h3>
+                        </div>
+                        <div class="flex items-center gap-2 mb-6">
+                            <a href="javascript:void(0);" onclick="exportTableToPDF()"
+                                class="flex items-center gap-3 px-2 py-2 rounded-lg bg-red-500 hover:bg-red-300 hover:text-black text-white transition-all duration-200">
+                                <ion-icon name="document-outline" class="text-xl"></ion-icon>
+                                <span>Export PDF</span>
+                            </a>
+
+                            <a href="javascript:void(0);" onclick="exportTableToExcel()"
+                                class="flex items-center gap-3 px-2 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-300 hover:text-black text-white transition-all duration-200">
+                                <ion-icon name="document-outline" class="text-xl"></ion-icon>
+                                <span>Export Excel</span>
+                            </a>
+                        </div>
+                        <table class="w-full text-sm text-left text-gray-600">
+                            <thead class="border-b text-gray-500 uppercase text-xs bg-blue-200">
+                                <tr>
+                                    <th class="py-3 px-3">Nama</th>
+                                    <th class="py-3 px-3">Kelas</th>
+                                    <th class="py-3 px-3">Tipe Nilai</th>
+                                    <th class="py-3 px-3">Bab</th>
+                                    <th class="py-3 px-3">Nilai Tertinggi</th>
+                                    <th class="py-3 px-3">Keterangan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="score-table-body">
+                                {% for score in top_scores %}
+                                <tr
+                                    class="score-row border-t border-gray-200 hover:bg-blue-50 hover:scale-[1.01] hover:text-gray-800 transition-all duration-200 cursor-pointer">
+                                    <td class="py-3 px-3">{{ score.user.full_name }}</td>
+                                    <td class="py-3 px-3">{% for uc in score.user.class_relation %}
+                                        {{ uc.class_obj.classes }}{% if not loop.last %}, {% endif %}
+                                        {% endfor %}</td>
+                                    <td class="py-3 px-3">{{ score.score_type }}</td>
+                                    <td class="py-3 px-3">
+                                        {% if score.chapter == '1' %}
+                                        Pendahuluan
+                                        {% elif score.chapter == '2' %}
+                                        Pengantar Citra Digital
+                                        {% elif score.chapter == '3' %}
+                                        Bit-Plane dalam Gambar Digital
+                                        {% elif score.chapter == '4' %}
+                                        Steganografi Pada Gambar Digital
+                                        {% elif score.chapter == '5' %}
+                                        Teknik Penyisipan LSB
+                                        {% elif score.chapter == '6' %}
+                                        Evaluasi Hasil Steganografi
+                                        {% else %}
+                                        Ujian Akhir
+                                        {% endif %}</td>
+                                    <td class="py-3 px-3">{{ score.value }}</td>
+                                    <td class="py-3 px-3">{% if score.value >= 70 %}
+                                        <span
+                                            class="text-white font-semibold bg-emerald-500 px-3 py-1 rounded-lg">Lulus</span>
+                                        {% else %}
+                                        <span class="text-white font-semibold bg-red-500 px-3 py-1 rounded-lg">Tidak
+                                            Lulus</span>
+                                        {% endif %}</td>
+                                </tr>
+                                {% endfor %}
+                                <tr id="no-data-row" class="text-center text-gray-500" style="display: none;">
+                                    <td colspan="5" class="py-4">Data tidak ditemukan</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterAndSortTable() {
+            let searchValue = document.getElementById('search-nama').value.toLowerCase().trim();
+            let kelasValue = document.getElementById('filter-kelas').value.toLowerCase().trim();
+            let babValue = document.getElementById('filter-bab').value.toLowerCase().trim();
+            let sortValue = document.getElementById('sort-nilai').value;
+
+            let rows = document.querySelectorAll('.score-row');
+            let matchCount = 0;
+
+            rows.forEach(row => {
+                let name = row.querySelector('td:nth-child(1)').innerText.toLowerCase();
+                let kelas = row.querySelector('td:nth-child(2)').innerText.toLowerCase();
+                let bab = row.querySelector('td:nth-child(4)').innerText.toLowerCase();
+
+                let matchSearch = name.includes(searchValue);
+                let matchKelas = !kelasValue || kelas.includes(kelasValue);
+                let matchBab = !babValue || bab.includes(babValue);
+
+                if (matchSearch && matchKelas && matchBab) {
+                    row.style.display = '';
+                    matchCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            let noDataRow = document.getElementById('no-data-row');
+            if (matchCount === 0) {
+                noDataRow.style.display = '';
+            } else {
+                noDataRow.style.display = 'none';
+            }
+
+            let sortedRows = Array.from(rows).filter(row => row.style.display !== 'none');
+            if (sortValue) {
+                sortedRows.sort((a, b) => {
+                    let nilaiA = parseFloat(a.querySelector('td:nth-child(5)').innerText) || 0;
+                    let nilaiB = parseFloat(b.querySelector('td:nth-child(5)').innerText) || 0;
+
+                    return sortValue === 'asc' ? nilaiA - nilaiB : nilaiB - nilaiA;
+                });
+            }
+
+            let tbody = document.getElementById('score-table-body');
+            sortedRows.forEach(row => tbody.appendChild(row));
+        }
+
+        // Event listener
+        document.getElementById('filter-kelas').addEventListener('change', filterAndSortTable);
+        document.getElementById('filter-bab').addEventListener('change', filterAndSortTable);
+        document.getElementById('sort-nilai').addEventListener('change', filterAndSortTable);
+        document.getElementById('search-nama').addEventListener('input', filterAndSortTable);
+
+        // Initial call
+        filterAndSortTable();
+    </script>
+    <script>
+        async function exportTableToPDF() {
+            const {
+                jsPDF
+            } = window.jspdf;
+            const doc = new jsPDF();
+
+            const table = document.querySelector('table');
+            const headers = Array.from(table.querySelectorAll('thead th')).map(th => th.innerText.trim());
+            const rows = Array.from(table.querySelectorAll('tbody tr'))
+                .filter(row => row.style.display !== 'none')
+                .map(row => Array.from(row.querySelectorAll('td')).map(td => td.innerText.trim()));
+
+            doc.text("Daftar Nilai Siswa", 14, 15);
+            doc.autoTable({
+                head: [headers],
+                body: rows,
+                startY: 20,
+                styles: {
+                    fontSize: 8
+                },
+            });
+
+            doc.save("nilai_siswa.pdf");
+        }
+    </script>
+
+    <script>
+        function exportTableToExcel() {
+            const table = document.querySelector('table');
+            const visibleRows = Array.from(table.querySelectorAll('tbody tr'))
+                .filter(row => row.style.display !== 'none');
+
+            const clonedTable = table.cloneNode(true);
+
+            // Hapus baris yang tidak ditampilkan
+            clonedTable.querySelectorAll('tbody tr').forEach(row => {
+                if (row.style.display === 'none') {
+                    row.remove();
+                }
+            });
+
+            const wb = XLSX.utils.table_to_book(clonedTable, {
+                sheet: "Nilai Siswa"
+            });
+            XLSX.writeFile(wb, "nilai_siswa.xlsx");
+        }
+    </script>
+    <script src="{{ url_for('static', filename='js/flash_hidden.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dropdown_sidebar.js') }}"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</body>
+
+</html>

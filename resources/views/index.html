@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="bg-gradient-to-r from-emerald-400 to-blue-500 flex flex-col h-screen overflow-hidden">
+
+  <!-- Navbar -->
+  <nav class="py-4 px-20 bg-white shadow-lg md:flex md:items-center md:justify-between">
+    <div class="flex justify-between items-center w-full">
+      <!-- Logo di kiri -->
+      <span class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-blue-500">
+        StegoLearn
+      </span>
+
+      <!-- Menu button untuk mobile -->
+      <span class="text-3xl cursor-pointer mx-2 md:hidden block">
+        <ion-icon name="menu" onclick="Menu(this)"></ion-icon>
+      </span>
+    </div>
+
+    <!-- List menu di tengah dan tombol di kanan -->
+    <ul
+      class="md:flex md:items-center md:justify-center z-50 md:static absolute bg-white w-full left-0 md:w-auto md:py-0 py-4 md:pl-0 pl-7 md:opacity-100 opacity-0 top-[-400px] transition-all ease-in duration-300">
+      <li class="mx-4 my-6 md:my-0">
+        <a href="/"
+          class="text-lg font-semibold transition duration-300 {% if request.path == '/' %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+          Beranda
+        </a>
+      </li>
+      <li class="mx-4 my-6 md:my-0">
+        <a href="/list_bab"
+          class="text-lg font-semibold transition duration-300 {% if request.path == '/list_bab' %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+          Materi
+        </a>
+      </li>
+      
+      {% if current_user.is_authenticated %}
+      <li class="mx-4 my-6 md:my-0">
+        <a href="/editor/{{ current_user.id }}"
+          class="text-lg font-semibold transition duration-300 {% if request.path.startswith('/editor') %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+          Editor
+        </a>
+      </li>
+      {% else %}
+      <li class="mx-4 my-6 md:my-0">
+        <a href="/editor"
+          class="text-lg font-semibold transition duration-300 {% if request.path.startswith('/editor') %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+          Editor
+        </a>
+      </li>
+      {% endif %}
+
+      <li class="mx-4 my-6 md:my-0">
+        <a href="/about"
+          class="text-lg font-semibold transition duration-300 {% if request.path == '/about' %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+          Tentang
+        </a>
+      </li>
+      <li class="mx-4 my-6 md:my-0">
+        <a href="/petunjuk"
+          class="text-lg font-semibold transition duration-300 {% if request.path == '/petunjuk' %}text-emerald-500 underline{% else %}hover:text-emerald-500{% endif %}">
+          Petunjuk
+        </a>
+      </li>
+
+
+      <!-- Conditionally display login/logout button -->
+      <li class=" md:pl-10 md:my-0 ml-auto">
+        {% if current_user.is_authenticated %}
+        <div class="flex gap-4">
+          <button onclick="window.location.href='/logout'"
+            class="bg-red-500 text-white font-semibold duration-300 px-4 py-2 hover:bg-red-300 rounded-sm shadow-lg transform hover:scale-105">
+            Keluar
+          </button>
+        </div>
+        {% else %}
+        <button onclick="window.location.href='/login'"
+          class="bg-emerald-500 text-white font-semibold duration-300 px-6 py-2 mx-4 hover:bg-emerald-300 rounded-sm shadow-lg transform hover:scale-105">
+          Masuk
+        </button>
+        {% endif %}
+      </li>
+    </ul>
+  </nav>
+
+  <div class="absolute flex justify-center items-center pt-10 w-full z-50 mt-10">
+    <!-- Flash Message Section -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div id="flash-messages" class="mx-auto mt-4 ">
+      {% for category, message in messages %}
+      <div
+        class="text-white text-center px-4 py-2 rounded-lg mb-2 {% if category == 'success' %}bg-green-500{% elif category == 'danger' %}bg-red-500{% else %}bg-gray-500{% endif %} shadow-md animate-bounce">
+        {{ message }}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+  </div>
+
+  <!-- Konten utama -->
+  <main class="overflow-y-auto pt-10 px-20 pb-16 flex flex-col md:flex-row md:items-center md:justify-between">
+
+    <div class="flex flex-col justify-center text-white order-2 md:order-1">
+      <h1 class="text-5xl font-bold mb-4">Selamat Datang di StegoLearn</h1>
+      <p class="text-xl max-w-lg mb-8">Platform pembelajaran interaktif untuk memahami konsep steganografi dengan
+        cara yang menyenangkan dan mendalam.</p>
+
+      {% if current_user.is_authenticated %}
+      <p class="text-2xl font-semibold mb-8">Halo, {{ current_user.full_name }}!</p>
+      {% endif %}
+
+      <div class="flex flex-col items-start space-y-4 md:space-y-0 md:flex-row md:space-x-4">
+        {% if current_user.is_authenticated %}
+        {% if current_user.role == 1 %}
+        <a href="/start_learning/{{ current_user.id }}"
+          class="bg-green-500 hover:bg-green-400 text-white font-bold rounded-sm shadow-lg border-2 border-white hover:border-green-700 transform hover:scale-105 transition duration-300 ease-in-out w-48 h-12 flex items-center justify-center space-x-2">
+          <span>Mulai Belajar</span>
+          <ion-icon name="book-outline" class="text-white hover:text-gray-100"></ion-icon>
+        </a>
+        <a href="/dashboard_teacher/{{ current_user.id }}"
+          class="bg-green-500 hover:bg-green-400 text-white font-bold rounded-sm shadow-lg border-2 border-white hover:border-green-700 transform hover:scale-105 transition duration-300 ease-in-out w-72 h-12 flex items-center justify-center space-x-2">
+          <span>Dashboard Guru</span>
+          <ion-icon name="arrow-forward-outline" class="text-white hover:text-gray-100"></ion-icon>
+        </a>
+        {% elif current_user.role == 0 %}
+        <a href="/start_learning/{{ current_user.id }}"
+          class="bg-green-500 hover:bg-green-400 text-white font-bold rounded-sm shadow-lg border-2 border-white hover:border-green-700 transform hover:scale-105 transition duration-300 ease-in-out w-48 h-12 flex items-center justify-center space-x-2">
+          <span>Mulai Belajar</span>
+          <ion-icon name="book-outline" class="text-white hover:text-gray-100"></ion-icon>
+        </a>
+        <a href="/dashboard_student/{{ current_user.id }}"
+          class="bg-green-500 hover:bg-green-400 text-white font-bold rounded-sm shadow-lg border-2 border-white hover:border-green-700 transform hover:scale-105 transition duration-300 ease-in-out w-72 h-12 flex items-center justify-center space-x-2">
+          <span>Dashboard Mahasiswa</span>
+          <ion-icon name="arrow-forward-outline" class="text-white hover:text-gray-100"></ion-icon>
+        </a>
+        {% elif current_user.role == 2 %}
+        <a href="/start_learning/{{ current_user.id }}"
+          class="bg-green-500 hover:bg-green-400 text-white font-bold rounded-sm shadow-lg border-2 border-white hover:border-green-700 transform hover:scale-105 transition duration-300 ease-in-out w-48 h-12 flex items-center justify-center space-x-2">
+          <span>Mulai Belajar</span>
+          <ion-icon name="book-outline" class="text-white hover:text-gray-100"></ion-icon>
+        </a>
+        <a href="/dashboard_admin/{{ current_user.id }}"
+          class="bg-green-500 hover:bg-green-400 text-white font-bold rounded-sm shadow-lg border-2 border-white hover:border-green-700 transform hover:scale-105 transition duration-300 ease-in-out w-72 h-12 flex items-center justify-center space-x-2">
+          <span>Dashboard Admin</span>
+          <ion-icon name="arrow-forward-outline" class="text-white hover:text-gray-100"></ion-icon>
+        </a>
+        {% endif %}
+        {% else %}
+        <a href="/start_learning"
+          class="bg-green-500 hover:bg-green-400 text-white font-bold rounded-sm shadow-lg border-2 border-white hover:border-green-700 transform hover:scale-105 transition duration-300 ease-in-out w-48 h-12 flex items-center justify-center space-x-2">
+          <span>Mulai Belajar</span>
+          <ion-icon name="book-outline" class="text-white hover:text-gray-100"></ion-icon>
+        </a>
+        {% endif %}
+      </div>
+
+    </div>
+
+    <!-- Image Section -->
+    <div class="flex justify-center py-4 order-1 md:order-2 ">
+      <img src="{{ url_for('static', filename='img/home3.png') }}" alt="Ilustrasi Pembelajaran"
+        class="rounded-lg shadow-lg transform hover:scale-105 transition duration-300 ease-in-out w-full max-w-md">
+    </div>
+  </main>
+
+  <footer class="fixed bottom-0 w-full py-2 bg-white shadow-inner">
+    <div class="text-center text-gray-700">
+      <p>&copy; 2024 StegoLearn. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function Menu(e) {
+      let list = document.querySelector('ul');
+      e.name === 'menu' ? (e.name = "close", list.classList.add('top-[70px]'), list.classList.add('opacity-100')) : (e
+        .name = "menu", list.classList.remove('top-[70px]'), list.classList.remove('opacity-100'));
+    }
+
+    function hideFlashMessages() {
+      const flashMessages = document.getElementById('flash-messages');
+      if (flashMessages) {
+        setTimeout(() => {
+          flashMessages.style.opacity = 0;
+          setTimeout(() => {
+            flashMessages.style.display = 'none';
+          }, 600); // Match this duration with the transition duration below
+        }, 3000); // Display flash messages for 3 seconds
+      }
+    }
+
+    // Call the function to hide flash messages
+    hideFlashMessages();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,1213 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Materi 07</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/learning.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-gray-100 w-full overflow-scroll h-full flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <!-- Materi  -->
+                <div class="max-w-4xl  mb-5 mt-20 bg-white shadow-lg">
+                    <!-- Judul Bab -->
+                    <div class="bg-emerald-500 px-6 py-4 text-center">
+                        <h2 class="text-2xl font-bold text-white">Pengertian Bit-Plane Slicing
+                        </h2>
+                    </div>
+
+                    <!-- Tujuan Pembelajaran -->
+                    <div class="px-6 py-5">
+                        <h3 class="text-2xl font-semibold text-emerald-500 mb-3">Tujuan Pembelajaran</h3>
+                        <div class="border-4 border-dashed border-emerald-300 rounded-md p-5 bg-gray-100">
+                            <ul class="list-disc list-inside space-y-3 text-gray-800">
+                                <li class="flex items-center">
+                                    <span class="mr-2 text-orange-500">✅</span>
+                                    Memahami apa itu Bit Plane-Slicing.
+                                </li>
+                                <li class="flex items-center">
+                                    <span class="mr-2 text-orange-500">✅</span>
+                                    Memahami bagaimana proses Bit-Plane pada gambar grayscale.
+                                </li>
+                                <li class="flex items-center">
+                                    <span class="mr-2 text-orange-500">✅</span>
+                                    Memahami perbedaan LSB dan MSB pada Bit Plane-Slicing.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Pengantar Materi -->
+                    <div class="px-6 py-4 border-t border-gray-300 space-y-4 text-justify">
+                        <p class="mb-4 text-justify text-base font-bold">
+                            Simak video ini untuk mendapatkan gambaran dasar mengenai konsep Bit-Plane Slicing.
+                        </p>
+                        <div class="w-full max-w-3xl mx-auto aspect-video border-2">
+                            <iframe src="https://drive.google.com/file/d/1S3EJQdmwiFfvuZCXirhavR9x6KQtULhx/preview"
+                                class="w-full h-full" allow="autoplay">
+                            </iframe>
+                        </div>
+                        <p class="text-justify font-bold">
+                            Penjelasan Konsep Bit-Plane Slicing dalam Video
+                        </p>
+                        <p class="text-justify">
+                            <strong>
+                                Bit-Plane Slicing adalah teknik dalam pemrosesan citra digital yang
+                                bertujuan untuk memisahkan setiap bit penyusun piksel dalam citra
+                                menjadi beberapa lapisan (plane) berdasarkan tingkat bitnya.
+                            </strong> Teknik ini
+                            membantu dalam analisis lebih mendalam terhadap informasi yang
+                            terkandung pada masing-masing bit dalam citra digital. Setiap piksel
+                            dalam citra digital biasanya direpresentasikan oleh nilai intensitas
+                            dalam bentuk bilangan biner.
+                        </p>
+                        <p class="text-justify">
+                            Piksel pada citra skala abu-abu memiliki nilai antara 0–255 (total
+                            256 atau 2⁸ tingkat), yang menentukan tingkat kecerahan: jika nilai piksel
+                            0, maka warna piksel sepenuhnya hitam; jika nilai 255, maka warna piksel
+                            sepenuhnya putih; sedangkan nilai di antara 0 dan 255 akan
+                            menghasilkan berbagai gradasi abu-abu.
+                        </p>
+                        <p class="text-justify">
+                            Karena nilai piksel citra skala abu-abu berada di rentang 0–255,
+                            informasinya disimpan menggunakan 8 bit. Kita dapat membagi citra
+                            tersebut menjadi 8 “bit plane” (8 citra biner). Citra biner adalah citra di
+                            mana setiap piksel hanya bernilai 0 atau 1. Untuk citra 8 bit, nilai “0”
+                            direpresentasikan sebagai 00000000 dan nilai “255” direpresentasikan
+                            sebagai 11111111. Jika setiap bit dari setiap piksel diambil dan
+                            dianalisis satu per satu, maka akan diperoleh 8 buah bidang (bit-plane)
+                            seperti Gambar 9.
+                        </p>
+
+                        <div class="flex flex-col items-center">
+                            <img src="{{ url_for('static', filename='img/9.png') }}"
+                                alt="Susunan 8 Buah bidang (bit-plane)." class="w-1/2">
+                            <p class="text-sm text-gray-800 mt-2"><b>Gambar 9</b> Susunan 8 Buah bidang (bit-plane).
+                            </p>
+                        </div>
+
+                        <p class="text-justify">Terlihat delapan bidang bit (bit-plane) hasil pemisahan setiap bit
+                            piksel,
+                            dari yang paling signifikan (MSB) hingga paling tidak signifikan (LSB).
+                            Analisis bit-plane ini membantu memahami kontribusi masing‑masing
+                            bit terhadap intensitas piksel.</p>
+                        <div class="mx-4 text-justify">
+                            <ul class="list-decimal space-y-1">
+                                <li>
+                                    <strong>Bit paling signifikan (Most Significant Bit - MSB)</strong>
+                                    <p>Bit yang berada di posisi tertinggi (bit ke-7) memberikan kontribusi terbesar
+                                        terhadap nilai intensitas piksel.
+                                        MSB biasanya mencerminkan informasi utama pada citra, seperti kontur atau bentuk
+                                        objek yang dominan.</p>
+                                </li>
+                                <li>
+                                    <strong>Bit paling tidak signifikan (Least Significant Bit - LSB)</strong>
+                                    <p>Bit yang berada di posisi terendah (bit ke-0) memberikan kontribusi paling kecil
+                                        terhadap nilai intensitas.
+                                        LSB sering digunakan dalam teknik steganografi untuk menyembunyikan informasi
+                                        atau
+                                        data dalam citra tanpa
+                                        memengaruhi kualitas visual secara signifikan.</p>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Percobaan -->
+                        <form id="bitplaneForm" method="POST" enctype="multipart/form-data">
+                            <!-- Section Percobaan -->
+                            <div class="px-5 py-2 bg-emerald-400">
+                                <h2 class="text-xl font-semibold text-white">Percobaan</h2>
+                            </div>
+
+                            <div class="flex flex-col gap-4 p-5 items-center">
+                                <!-- Upload Section -->
+                                <div class="w-8/12 bg-white rounded-md shadow-md items-center">
+                                    <div class="mb-4 bg-gray-300">
+                                        <h3 class="text-lg text-center p-2 font-semibold">Upload Gambar</h3>
+                                    </div>
+
+                                    <div id="errorContainer"
+                                        class="hidden bg-red-100 text-red-700 text-center py-2 px-4 rounded mb-4"></div>
+
+                                    <div class="flex flex-col items-center mb-4">
+                                        <img src="{{ url_for('static', filename='img/15.png') }}" alt="Contoh Gambar"
+                                            class="h-20">
+                                        <p class="text-base text-center text-black mt-2">
+                                            Cobalah Masukkan Gambar Grayscale <br>
+                                            dengan maksimal ukuran 512 x 512 piksel dan lihatlah hasilnya
+                                        </p>
+                                    </div>
+
+                                    <input type="file" id="fileInput" name="image" accept=".jpg, .jpeg, .png"
+                                        class="hidden">
+                                    <div class="pb-3 flex justify-center">
+                                        <button type="button" id="uploadButton"
+                                            class="flex items-center p-3 bg-green-500 text-white rounded hover:bg-green-300">
+                                            <ion-icon name="cloud-upload" class="mr-2"></ion-icon> Upload
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Output Section -->
+                                <div id="outputBitplane" class="w-full hidden bg-white rounded-md shadow-md">
+                                    <div class="mb-4 bg-gray-300">
+                                        <h3 class="text-lg text-center p-2 font-semibold">Output Bit-Plane</h3>
+                                    </div>
+                                    <div class="border m-3 border-gray-300 rounded-md bg-gray-50 p-5">
+                                        <div class="text-gray-800 text-sm text-center w-full">
+                                            <div id="bitplaneImages" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Penjelasan Section -->
+                        <div id="explanation" class="w-full hidden bg-white rounded-md shadow-md h-max">
+                            <div class="mb-4 bg-gray-300">
+                                <h3 class="text-lg text-center p-2 font-semibold">Penjelasan</h3>
+                            </div>
+                            <div class=" text-justify w-full p-3">
+                                <p class="font-bold">
+                                    Dari hasil output yang ditampilkan, kita dapat mengetahui bahwa:
+                                    <ul class="list-disc pl-5 mt-2 space-y-1">
+                                        <li>Bitplane 0 hingga 3 cenderung menyimpan noise atau detail halus.</li>
+                                        <li>Perubahan pada bitplane 0–3 tidak terlalu memengaruhi tampilan gambar.</li>
+                                        <li>Bitplane 4 hingga 7 menyimpan informasi visual utama gambar.</li>
+                                        <li>Bitplane rendah (0–3) cocok untuk menyisipkan pesan rahasia (steganografi).
+                                        </li>
+                                        <li>Konsep ini akan dibahas lebih lanjut di materi steganografi berikutnya.</li>
+                                    </ul>
+                                </p>
+
+
+                                <!-- paragraf selanjutnya tetap -->
+                            </div>
+                        </div>
+
+                        <h2 class="text-xl font-bold text-emerald-500">Perhatikan Contoh Berikut:</h2>
+                        <p class="text-justify">Contoh sebuah citra grayscale ukuran 3 x 3 dengan nilai piksel berikut:
+                        </p>
+                        <div class="flex flex-col md:flex-row gap-8 justify-center text-center">
+                            <!-- Kanal R -->
+                            <div>
+                                <h2 class="text-gray-600 font-bold mb-2">Grayscale</h2>
+                                <div class="grid grid-cols-3 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-5 bg-gray-200">167</div>
+                                    <div class="p-5 bg-gray-200">133</div>
+                                    <div class="p-5 bg-gray-200">111</div>
+                                    <div class="p-5 bg-gray-200">144</div>
+                                    <div class="p-5 bg-gray-200">130</div>
+                                    <div class="p-5 bg-gray-200">138</div>
+                                    <div class="p-5 bg-gray-200">159</div>
+                                    <div class="p-5 bg-gray-200">154</div>
+                                    <div class="p-5 bg-gray-200">148</div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-justify">Format biner untuk citra di atas adalah:</p>
+                        <div class="flex flex-col md:flex-row gap-8 justify-center text-center">
+                            <!-- Kanal R -->
+                            <div>
+                                <h2 class="text-gray-600 font-bold mb-2">Grayscale</h2>
+                                <div class="grid grid-cols-3 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-5 bg-gray-200">10100111 </div>
+                                    <div class="p-5 bg-gray-200">10000101</div>
+                                    <div class="p-5 bg-gray-200">01101111</div>
+                                    <div class="p-5 bg-gray-200">10010000</div>
+                                    <div class="p-5 bg-gray-200">10001100</div>
+                                    <div class="p-5 bg-gray-200">10000111</div>
+                                    <div class="p-5 bg-gray-200">10011111</div>
+                                    <div class="p-5 bg-gray-200">10011010</div>
+                                    <div class="p-5 bg-gray-200">10010100</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-justify">Susunan Bit-Plane pada format biner dari 167 adalah:</p>
+                        <div class="flex flex-col md:flex-row gap-8 justify-center text-center">
+                            <div>
+                                <h2 class="font-bold mb-2">Nilai Piksel 167</h2>
+                                <div class="grid grid-cols-8 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-3 bg-blue-100 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-blue-100 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-blue-100 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-blue-100 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-blue-100 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-blue-100 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-blue-100 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-blue-100 text-lg font-bold">1</div>
+                                    <div class="p-3 font-bold">MSB</div>
+                                    <div class="p-3 font-bold">BP-6</div>
+                                    <div class="p-3 font-bold">BP-3</div>
+                                    <div class="p-3 font-bold">BP-4</div>
+                                    <div class="p-3 font-bold">BP-3</div>
+                                    <div class="p-3 font-bold">BP-2</div>
+                                    <div class="p-3 font-bold">BP-1</div>
+                                    <div class="p-3 font-bold">LSB</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-justify">Susunan Bit-Plane pada format biner dari 133 adalah:</p>
+                        <div class="flex flex-col md:flex-row gap-8 justify-center text-center">
+                            <div>
+                                <h2 class="font-bold mb-2">Nilai Piksel 133</h2>
+                                <div class="grid grid-cols-8 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-3 bg-blue-300 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-blue-300 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-blue-300 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-blue-300 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-blue-300 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-blue-300 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-blue-300 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-blue-300 text-lg font-bold">1</div>
+                                    <div class="p-3 font-bold">MSB</div>
+                                    <div class="p-3 font-bold">BP-6</div>
+                                    <div class="p-3 font-bold">BP-3</div>
+                                    <div class="p-3 font-bold">BP-4</div>
+                                    <div class="p-3 font-bold">BP-3</div>
+                                    <div class="p-3 font-bold">BP-2</div>
+                                    <div class="p-3 font-bold">BP-1</div>
+                                    <div class="p-3 font-bold">LSB</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-justify">Susunan Bit-Plane pada format biner dari 111 adalah:</p>
+                        <div class="flex flex-col md:flex-row gap-8 justify-center text-center">
+                            <div>
+                                <h2 class="font-bold mb-2">Nilai Piksel 111</h2>
+                                <div class="grid grid-cols-8 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-3 bg-blue-500 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-blue-500 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-blue-500 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-blue-500 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-blue-500 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-blue-500 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-blue-500 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-blue-500 text-lg font-bold">1</div>
+                                    <div class="p-3 font-bold">MSB</div>
+                                    <div class="p-3 font-bold">BP-6</div>
+                                    <div class="p-3 font-bold">BP-3</div>
+                                    <div class="p-3 font-bold">BP-4</div>
+                                    <div class="p-3 font-bold">BP-3</div>
+                                    <div class="p-3 font-bold">BP-2</div>
+                                    <div class="p-3 font-bold">BP-1</div>
+                                    <div class="p-3 font-bold">LSB</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-justify">Susunan Bit-Plane pada format biner dari 144 adalah:</p>
+                        <div class="flex flex-col md:flex-row gap-8 justify-center text-center">
+                            <div>
+                                <h2 class="font-bold mb-2">Nilai Piksel 144</h2>
+                                <div class="grid grid-cols-8 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-3 bg-orange-100 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-orange-100 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-orange-100 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-orange-100 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-orange-100 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-orange-100 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-orange-100 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-orange-100 text-lg font-bold">0</div>
+                                    <div class="p-3 font-bold">MSB</div>
+                                    <div class="p-3 font-bold">BP-6</div>
+                                    <div class="p-3 font-bold">BP-3</div>
+                                    <div class="p-3 font-bold">BP-4</div>
+                                    <div class="p-3 font-bold">BP-3</div>
+                                    <div class="p-3 font-bold">BP-2</div>
+                                    <div class="p-3 font-bold">BP-1</div>
+                                    <div class="p-3 font-bold">LSB</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-justify">Susunan Bit-Plane pada format biner dari 140 adalah:</p>
+                        <div class="flex flex-col md:flex-row gap-8 justify-center text-center">
+                            <div>
+                                <h2 class="font-bold mb-2">Nilai Piksel 140</h2>
+                                <div class="grid grid-cols-8 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-3 bg-orange-300 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-orange-300 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-orange-300 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-orange-300 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-orange-300 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-orange-300 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-orange-300 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-orange-300 text-lg font-bold">0</div>
+                                    <div class="p-3 font-bold">MSB</div>
+                                    <div class="p-3 font-bold">BP-6</div>
+                                    <div class="p-3 font-bold">BP-3</div>
+                                    <div class="p-3 font-bold">BP-4</div>
+                                    <div class="p-3 font-bold">BP-3</div>
+                                    <div class="p-3 font-bold">BP-2</div>
+                                    <div class="p-3 font-bold">BP-1</div>
+                                    <div class="p-3 font-bold">LSB</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-justify">Susunan Bit-Plane pada format biner dari 138 adalah:</p>
+                        <div class="flex flex-col md:flex-row gap-8 justify-center text-center">
+                            <div>
+                                <h2 class="font-bold mb-2">Nilai Piksel 138</h2>
+                                <div class="grid grid-cols-8 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-3 bg-orange-500 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-orange-500 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-orange-500 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-orange-500 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-orange-500 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-orange-500 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-orange-500 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-orange-500 text-lg font-bold">1</div>
+                                    <div class="p-3 font-bold">MSB</div>
+                                    <div class="p-3 font-bold">BP-6</div>
+                                    <div class="p-3 font-bold">BP-3</div>
+                                    <div class="p-3 font-bold">BP-4</div>
+                                    <div class="p-3 font-bold">BP-3</div>
+                                    <div class="p-3 font-bold">BP-2</div>
+                                    <div class="p-3 font-bold">BP-1</div>
+                                    <div class="p-3 font-bold">LSB</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-justify">Susunan Bit-Plane pada format biner dari 159 adalah:</p>
+                        <div class="flex flex-col md:flex-row gap-8 justify-center text-center">
+                            <div>
+                                <h2 class="font-bold mb-2">Nilai Piksel 159</h2>
+                                <div class="grid grid-cols-8 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-3 bg-green-100 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-green-100 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-green-100 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-green-100 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-green-100 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-green-100 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-green-100 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-green-100 text-lg font-bold">1</div>
+                                    <div class="p-3 font-bold">MSB</div>
+                                    <div class="p-3 font-bold">BP-6</div>
+                                    <div class="p-3 font-bold">BP-3</div>
+                                    <div class="p-3 font-bold">BP-4</div>
+                                    <div class="p-3 font-bold">BP-3</div>
+                                    <div class="p-3 font-bold">BP-2</div>
+                                    <div class="p-3 font-bold">BP-1</div>
+                                    <div class="p-3 font-bold">LSB</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-justify">Susunan Bit-Plane pada format biner dari 154 adalah:</p>
+                        <div class="flex flex-col md:flex-row gap-8 justify-center text-center">
+                            <div>
+                                <h2 class="font-bold mb-2">Nilai Piksel 154</h2>
+                                <div class="grid grid-cols-8 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-3 bg-green-300 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-green-300 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-green-300 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-green-300 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-green-300 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-green-300 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-green-300 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-green-300 text-lg font-bold">0</div>
+                                    <div class="p-3 font-bold">MSB</div>
+                                    <div class="p-3 font-bold">BP-6</div>
+                                    <div class="p-3 font-bold">BP-3</div>
+                                    <div class="p-3 font-bold">BP-4</div>
+                                    <div class="p-3 font-bold">BP-3</div>
+                                    <div class="p-3 font-bold">BP-2</div>
+                                    <div class="p-3 font-bold">BP-1</div>
+                                    <div class="p-3 font-bold">LSB</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-justify">Susunan Bit-Plane pada format biner dari 148 adalah:</p>
+                        <div class="flex flex-col md:flex-row gap-8 justify-center text-center">
+                            <div>
+                                <h2 class="font-bold mb-2">Nilai Piksel 148</h2>
+                                <div class="grid grid-cols-8 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-3 bg-green-500 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-green-500 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-green-500 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-green-500 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-green-500 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-green-500 text-lg font-bold">1</div>
+                                    <div class="p-3 bg-green-500 text-lg font-bold">0</div>
+                                    <div class="p-3 bg-green-500 text-lg font-bold">0</div>
+                                    <div class="p-3 font-bold">MSB</div>
+                                    <div class="p-3 font-bold">BP-6</div>
+                                    <div class="p-3 font-bold">BP-3</div>
+                                    <div class="p-3 font-bold">BP-4</div>
+                                    <div class="p-3 font-bold">BP-3</div>
+                                    <div class="p-3 font-bold">BP-2</div>
+                                    <div class="p-3 font-bold">BP-1</div>
+                                    <div class="p-3 font-bold">LSB</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-justify">Hasil Bit-Plane slicing dari contoh di atas seperti berikut:</p>
+                        <div class="flex flex-col md:flex-row gap-8 justify-center text-center">
+                            <!-- bp-7-->
+                            <div>
+                                <h2 class=" font-bold mb-2">BP-7 (MSB)</h2>
+                                <div class="grid grid-cols-3 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-3 px-5 bg-blue-100 ">1</div>
+                                    <div class="p-3 px-5 bg-blue-300">1</div>
+                                    <div class="p-3 px-5 bg-blue-500">0</div>
+                                    <div class="p-3 px-5 bg-orange-100">1</div>
+                                    <div class="p-3 px-5 bg-orange-300">1</div>
+                                    <div class="p-3 px-5 bg-orange-500">1</div>
+                                    <div class="p-3 px-5 bg-green-100">1</div>
+                                    <div class="p-3 px-5 bg-green-300">1</div>
+                                    <div class="p-3 px-5 bg-green-500">1</div>
+                                </div>
+                            </div>
+
+                            <!-- Kanal G -->
+                            <div>
+                                <h2 class="font-bold mb-2">BP-6</h2>
+                                <div class="grid grid-cols-3 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-3 px-5 bg-blue-100">0</div>
+                                    <div class="p-3 px-5 bg-blue-300">0</div>
+                                    <div class="p-3 px-5 bg-blue-500">1</div>
+                                    <div class="p-3 px-5 bg-orange-100">0</div>
+                                    <div class="p-3 px-5 bg-orange-300">0</div>
+                                    <div class="p-3 px-5 bg-orange-500">0</div>
+                                    <div class="p-3 px-5 bg-green-100">0</div>
+                                    <div class="p-3 px-5 bg-green-300">0</div>
+                                    <div class="p-3 px-5 bg-green-500">0</div>
+                                </div>
+                            </div>
+
+                            <!-- plane -->
+                            <div>
+                                <h2 class=" font-bold mb-2">BP-5</h2>
+                                <div class="grid grid-cols-3 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-3 px-5 bg-blue-100">1</div>
+                                    <div class="p-3 px-5 bg-blue-300">0</div>
+                                    <div class="p-3 px-5 bg-blue-500">1</div>
+                                    <div class="p-3 px-5 bg-orange-100">0</div>
+                                    <div class="p-3 px-5 bg-orange-300">0</div>
+                                    <div class="p-3 px-5 bg-orange-500">0</div>
+                                    <div class="p-3 px-5 bg-green-100">0</div>
+                                    <div class="p-3 px-5 bg-green-300">0</div>
+                                    <div class="p-3 px-5 bg-green-500">0</div>
+                                </div>
+                            </div>
+
+                            <!-- plane -->
+                            <div>
+                                <h2 class=" font-bold mb-2">BP-4</h2>
+                                <div class="grid grid-cols-3 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-3 px-5 bg-blue-100">0</div>
+                                    <div class="p-3 px-5 bg-blue-300">0</div>
+                                    <div class="p-3 px-5 bg-blue-500">0</div>
+                                    <div class="p-3 px-5 bg-orange-100">1</div>
+                                    <div class="p-3 px-5 bg-orange-300">0</div>
+                                    <div class="p-3 px-5 bg-orange-500">0</div>
+                                    <div class="p-3 px-5 bg-green-100">1</div>
+                                    <div class="p-3 px-5 bg-green-300">1</div>
+                                    <div class="p-3 px-5 bg-green-500">1</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row gap-8 justify-center text-center">
+                            <!-- Kanal R -->
+                            <div>
+                                <h2 class=" font-bold mb-2">BP-3</h2>
+                                <div class="grid grid-cols-3 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-3 px-5 bg-blue-100">0</div>
+                                    <div class="p-3 px-5 bg-blue-300">0</div>
+                                    <div class="p-3 px-5 bg-blue-500">1</div>
+                                    <div class="p-3 px-5 bg-orange-100">0</div>
+                                    <div class="p-3 px-5 bg-orange-300">1</div>
+                                    <div class="p-3 px-5 bg-orange-500">0</div>
+                                    <div class="p-3 px-5 bg-green-100">1</div>
+                                    <div class="p-3 px-5 bg-green-300">1</div>
+                                    <div class="p-3 px-5 bg-green-500">0</div>
+                                </div>
+                            </div>
+
+                            <!-- Kanal G -->
+                            <div>
+                                <h2 class=" font-bold mb-2">BP-2</h2>
+                                <div class="grid grid-cols-3 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-3 px-5 bg-blue-100">1</div>
+                                    <div class="p-3 px-5 bg-blue-300">1</div>
+                                    <div class="p-3 px-5 bg-blue-500">1</div>
+                                    <div class="p-3 px-5 bg-orange-100">0</div>
+                                    <div class="p-3 px-5 bg-orange-300">1</div>
+                                    <div class="p-3 px-5 bg-orange-500">1</div>
+                                    <div class="p-3 px-5 bg-green-100">1</div>
+                                    <div class="p-3 px-5 bg-green-300">0</div>
+                                    <div class="p-3 px-5 bg-green-500">1</div>
+                                </div>
+                            </div>
+
+                            <!-- plane -->
+                            <div>
+                                <h2 class=" font-bold mb-2">BP-1</h2>
+                                <div class="grid grid-cols-3 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-3 px-5 bg-blue-100">1</div>
+                                    <div class="p-3 px-5 bg-blue-300">0</div>
+                                    <div class="p-3 px-5 bg-blue-500">1</div>
+                                    <div class="p-3 px-5 bg-orange-100">0</div>
+                                    <div class="p-3 px-5 bg-orange-300">0</div>
+                                    <div class="p-3 px-5 bg-orange-500">1</div>
+                                    <div class="p-3 px-5 bg-green-100">1</div>
+                                    <div class="p-3 px-5 bg-green-300">1</div>
+                                    <div class="p-3 px-5 bg-green-500">0</div>
+                                </div>
+                            </div>
+
+                            <!-- plane -->
+                            <div>
+                                <h2 class=" font-bold mb-2">BP-0 (LSB)</h2>
+                                <div class="grid grid-cols-3 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-3 px-5 bg-blue-100">1</div>
+                                    <div class="p-3 px-5 bg-blue-300">1</div>
+                                    <div class="p-3 px-5 bg-blue-500">1</div>
+                                    <div class="p-3 px-5 bg-orange-100">0</div>
+                                    <div class="p-3 px-5 bg-orange-300">0</div>
+                                    <div class="p-3 px-5 bg-orange-500">1</div>
+                                    <div class="p-3 px-5 bg-green-100">1</div>
+                                    <div class="p-3 px-5 bg-green-300">0</div>
+                                    <div class="p-3 px-5 bg-green-500">0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-justify font-bold mt-4">
+                            Bit-plane slicing memiliki berbagai aplikasi dalam dunia pemrosesan citra digital, antara
+                            lain:
+                        </p>
+                        <div class="text-justify">
+                            <ul class="list-disc mx-4">
+                                <li>
+                                    <strong>Analisis citra:</strong> Membantu memisahkan fitur penting pada citra
+                                    seperti
+                                    kontur, pola, atau
+                                    area dengan intensitas tertentu.
+                                </li>
+                                <li>
+                                    <strong>Steganografi:</strong> Digunakan untuk menyembunyikan data pada bit-bit
+                                    tertentu
+                                    tanpa mengubah
+                                    kualitas visual secara signifikan.
+                                </li>
+                                <li>
+                                    <strong>Enhancement:</strong> Membantu dalam meningkatkan kualitas visual pada citra
+                                    dengan memilih
+                                    bit-plane tertentu yang mengandung informasi paling relevan.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Latihan -->
+                <div class="max-w-4xl w-full bg-white shadow-lg my-5">
+                    <!-- Header -->
+                    <div class="px-5 py-2 bg-emerald-500 mb-5">
+                        <h2 class="text-xl font-semibold text-white">Aktivitas 7</h2>
+                    </div>
+
+                    <!-- Soal 1: Pilihan Ganda -->
+                    <div id="soal-1" class="soal-item px-6 bg-white   rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <button onclick="Intruksi()"
+                                class="flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white font-semibold rounded-lg hover:bg-emerald-300 transition duration-200 shadow">
+                                <ion-icon name="information-circle-outline" class="text-xl"></ion-icon>
+                                Instruksi Pengerjaan
+                            </button>
+                        </div>
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 1</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold pb-3">
+                                Perhatikan pernyataan berikut:
+                            </p>
+                            <p class="pb-3">
+                                <i>"Setelah dilakukan proses bit-plane slicing terhadap sebuah citra grayscale 8-bit,
+                                    seorang siswa mengamati bahwa informasi bentuk objek lebih jelas terlihat pada salah
+                                    satu bit-plane."</i>
+                            </p>
+                            <p class="font-semibold">
+                                Berdasarkan materi yang telah dipelajari sebelumnya, kemungkinan besar informasi
+                                tersebut muncul pada Bit-plane ke...
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal1-a" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Bit-plane ke-0 (LSB)</button>
+                            <button type="button" id="soal1-b" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Bit-plane ke-3</button>
+                            <button type="button" id="soal1-c" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Bit-plane ke-7 (MSB) </button>
+                            <button type="button" id="soal1-d" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Bit-plane ke-5</button>
+                            <button type="button" id="soal1-e" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Bit-plane ke-1</button>
+                        </div>
+
+                        <div id="feedback" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 2: Pilihan Ganda -->
+                    <div id="soal-2" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 2</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold pb-3">
+                                Perhatikan pernyataan berikut:
+                            </p>
+                            <p class="pb-3">
+                                <i>"Dua siswa melakukan eksperimen bit-plane slicing. Siswa A menganalisis MSB,
+                                    sementara siswa B menganalisis LSB."</i>
+                            </p>
+                            <p class="font-semibold">
+                                Kemungkinan besar yang dapat mengidentifikasi bentuk objek dalam gambar dengan lebih
+                                akurat adalah...
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal2-a" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Siswa B, karena LSB memiliki informasi rahasia</button>
+                            <button type="button" id="soal2-b" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Siswa A, karena MSB mencerminkan struktur utama citra</button>
+                            <button type="button" id="soal2-c" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Siswa A, karena MSB memiliki nilai paling rendah</button>
+                            <button type="button" id="soal2-d" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Siswa B, karena LSB mengandung noise citra</button>
+                            <button type="button" id="soal2-e" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Keduanya sama efektif</button>
+                        </div>
+
+                        <div id="feedback-2" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 3: Pilihan Ganda -->
+                    <div id="soal-3" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 3</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded mb-4">
+                            <p class="font-semibold">
+                                Tujuan utama dari teknik Bit-Plane Slicing dalam pemrosesan citra
+                                digital adalah…
+                            </p>
+                        </div>
+
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal3-a" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menggabungkan semua warna dalam gambar</button>
+                            <button type="button" id="soal3-b" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Mengompres citra secara efisien</button>
+                            <button type="button" id="soal3-c" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Meningkatkan resolusi gambar</button>
+                            <button type="button" id="soal3-d" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Memisahkan setiap bit piksel menjadi beberapa lapisan untuk analisis</button>
+                            <button type="button" id="soal3-e" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menghapus noise dari gambar</button>
+                        </div>
+
+                        <div id="feedback-3" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 4: Matrix -->
+                    <div id="soal-4" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 4</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded mb-4">
+                            <p class="font-semibold pb-3">
+                                Diberikan matriks citra grayscale berikut:
+                            </p>
+                            <div class="flex flex-row gap-8 justify-start text-center pb-3">
+                                <!-- Kanal R -->
+                                <div>
+                                    <h2 class="text-gray-600 font-bold mb-2">Grayscale</h2>
+                                    <div class="grid grid-cols-2 gap-1 bg-gray-100 p-2 rounded">
+                                        <div class="p-5 bg-gray-200">120</div>
+                                        <div class="p-5 bg-gray-200">115</div>
+                                        <div class="p-5 bg-gray-200">80</div>
+                                        <div class="p-5 bg-gray-200">95</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="font-semibold">
+                                Dari citra grayscale diatas berikan hasil Bit-Plane 7 (MSB) dan Bit-Plane 0 (LSB) pada
+                                matriks dibawah ini.
+                            </p>
+                        </div>
+                        <div class="flex justify-start gap-8">
+                            <table class="w-5/4 border border-gray-300 rounded-lg bg-white text-center">
+                                <thead class="bg-emerald-600 text-white">
+                                    <tr>
+                                        <th colspan="2" class="py-3 px-4 border-emerald-500">Bit-Plane 7 (MSB)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="hover:bg-emerald-50 transition">
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[80px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="1" placeholder="Piksel 1" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[80px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="1" placeholder="Piksel 2" />
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-emerald-50 transition">
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[80px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="1" placeholder="Piksel 3" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[80px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="1" placeholder="Piksel 4" />
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <table class="w-5/4 border border-gray-300 rounded-lg bg-white text-center">
+                                <thead class="bg-emerald-600 text-white">
+                                    <tr>
+                                        <th colspan="2" class="py-3 px-4 border-emerald-500">Bit-Plane 0 (LSB)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="hover:bg-emerald-50 transition">
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[80px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="1" placeholder="Piksel 1" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[80px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="1" placeholder="Piksel 2" />
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-emerald-50 transition">
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[80px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="1" placeholder="Piksel 3" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[80px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="1" placeholder="Piksel 4" />
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- ⬇️ Tambahkan bagian ini setelah </table> -->
+                        <div class="mt-4">
+                            <button onclick="checkJawaban4()"
+                                class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                                Cek Jawaban
+                            </button>
+                            <div id="feedback-4" class="mt-4 font-semibold text-lg"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between mt-4 p-6">
+                        <button onclick="prevSoal()" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">Soal
+                            Sebelumnya</button>
+                        <button onclick="nextSoal()"
+                            class="px-4 py-2 bg-teal-500 text-white rounded hover:bg-teal-600">Soal
+                            Selanjutnya</button>
+                    </div>
+
+                </div>
+
+                <!-- Button Next and Back -->
+                <div class="max-w-4xl w-full mb-3 px-5 shadow-none bg-white py-4 flex justify-between items-center">
+                    <button onclick="window.location.href='/learning/chapter/3/1/{{user_id}}'"
+                        class="bg-emerald-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-emerald-200 shadow-md">
+                        Halaman Sebelumnya
+                    </button>
+                    <p class="hidden md:block md:text-base">Copyright © 2025 by StegoLearn</p>
+                    <button onclick="window.location.href='/learning/chapter/3/3/{{user_id}}'"
+                        class="bg-blue-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-blue-200 shadow-md">
+                        Halaman Selanjutnya
+                    </button>
+                </div>
+                <!-- End Button Next and Back -->
+            </div>
+            <!-- End Konten -->
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ url_for('static', filename='js/flash_hidden.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dropdown_sidebar.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/instruct_pilgan.js') }}"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <script>
+        let currentSoal = 1;
+        const totalSoal = 4; // Ubah sesuai jumlah soal
+
+        // Inisialisasi status jawaban
+        const statusJawaban = Array(totalSoal + 1).fill(false); // indeks mulai dari 1
+
+
+        function showSoal(no) {
+            for (let i = 1; i <= totalSoal; i++) {
+                const el = document.getElementById(`soal-${i}`);
+                if (el) {
+                    el.classList.toggle('hidden', i !== no);
+                }
+            }
+        }
+
+        function nextSoal() {
+            if (statusJawaban[currentSoal]) {
+                if (currentSoal < totalSoal) {
+                    currentSoal++;
+                    showSoal(currentSoal);
+                }
+            } else {
+                Swal.fire({
+                    icon: 'warning',
+                    title: '⚠️ Oops!',
+                    text: '😅 Kamu harus menjawab soal ini dengan benar terlebih dahulu!',
+                    confirmButtonText: 'Mengerti 👍',
+                    confirmButtonColor: '#10B981' // emerald
+                });
+            }
+
+        }
+
+
+        function prevSoal() {
+            if (currentSoal > 1) {
+                currentSoal--;
+                showSoal(currentSoal);
+            }
+        }
+
+        // Tampilkan soal pertama saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => showSoal(currentSoal));
+    </script>
+
+    <script>
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        function checkJawaban1(el) {
+            const container = document.getElementById("feedback");
+            const jawabanBenar = "Bit-plane ke-7 (MSB)";
+            const semuaTombol = document.querySelectorAll("#soal-1 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[1] = true; // ✅ update status soal 1 jadi benar
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[1] = false;
+            }
+        }
+
+        function checkJawaban2(el) {
+            const container = document.getElementById("feedback-2");
+            const jawabanBenar = "Siswa A, karena MSB mencerminkan struktur utama citra";
+            const semuaTombol = document.querySelectorAll("#soal-2 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[2] = true; // ✅ update status soal 1 jadi benar
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[2] = false;
+            }
+        }
+
+        function checkJawaban3(el) {
+            const container = document.getElementById("feedback-3");
+            const jawabanBenar = "Memisahkan setiap bit piksel menjadi beberapa lapisan untuk analisis";
+            const semuaTombol = document.querySelectorAll("#soal-3 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[3] = true; // ✅ update status soal 1 jadi benar
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[3] = false;
+            }
+        }
+
+        function checkJawaban4() {
+            const jawabanMSB = [
+                ["0", "0"],
+                ["0", "0"]
+            ];
+
+            const jawabanLSB = [
+                ["0", "1"],
+                ["0", "1"]
+            ];
+
+            const inputs = document.querySelectorAll("#soal-4 input");
+            const feedback = document.getElementById("feedback-4");
+            let semuaBenar = true;
+
+            // Cek input untuk Bit-Plane 7 (MSB)
+            for (let i = 0; i < 4; i++) {
+                const input = inputs[i];
+                const row = Math.floor(i / 2);
+                const col = i % 2;
+                const value = input.value.trim();
+                if (value === jawabanMSB[row][col]) {
+                    input.classList.remove("bg-red-100");
+                    input.classList.add("bg-green-100");
+                } else {
+                    input.classList.remove("bg-green-100");
+                    input.classList.add("bg-red-100");
+                    semuaBenar = false;
+                }
+            }
+
+            // Cek input untuk Bit-Plane 0 (LSB)
+            for (let i = 4; i < 8; i++) {
+                const input = inputs[i];
+                const row = Math.floor((i - 4) / 2);
+                const col = (i - 4) % 2;
+                const value = input.value.trim();
+                if (value === jawabanLSB[row][col]) {
+                    input.classList.remove("bg-red-100");
+                    input.classList.add("bg-green-100");
+                } else {
+                    input.classList.remove("bg-green-100");
+                    input.classList.add("bg-red-100");
+                    semuaBenar = false;
+                }
+            }
+
+            // Reset styling feedback
+            feedback.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (semuaBenar) {
+                feedback.textContent = "🥳 Semua jawaban benar! Lanjut ke soal berikutnya.";
+                feedback.classList.add("bg-green-100", "text-green-700", "p-3", "rounded");
+                statusJawaban[4] = true; // jika pakai sistem penilaian
+
+                // 🔄 Kirim progres ke server sebelum tampilkan alert
+                fetch('/api/progress/learning/3/activity/7/{{ user_id }}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            "X-CSRFToken": csrfToken
+                        },
+                        body: JSON.stringify({
+                            userID: '{{ user_id }}',
+                            activity: 'aktivitas7',
+                            progres: 4
+                        })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log('Progress updated:', data);
+
+                        // 🎉 Setelah sukses update, tampilkan SweetAlert
+                        Swal.fire({
+                            title: 'Selamat! 🎉',
+                            text: 'Kamu telah menyelesaikan materi ini. Silakan lanjut ke halaman berikutnya.',
+                            icon: 'success',
+                            confirmButtonText: 'Lanjut'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                window.location.href = data.next_url; // ➡️ Arahkan ke halaman selanjutnya
+                            }
+                        });
+                    })
+                    .catch(err => {
+                        console.error('Gagal update progress:', err);
+                        Swal.fire({
+                            title: 'Oops!',
+                            text: 'Gagal menyimpan progres. Coba lagi nanti.',
+                            icon: 'error'
+                        });
+                    });
+
+            } else {
+                feedback.textContent = "😞 Beberapa jawaban masih salah. Coba lagi.";
+                feedback.classList.add("bg-red-100", "text-red-700", "p-3", "rounded");
+            }
+        }
+    </script>
+
+    <!-- JavaScript AJAX -->
+    <script>
+        document.getElementById("uploadButton").addEventListener("click", function () {
+            document.getElementById("fileInput").click();
+        });
+
+        document.getElementById("fileInput").addEventListener("change", async function () {
+            const file = this.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append("image", file);
+
+            const output = document.getElementById("bitplaneImages");
+            const container = document.getElementById("outputBitplane");
+            const explanation = document.getElementById("explanation");
+            const errorBox = document.getElementById("errorContainer");
+
+            output.innerHTML =
+                `<p class="text-gray-500 text-sm col-span-4">Sedang memproses gambar...</p>`;
+            container.classList.remove("hidden");
+            explanation.classList.add("hidden");
+            errorBox.classList.add("hidden");
+
+            try {
+                const response = await fetch("/learning/chapter/3/upload/2/{{ current_user.id }}", {
+                    method: "POST",
+                    body: formData,
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest"
+                    }
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    output.innerHTML = "";
+                    result.images.forEach((url, i) => {
+                        const uniqueUrl = url + "?t=" + new Date().getTime();
+                        const div = document.createElement("div");
+                        div.className = "flex flex-col items-center";
+                        div.innerHTML = `
+                        <img src="${uniqueUrl}" class="w-36 h-auto border rounded shadow" alt="Bitplane ${i}">
+                        <p class="text-xs mt-1">Bitplane ${i}</p>
+                    `;
+                        output.appendChild(div);
+                    });
+                    explanation.classList.remove("hidden");
+                } else {
+                    output.innerHTML = "";
+                    container.classList.add("hidden");
+                    errorBox.textContent = result.error || "Gagal memproses gambar.";
+                    errorBox.classList.remove("hidden");
+                }
+            } catch (err) {
+                output.innerHTML = "";
+                container.classList.add("hidden");
+                errorBox.textContent = "Terjadi kesalahan saat upload gambar.";
+                errorBox.classList.remove("hidden");
+            }
+        });
+    </script>
+
+</body>
+
+</html>

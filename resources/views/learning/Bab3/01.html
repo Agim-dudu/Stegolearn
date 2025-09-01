@@ -1,0 +1,764 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Materi 06</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/learning.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-gray-100 w-full overflow-scroll h-full flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <!-- Materi -->
+                <div class="max-w-4xl mb-5 mt-20 bg-white shadow-lg">
+                    <!-- Judul Bab -->
+                    <div class="bg-emerald-500 px-6 py-4 text-center">
+                        <h2 class="text-2xl font-bold text-white">Konversi Bilangan</h2>
+                    </div>
+
+                    <!-- Tujuan Pembelajaran -->
+                    <div class="px-6 py-5">
+                        <h3 class="text-2xl font-semibold text-emerald-500 mb-3">Tujuan Pembelajaran</h3>
+                        <div class="border-4 border-dashed border-emerald-300 rounded-md p-5 bg-gray-100">
+                            <ul class="list-disc list-inside space-y-3 text-gray-800">
+                                <li class="flex items-center">
+                                    <span class="mr-2 text-orange-500">✅</span>
+                                    Memahami berbagai jenis sistem bilangan yang digunakan dalam komputasi.
+                                </li>
+                                <li class="flex items-center">
+                                    <span class="mr-2 text-orange-500">✅</span>
+                                    Mampu mengonversi bilangan dari satu sistem ke sistem lainnya.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Pengantar Materi -->
+                    <div class="px-6 py-4 border-t border-gray-300 space-y-4 text-justify">
+                        <p class="text-base">
+                            <strong>Sistem Bilangan</strong> atau Number System adalah Suatu cara untuk mewakili besaran
+                            dari suatu item fisik. Sistem Bilangan menggunakan suatu bilangan dasar atau basis (base /
+                            radix) yang tertentu. Dalam hubungannya dengan komputer, ada 4 Jenis Sistem Bilangan yang
+                            dikenal yaitu : Desimal (Basis 10), Biner (Basis 2), Oktal (Basis 8) dan Hexadesimal (Basis
+                            16). Berikut penjelesan mengenai 4 Sistem Bilangan ini:
+                        </p>
+
+                        <h2 class="text-xl font-bold text-emerald-500">1. Bilangan Desimal</h2>
+                        <p>
+                            Bilangan desimal adalah bilangan yang paling umum atau paling sering kita temui di kehidupan
+                            sehari-hari. Sistem bilangan ini menggunakan basis 10 atau menggunakan 10 macam bilangan
+                            yaitu 0, 1, 2, 3, 4, 5, 6, 7, 8, dan 9. Sistem bilangan desimal dapat berupa integer desimal
+                            (decimal integer) dan dapat juga berupa pecahan desimal (decimal fraction).
+                        </p>
+
+                        <div class="overflow-auto">
+                            <table class="table-auto text-left border border-gray-300 my-4">
+                                <thead class="bg-emerald-200">
+                                    <tr>
+                                        <th class="border px-4 py-2">Posisi digit (dari kanan)</th>
+                                        <th class="border px-4 py-2">Position Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="border px-4 py-2">1</td>
+                                        <td class="border px-4 py-2">
+                                            <p>10<sup>0</sup> = 1
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border px-4 py-2">2</td>
+                                        <td class="border px-4 py-2">
+                                            <p>10<sup>1</sup> = 10
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border px-4 py-2">3</td>
+                                        <td class="border px-4 py-2">
+                                            <p>10<sup>2</sup> = 100
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border px-4 py-2">4</td>
+                                        <td class="border px-4 py-2">
+                                            <p>10<sup>3</sup> = 1000
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border px-4 py-2">5</td>
+                                        <td class="border px-4 py-2">
+                                            <p>10<sup>4</sup> = 10000
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h4 class="font-bold text-lg">Contoh</h4>
+
+                        <div class="overflow-x-auto text-sm sm:text-base">
+                            <ul class="list-outside ml-5 space-y-3">
+                                <li>
+                                    <p class="text-start text-sm md:text-base break-words">
+                                        \( 325_{10} = (3 \times 10^2) + (2 \times 10^1) + (5 \times 10^0) \)
+                                    </p>
+                                </li>
+                                <li>
+                                    <p class="text-start text-sm md:text-base break-words">
+                                        \( 0{,}61_{10} = (0 \times 10^0) + (6 \times 10^{-1}) + (1 \times 10^{-2}) \)
+                                    </p>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <h2 class="text-xl font-bold text-emerald-500">2. Bilangan Biner</h2>
+                        <p>
+                            Bilangan biner (basis 2) adalah sistem bilangan yang hanya terdiri dari 2 simbol yaitu 0 dan
+                            1. Bilangan Biner ini di populerkan oleh John Van Neuman. Contoh menggunakan bilangan
+                            biner agar bisa saling berkomunikasi antara komponen (hardware) maupun antar sesama
+                            komputer. Karena komputer hanya menggunakan bahasa mesin, yaitu apabila komputer mendapatkan
+                            sinyal listrik bernilai 1, apabila komputer tidak mendapatkan sinyal listrik berarti
+                            bernilai 0.
+                        </p>
+
+                        <div class="overflow-auto">
+                            <table class="table-auto text-left border border-gray-300 my-4">
+                                <thead class="bg-emerald-200">
+                                    <tr>
+                                        <th class="border px-4 py-2">Posisi digit (dari kanan)</th>
+                                        <th class="border px-4 py-2">Position Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="border px-4 py-2">1</td>
+                                        <td class="border px-4 py-2">
+                                            <p>2<sup>0</sup> = 1
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border px-4 py-2">2</td>
+                                        <td class="border px-4 py-2">
+                                            <p>2<sup>1</sup> = 2
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border px-4 py-2">3</td>
+                                        <td class="border px-4 py-2">
+                                            <p>2<sup>2</sup> = 4
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border px-4 py-2">4</td>
+                                        <td class="border px-4 py-2">
+                                            <p>2<sup>3</sup> = 8
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border px-4 py-2">5</td>
+                                        <td class="border px-4 py-2">
+                                            <p>2<sup>4</sup> = 16
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h4 class="font-bold text-lg">Contoh</h4>
+
+                        <div class="overflow-x-auto text-sm sm:text-base">
+                            <ul class="list-outside ml-5 space-y-3">
+                                <li>
+                                    <p class="text-start text-sm md:text-base break-words">
+                                        \(
+                                        \begin{align*}
+                                        1101_{2} &= (1 \times 2^3) + (1 \times 2^2) + (0 \times 2^1) + (0 \times 2^0) \\
+                                        &= 8 + 4 + 0 + 1 \\
+                                        &= 13
+                                        \end{align*}\)
+                                    </p>
+                                </li>
+                                <li>
+                                    <p class="text-start text-sm md:text-base break-words">
+                                        \(
+                                        \begin{align*}
+                                        0{,}101_{1} &= (0 \times 2^0) + (1 \times 2^{-1}) + (0 \times 2^{-2}) + (1\times
+                                        2^{-3}) \\
+                                        &= 0 + 0,5 + 0 + 0,125 \\
+                                        &= 0,625
+                                        \end{align*}\)
+                                    </p>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <h2 class="text-xl font-bold text-emerald-500">3. Bilangan Hexadesimal</h4>
+                            <p>
+                                Bilangan hexadesimal (basis 16). Hexa berarti 6 dan Desimal berarti 10 adalah jenis
+                                sistem bilangan yang terdiri dari 16 simbol yaitu: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A(10),
+                                B(11), C(12), D(13), E(14), dan F(15). Berbeda dengan ke dua sistem bilangan yang telah
+                                dibahas. Sistem bilangan hexadesimal memadukan 2 unsur yaitu angka dan huruf.
+                            </p>
+
+                            <div class="overflow-auto">
+                                <table class="table-auto text-left border border-gray-300 my-4">
+                                    <thead class="bg-emerald-200">
+                                        <tr>
+                                            <th class="border px-4 py-2">Posisi digit (dari kanan)</th>
+                                            <th class="border px-4 py-2">Position Value</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="border px-4 py-2">1</td>
+                                            <td class="border px-4 py-2">
+                                                <p>16<sup>0</sup> = 1
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border px-4 py-2">2</td>
+                                            <td class="border px-4 py-2">
+                                                <p>16<sup>1</sup> = 16
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border px-4 py-2">3</td>
+                                            <td class="border px-4 py-2">
+                                                <p>16<sup>2</sup> = 256
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border px-4 py-2">4</td>
+                                            <td class="border px-4 py-2">
+                                                <p>16<sup>3</sup> = 4096
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border px-4 py-2">5</td>
+                                            <td class="border px-4 py-2">
+                                                <p>16<sup>4</sup> = 65536
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <h4 class="font-bold text-lg">Contoh</h4>
+
+                            <div class="overflow-x-auto text-sm sm:text-base">
+                                <ul class="list-outside ml-5 space-y-3">
+                                    <li>
+                                        <p class="text-start text-sm md:text-base break-words">
+                                            \(
+                                            \begin{align*}
+                                            4AED_{16} &= (3 \times 10^2) + (2 \times 10^1) + (5 \times 10^0) \\
+                                            &= 16384 + 2560 +224 + 13 \\
+                                            &= 19181
+                                            \end{align*}\)
+                                        </p>
+                                    </li>
+                                    <li>
+                                        <p class="text-start text-sm md:text-base break-words">
+                                            \(
+                                            \begin{align*}
+                                            E{,}1A_{16} &= (0 \times 10^0) + (6 \times 10^{-1}) + (1 \times 10^{-2}) \\
+                                            &= 14 + 0{,}0625 + 0{,}0390625 \\
+                                            &= 14{,}1015625
+                                            \end{align*}
+                                            \)
+                                        </p>
+
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <h4 class="font-bold">Teknik Konversi Antar Sistem Bilangan</h4>
+                            <p>Pemahaman tentang konversi antara sistem bilangan penting untuk berbagai aplikasi dalam
+                                komputasi modern. Berikut adalah teknik konversi yang umum digunakan:</p>
+
+                            <h4 class="font-bold">A. Konversi Desimal ke Sistem Lain</h4>
+
+                            <ul class="list-decimal ml-5 space-y-2">
+                                <li>
+                                    <strong>Desimal ke Biner:</strong> Gunakan metode pembagian berulang dengan 2 dan
+                                    ambil sisanya dari bawah ke atas.
+                                    <p class="font-bold">Contoh:</p>
+                                    <p class="text-start text-sm md:text-base break-words pb-2">
+                                        \(
+                                        \begin{align*}
+                                        13 \div 2 = 6 \quad \text{sisa 1} \\
+                                        6 \div 2 = 3 \quad \text{sisa 0} \\
+                                        3 \div 2 = 1 \quad \text{sisa 1} \\
+                                        1 \div 2 = 0 \quad \text{sisa 1}
+                                        \end{align*}\)
+                                    </p>
+
+                                    <p>
+                                        Jadi, \( 13 = 1101_2 \)
+                                    </p>
+                                </li>
+                                <li>
+                                    <strong>Desimal ke Oktal:</strong> Gunakan metode pembagian berulang dengan 8 dan
+                                    ambil sisanya dari bawah ke atas.
+                                </li>
+                                <li>
+                                    <strong>Desimal ke Hexadesimal:</strong> Gunakan metode pembagian berulang dengan 16
+                                    dan ambil sisanya dari bawah ke atas, mengganti angka lebih besar dari 9 dengan
+                                    huruf A-F.
+                                </li>
+                            </ul>
+
+                            <h4 class="font-bold">B. Konversi Biner, Oktal, dan Heksadesimal ke Desimal</h4>
+
+                            <ul class="list-decimal ml-5 space-y-2">
+                                <li>
+                                    Untuk mengkonversi bilangan non-desimal ke desimal, gunakan ekspansi seperti yang
+                                    ditunjukkan dalam contoh-contoh sebelumnya.
+                                </li>
+                            </ul>
+
+                            <h4 class="font-bold">C. Konversi Biner ke Heksadesimal dan Sebaliknya</h4>
+
+                            <ul class="list-decimal ml-5 space-y-2">
+                                <li>
+                                    Heksadesimal merepresentasikan 1 digit dengan 4 bit biner. Oleh karena itu, konversi
+                                    antara keduanya melibatkan pengelompokan bit-bit tersebut dalam kelompok-kelompok 4,
+                                    dimulai dari kanan.
+                                </li>
+                            </ul>
+                    </div>
+                </div>
+
+                <!-- Latihan -->
+                <div class="max-w-4xl w-full bg-white shadow-lg my-5">
+                    <!-- Header -->
+                    <div class="px-5 py-2 bg-emerald-500 mb-5">
+                        <h2 class="text-xl font-semibold text-white">Aktivitas 6</h2>
+                    </div>
+
+                    <!-- Soal 1: Pilihan Ganda -->
+                    <div id="soal-1" class="soal-item px-6 bg-white   rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <button onclick="Intruksi()"
+                                class="flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white font-semibold rounded-lg hover:bg-emerald-300 transition duration-200 shadow">
+                                <ion-icon name="information-circle-outline" class="text-xl"></ion-icon>
+                                Instruksi Pengerjaan
+                            </button>
+                        </div>
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 1</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">
+                                Bilangan berikut yang merupakan hasil konversi biner dari bilangan desimal 100
+                                adalah...
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal1-a" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                1101100</button>
+                            <button type="button" id="soal1-b" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                1110000</button>
+                            <button type="button" id="soal1-c" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                1100100</button>
+                            <button type="button" id="soal1-d" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                1011000</button>
+                            <button type="button" id="soal1-e" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                1001101</button>
+                        </div>
+
+                        <div id="feedback" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 2: Pilihan Ganda -->
+                    <div id="soal-2" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 2</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold pb-3">
+                                Perhatikan pernyataan berikut:
+                            </p>
+                            <p class="pb-3">
+                                "Seorang siswa mengonversi bilangan desimal 58 ke dalam bentuk biner. Setelah
+                                dikoreksi, diketahui bahwa urutan proses yang dilakukan siswa adalah sebagai
+                                berikut:"
+                            </p>
+                            <ul class="list-disc list-outside space-y-2 pb-3 px-5">
+                                <li>58 ÷ 2 = 29 sisa 0</li>
+                                <li>29 ÷ 2 = 14 sisa 1</li>
+                                <li>14 ÷ 2 = 7 sisa 0</li>
+                                <li>7 ÷ 2 = 3 sisa 1</li>
+                                <li>3 ÷ 2 = 1 sisa 1</li>
+                                <li>1 ÷ 2 = 0 sisa 1</li>
+                            </ul>
+                            <p class="font-semibold">
+                                Namun siswa menuliskan hasil akhirnya sebagai 010111, bukan 111010. yang menyebabkan
+                                kesalahan tersebut adalah...
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal2-a" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Salah membagi angka 29 saat pembagian pertama</button>
+                            <button type="button" id="soal2-b" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menuliskan hasil biner dari atas ke bawah, bukan dari bawah ke atas</button>
+                            <button type="button" id="soal2-c" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Terlalu banyak menggunakan angka 1 dalam hasil akhir</button>
+                            <button type="button" id="soal2-d" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menambahkan angka 0 di posisi paling depan tanpa alasan</button>
+                            <button type="button" id="soal2-e" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menukar hasil pembagian 3 ÷ 2 dan 1 ÷ 2</button>
+                        </div>
+
+                        <div id="feedback-2" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 3: Pilihan Ganda -->
+                    <div id="soal-3" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 3</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded mb-4">
+                            <p class="font-semibold pb-3">
+                                Perhatikan pernyataan berikut:
+                            </p>
+                            <p class="pb-3">
+                                <i>"Suatu sistem komunikasi digital menggunakan sinyal ON (1) dan OFF (0). Untuk
+                                    mengirim bilangan desimal 205, sistem hanya dapat menggunakan 8-bit biner.</i>
+                            </p>
+                            <p class="font-semibold">
+                                Representasi biner 8-bit dari angka tersebut adalah...
+                            </p>
+                        </div>
+
+                        <div class="flex justify-start">
+                            <label for="input-jawaban" class="font-semibold mr-4 self-center">Jawaban:</label>
+                            <input id="input-jawaban" type="text"
+                                class="w-64 border border-gray-400 rounded-md px-3 py-1 text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                maxlength="8" placeholder="Masukkan jawaban" />
+                        </div>
+
+                        <div class="mt-4">
+                            <button onclick="checkJawaban3()"
+                                class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                                Cek Jawaban
+                            </button>
+                            <div id="feedback-3" class="mt-4 font-semibold text-lg"></div>
+                        </div>
+                    </div>
+
+                    <!-- Soal 4: Isian -->
+                    <div id="soal-4" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 4</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded mb-4">
+                            <p class="font-semibold pb-3">
+                                Perhatikan pernyataan berikut:
+                            </p>
+                            <p class="pb-3">
+                                <i>"Sebuah data pada sistem komputer ditampilkan dalam format biner sebagai
+                                    10011001"</i>
+                            </p>
+                            <p class="font-semibold">
+                                Nilai desimal dari data tersebut adalah...
+                            </p>
+                        </div>
+
+                        <div class="flex justify-start">
+                            <label for="input-jawaban-2" class="font-semibold mr-4 self-center">Jawaban:</label>
+                            <input id="input-jawaban-2" type="text"
+                                class="w-64 border border-gray-400 rounded-md px-3 py-1 text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                maxlength="3" placeholder="Masukkan jawaban" />
+                        </div>
+
+                        <div class="mt-4">
+                            <button onclick="checkJawaban4()"
+                                class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                                Cek Jawaban
+                            </button>
+                            <div id="feedback-4" class="mt-4 font-semibold text-lg"></div>
+                        </div>
+                    </div>
+
+
+                    <div class="flex justify-between mt-4 p-6">
+                        <button onclick="prevSoal()" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">Soal
+                            Sebelumnya</button>
+                        <button onclick="nextSoal()"
+                            class="px-4 py-2 bg-teal-500 text-white rounded hover:bg-teal-600">Soal
+                            Selanjutnya</button>
+                    </div>
+
+                </div>
+
+                <!-- Button Next and Back -->
+                <div class="max-w-4xl w-full mb-3 px-5 shadow-none bg-white py-4 flex justify-between items-center">
+                    <button onclick="window.location.href='/quiz/start/2/{{user_id}}'"
+                        class="bg-emerald-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-emerald-200 shadow-md">
+                        Halaman Sebelumnya
+                    </button>
+                    <p class="hidden md:block md:text-base">Copyright © 2025 by StegoLearn</p>
+                    <button onclick="window.location.href='/learning/chapter/3/2/{{user_id}}'"
+                        class="bg-blue-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-blue-200 shadow-md">
+                        Halaman Selanjutnya
+                    </button>
+                </div>
+                <!-- End Button Next and Back -->
+            </div>
+            <!-- End Konten -->
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ url_for('static', filename='js/flash_hidden.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dropdown_sidebar.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/instruct_pilgan.js') }}"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <script>
+        let currentSoal = 1;
+        const totalSoal = 4; // Ubah sesuai jumlah soal
+
+        // Inisialisasi status jawaban
+        const statusJawaban = Array(totalSoal + 1).fill(false); // indeks mulai dari 1
+
+
+        function showSoal(no) {
+            for (let i = 1; i <= totalSoal; i++) {
+                const el = document.getElementById(`soal-${i}`);
+                if (el) {
+                    el.classList.toggle('hidden', i !== no);
+                }
+            }
+        }
+
+        function nextSoal() {
+            if (statusJawaban[currentSoal]) {
+                if (currentSoal < totalSoal) {
+                    currentSoal++;
+                    showSoal(currentSoal);
+                }
+            } else {
+                Swal.fire({
+                    icon: 'warning',
+                    title: '⚠️ Oops!',
+                    text: '😅 Kamu harus menjawab soal ini dengan benar terlebih dahulu!',
+                    confirmButtonText: 'Mengerti 👍',
+                    confirmButtonColor: '#10B981' // emerald
+                });
+            }
+
+        }
+
+
+        function prevSoal() {
+            if (currentSoal > 1) {
+                currentSoal--;
+                showSoal(currentSoal);
+            }
+        }
+
+        // Tampilkan soal pertama saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => showSoal(currentSoal));
+    </script>
+
+    <script>
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        function checkJawaban1(el) {
+            const container = document.getElementById("feedback");
+            const jawabanBenar = "1100100";
+            const semuaTombol = document.querySelectorAll("#soal-1 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[1] = true; // ✅ update status soal 1 jadi benar
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[1] = false;
+            }
+        }
+
+        function checkJawaban2(el) {
+            const container = document.getElementById("feedback-2");
+            const jawabanBenar = "Menuliskan hasil biner dari atas ke bawah, bukan dari bawah ke atas";
+            const semuaTombol = document.querySelectorAll("#soal-2 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[2] = true; // ✅ update status soal 1 jadi benar
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[2] = false;
+            }
+        }
+
+        function checkJawaban3() {
+            const jawabanBenar = "11001101"; // Jawaban yang diharapkan
+
+            const input = document.getElementById("input-jawaban");
+            const feedback = document.getElementById("feedback-3");
+            const value = input.value.trim();
+
+            // Reset styling feedback
+            feedback.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (value.toLowerCase() === jawabanBenar.toLowerCase()) {
+                input.classList.remove("bg-red-100");
+                input.classList.add("bg-green-100");
+                feedback.textContent = "🥳 Yeay Jawaban Kamu Benar!";
+                feedback.classList.add("bg-green-100", "text-green-700", "p-3", "rounded");
+                statusJawaban[3] = true; // Kalau kamu pakai array statusJawaban
+
+            } else {
+                input.classList.remove("bg-green-100");
+                input.classList.add("bg-red-100");
+                feedback.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                feedback.classList.add("bg-red-100", "text-red-700", "p-3", "rounded");
+            }
+        }
+
+        function checkJawaban4() {
+            const jawabanBenar = "153"; // Jawaban yang diharapkan
+
+            const input = document.getElementById("input-jawaban-2");
+            const feedback = document.getElementById("feedback-4");
+            const value = input.value.trim();
+
+            // Reset styling feedback
+            feedback.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (value.toLowerCase() === jawabanBenar.toLowerCase()) {
+                input.classList.remove("bg-red-100");
+                input.classList.add("bg-green-100");
+                feedback.textContent = "🥳 Yeay Jawaban Kamu Benar!";
+                feedback.classList.add("bg-green-100", "text-green-700", "p-3", "rounded");
+                statusJawaban[4] = true; // Kalau kamu pakai array statusJawaban
+
+                // 🔄 Kirim progres ke server sebelum tampilkan alert
+                fetch('/api/progress/learning/3/activity/6/{{ user_id }}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            "X-CSRFToken": csrfToken
+                        },
+                        body: JSON.stringify({
+                            userID: '{{ user_id }}',
+                            activity: 'aktivitas6',
+                            progres: 4
+                        })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log('Progress updated:', data);
+
+                        // 🎉 Setelah sukses update, tampilkan SweetAlert
+                        Swal.fire({
+                            title: 'Selamat! 🎉',
+                            text: 'Kamu telah menyelesaikan materi ini. Silakan lanjut ke halaman berikutnya.',
+                            icon: 'success',
+                            confirmButtonText: 'Lanjut'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                window.location.href = data.next_url; // ➡️ Arahkan ke halaman selanjutnya
+                            }
+                        });
+                    })
+                    .catch(err => {
+                        console.error('Gagal update progress:', err);
+                        Swal.fire({
+                            title: 'Oops!',
+                            text: 'Gagal menyimpan progres. Coba lagi nanti.',
+                            icon: 'error'
+                        });
+                    });
+
+            } else {
+                input.classList.remove("bg-green-100");
+                input.classList.add("bg-red-100");
+                feedback.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                feedback.classList.add("bg-red-100", "text-red-700", "p-3", "rounded");
+            }
+        }
+    </script>
+</body>
+
+</html>

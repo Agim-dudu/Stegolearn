@@ -1,0 +1,246 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Your Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/student_dashboard.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-gray-100 w-full overflow-scroll h-full pt-14 flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <div class="max-w-6xl w-full mx-auto my-5 px-6">
+
+                    <!-- Progress Bar Section -->
+                    <div
+                        class="bg-white p-6 rounded-lg shadow-md mb-6 overflow-hidden transform hover:scale-95 transition-transform duration-300">
+                        <h3 class="text-lg font-semibold text-gray-600 mb-2">Progres Belajarmu</h3>
+
+                        <!-- Progress Text + Icon -->
+                        <p id="progress-text" class="text-gray-600 flex items-center gap-2">
+                            Progress: <span id="progress-num">0%</span> <span id="progress-icon"></span>
+                        </p>
+
+                        <!-- Animated Progress Bar -->
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 mt-2 overflow-hidden">
+                            <div id="progress-bar"
+                                class="bg-emerald-500 h-2.5 rounded-full transition-all duration-1000"
+                                style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+
+                    <!-- 2 Column Layout -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                        <!-- Profile Section -->
+                        <div
+                            class="col-span-1 bg-white p-6 rounded-xl shadow-md border border-gray-100 hover:shadow-lg transition-all duration-300">
+                            <div class="flex items-center gap-2 mb-4">
+                                <ion-icon name="person-circle-outline" class="text-xl text-blue-500"></ion-icon>
+                                <h3 class="text-lg font-semibold text-gray-700">Data Profil</h3>
+                            </div>
+                            <div class="flex flex-col items-center text-center">
+                                {% if user.img == "profile.png" %}
+                                <img src="{{ url_for('static', filename='static/profile/default/' ~ user.img) }}"
+                                    alt="Profile Picture" class="h-40 rounded-lg shadow object-cover mb-4">
+                                {% else %}
+                                <img src="{{ url_for('static', filename='static/profile/img/' ~ user.img) }}"
+                                    alt="Profile Picture" class="h-40 rounded-lg shadow object-cover mb-4">
+                                {% endif %}
+                                <table class="w-full text-sm text-left text-gray-600 mt-2">
+                                    <tbody>
+                                        <tr
+                                            class="border-t border-gray-200 hover:bg-blue-50 hover:scale-[1.01] hover:text-gray-800 transition-all duration-200 cursor-pointer">
+                                            <th class="py-2 ">Nama</th>
+                                            <td class="py-2">: {{ user.full_name }}</td>
+                                        </tr>
+                                        <tr
+                                            class="border-t border-gray-200 hover:bg-blue-50 hover:scale-[1.01] hover:text-gray-800 transition-all duration-200 cursor-pointer">
+                                            <th class="py-2">NIM/NIP</th>
+                                            <td class="py-2">: {{ user.nim_nip }}</td>
+                                        </tr>
+                                        <tr
+                                            class="border-t border-gray-200 hover:bg-blue-50 hover:scale-[1.01] hover:text-gray-800 transition-all duration-200 cursor-pointer">
+                                            <th class="py-2">Email</th>
+                                            <td class="py-2">: {{ user.email }}</td>
+                                        </tr>
+                                        <tr
+                                            class="border-t border-gray-200 hover:bg-blue-50 hover:scale-[1.01] hover:text-gray-800 transition-all duration-200 cursor-pointer">
+                                            <th class="py-2">Status</th>
+                                            <td class="py-2">:
+                                                {% if user.role == 0 %}
+                                                Mahasiswa
+                                                {% elif user.role == 1 %}
+                                                Dosen
+                                                {% else %}
+                                                Admin
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                        <tr
+                                            class="border-t border-gray-200 hover:bg-blue-50 hover:scale-[1.01] hover:text-gray-800 transition-all duration-200 cursor-pointer">
+                                            <th class="py-2">Kelas</th>
+                                            <td class="py-2">: {% for uc in user.class_relation %}
+                                                {{ uc.class_obj.classes }}
+                                                {% endfor %}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+
+                        <!-- Grades Section -->
+                        <div
+                            class="col-span-1 md:col-span-2 bg-white p-6 rounded-xl shadow-md border border-gray-100 hover:shadow-lg transition-all duration-300 mt-6">
+                            <div class="flex items-center gap-2 mb-4">
+                                <ion-icon name="school-outline" class="text-xl text-purple-500"></ion-icon>
+                                <h3 class="text-lg font-semibold text-gray-700">Daftar Nilai</h3>
+                            </div>
+                            <table class="w-full text-sm text-left text-gray-600">
+                                <thead class="border-b text-gray-500 uppercase text-xs bg-blue-200">
+                                    <tr>
+                                        <th class="py-3 px-3">No</th>
+                                        <th class="py-3 px-3">Type</th>
+                                        <th class="py-3 px-3">Bab</th>
+                                        <th class="py-3 px-3">Nilai Tertinggi</th>
+                                        <th class="py-3 px-3">Keterangan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for score in scores %}
+                                    <tr
+                                        class="border-t border-gray-200 hover:bg-blue-50 hover:scale-[1.01] hover:text-gray-800 transition-all duration-200 cursor-pointer">
+                                        <td class="py-3 px-3">{{ loop.index }}</td>
+                                        <td class="py-3 px-3">{{ score.score_type }}</td>
+                                        <td class="py-3 px-3">{% if score.chapter == '1' %}
+                                            Pendahuluan
+                                            {% elif score.chapter == '2' %}
+                                            Pengantar Citra Digital
+                                            {% elif score.chapter == '3' %}
+                                            Bit-Plane dalam Gambar Digital
+                                            {% elif score.chapter == '4' %}
+                                            Steganografi Pada Gambar Digital
+                                            {% elif score.chapter == '5' %}
+                                            Teknik Penyisipan LSB
+                                            {% elif score.chapter == '6' %}
+                                            Evaluasi Hasil Steganografi
+                                            {% else %}
+                                            Ujian Akhir
+                                            {% endif %}</td>
+                                        <td class="py-3 px-3">{{ score.value }}</td>
+                                        <td class="py-3 px-3">{% if score.value >= 70 %}
+                                            <span
+                                                class="text-white font-semibold bg-emerald-500 px-3 py-1 rounded-lg">Lulus</span>
+                                            {% else %}
+                                            <span class="text-white font-semibold bg-red-500 px-3 py-1 rounded-lg">Tidak
+                                                Lulus</span>
+                                            {% endif %}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+
+                    </div>
+                </div>
+
+
+            </div>
+            <!-- End Konten -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const targetProgress = parseInt("{{ current_user.progres }}");
+            const progressBar = document.getElementById('progress-bar');
+            const progressNum = document.getElementById('progress-num');
+            const progressIcon = document.getElementById('progress-icon');
+
+            // Animate the bar
+            setTimeout(() => {
+                progressBar.style.width = `${targetProgress}%`;
+            }, 200);
+
+            // Animate the number
+            let current = 0;
+            const interval = setInterval(() => {
+                current++;
+                progressNum.textContent = `${current}%`;
+                if (current >= targetProgress) {
+                    clearInterval(interval);
+                    progressIcon.textContent = "✅";
+                }
+            }, 15);
+        });
+    </script>
+
+
+    <script>
+        function hideFlashMessages() {
+            const flashMessages = document.getElementById('flash-messages');
+            if (flashMessages) {
+                setTimeout(() => {
+                    flashMessages.style.opacity = 0;
+                    setTimeout(() => {
+                        flashMessages.style.display = 'none';
+                    }, 600); // Match this duration with the transition duration below
+                }, 3000); // Display flash messages for 3 seconds
+            }
+        }
+
+        // Call the function to hide flash messages
+        hideFlashMessages();
+    </script>
+
+    <script>
+        document.querySelector('#menuToggleBtn').addEventListener('click', () => {
+            let sidebar = document.querySelector('#sidebar');
+            sidebar.classList.toggle('translate-x-[-100%]')
+            sidebar.classList.toggle('w-[0px]')
+            sidebar.classList.toggle('hidden')
+        });
+
+        function toggleMenu(element) {
+            let list = element.nextElementSibling;
+            let icon = element.querySelector('ion-icon');
+
+            list.classList.toggle('hidden');
+            list.classList.toggle('opacity-100');
+
+            if (list.classList.contains('hidden')) {
+                icon.setAttribute('name', 'chevron-down-outline');
+            } else {
+                icon.setAttribute('name', 'chevron-up-outline');
+            }
+        }
+    </script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+
+</html>

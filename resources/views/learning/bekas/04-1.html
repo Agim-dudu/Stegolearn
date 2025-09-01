@@ -1,0 +1,656 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Materi 04</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+    <!-- CodeMirror Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- SweetAlert Stylesheet -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/learning.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-white w-full overflow-scroll h-full pt-14 flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <!-- Aktivitas -->
+                <div class="w-5/6 mx-auto bg-gray-100 rounded-md shadow-lg my-5">
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Ayo Lakukan
+                        </h2>
+                    </div>
+                    <p class="py-5 px-5 text-justify font-bold">Aktivitas Individu (01): Menampilkan beberapa nilai
+                        piksel gambar dengan library Matplotlib.</p>
+                    <p class="pb-5 px-5 text-justify">Pada aktivitas ini, Anda akan menggunakan Bahasa pemrograman
+                        python untuk menampilkan beberapa nilai piksel gambar. Program ini menggunakan library OpenCV,
+                        Numpy, dan Matplotlib untuk
+                        memuat dan visualisasi.</p>
+                    <p class="pb-5 px-5 text-justify font-bold">Petunjuk Pengerjaan:</p>
+                    <ul class="px-10 list-decimal space-y-2 mb-5">
+                        <li class="text-base text-left">Unduh gambar pada link berikut: <a
+                                href="{{ url_for('static', filename='static/base/sample.jpg') }}" download
+                                class="p-1 px-2 text-base bg-blue-500 text-white rounded hover:bg-blue-300"> Unduh
+                                Gambar </a>
+                        </li>
+                        <li class="text-base text-left">masukkan gambar dengan mengklik tombol upload.
+                        </li>
+                        <li class="text-base text-left">Selanjutnya tuliskan code program seperti di bawah ini kedalam
+                            cell yang telah disediakan.
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-200 rounded-t-md">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                                <button id="copyCodeBtn"
+                                    class="flex items-center text-base py-1 px-2 bg-yellow-500 text-white rounded hover:bg-yellow-300">
+                                    <ion-icon name="copy" class="mr-2"></ion-icon> Salin Kode
+                                </button>
+                            </div>
+                            <div class="mb-3">
+                                <textarea id="code" name="code" class="w-full h-full focus:outline-none" readonly>
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Baca gambar dalam grayscale
+gambar = cv2.imread('path_gambar_kalian', cv2.IMREAD_GRAYSCALE)
+
+# Pilih satu baris dan 10 kolom pertama
+baris = 50  # Ganti sesuai kebutuhan
+data_piksel = gambar[baris, :10]  # Ambil 10 kolom pertama dari baris yang dipilih
+
+# Plot nilai pikselnya
+plt.figure(figsize=(8, 5))
+plt.plot(range(10), data_piksel, marker='o', linestyle='-', color='b')
+plt.xlabel('Kolom')
+plt.ylabel('Intensitas Piksel')
+plt.title(f'Plot Nilai Piksel pada Baris {baris}')
+plt.grid(True)
+
+# Simpan gambar dengan benar menggunakan plt.savefig()
+plt.savefig("nama.png")</textarea>
+                            </div>
+                        </li>
+                        <li id="editor" class="text-base text-left">Lihatlah hasil akhirnya. Apakah nilai dari citra
+                            patung bekantan
+                            sudah dapat kalian lihat?
+                        </li>
+                    </ul>
+                </div>
+                <!-- End Aktivitas -->
+
+                <!-- Code Editor-->
+                <div class="w-5/6 mx-auto bg-gray-100 rounded-md shadow-lg my-5">
+                    <div class="flex items-center justify-between py-2 px-5 bg-gray-200 rounded-t-md">
+                        <span class="text-base font-semibold text-black">Kode</span>
+                        <!-- Hidden Input File -->
+                        <input type="file" id="fileInput" name="image" accept=".jpg, .jpeg, .png" accept="image/*"
+                            class="hidden">
+                        <div class="flex space-x-2"> <button id="uploadButton"
+                                class="flex items-center p-1 px-2 text-base bg-green-500 text-white rounded hover:bg-green-300">
+                                <ion-icon name="cloud-upload" class="mr-2"></ion-icon> Upload
+                            </button>
+                            <button id="copyPathBtn"
+                                class="flex items-center p-1 px-2 text-base bg-yellow-500 text-white rounded hover:bg-yellow-300">
+                                <ion-icon name="copy" class="mr-2"></ion-icon> Salin Path
+                            </button>
+                            <button id="runButton"
+                                class="flex items-center p-1 px-2 text-base bg-blue-500 text-white rounded hover:bg-blue-300">
+                                <ion-icon name="play" class="mr-2"></ion-icon> Jalankan
+                            </button></div>
+                    </div>
+                    <form id="editorForm" method="POST" action="/learning/07/running">
+                        {% if code %}
+                        <textarea id="code1" name="code1" class="w-full h-full focus:outline-none">{{ code }}</textarea>
+                        {% else %}
+                        <textarea id="code1" name="code1"
+                            class="w-full h-full focus:outline-none">#Tulis Disini...</textarea>
+                        {% endif %}
+                    </form>
+                    <!-- Output Section -->
+                    <div class="col-span-12 md:col-span-4 h-full">
+                        <!-- Output Header -->
+                        <div class="flex items-center justify-between p-3 bg-gray-300">
+                            <div class="flex items-center">
+                                <ion-icon name="eye-outline" class="mr-2"></ion-icon>
+                                <h2 class="text-black font-extrabold">Output</h2>
+                            </div>
+                            {% if image_path and output %}
+                            <div class="flex gap-3">
+                                <a href="{{ image_path }}" download
+                                    class="flex items-center p-1 px-2 text-base bg-blue-500 text-white rounded hover:bg-blue-300">
+                                    <ion-icon name="download" class="mr-2"></ion-icon> Unduh Gambar
+                                </a>
+                                <a href="{{ code_path }}" download
+                                    class="flex items-center p-1 px-2 text-base bg-green-500 text-white rounded hover:bg-blue-300">
+                                    <ion-icon name="download" class="mr-2"></ion-icon> Unduh Kode
+                                </a>
+                                <a href=""
+                                    class="flex items-center text-base py-1 px-2 bg-red-500 text-white rounded hover:bg-blue-300">
+                                    <ion-icon name="trash" class="mr-2"></ion-icon> Hapus
+                                </a>
+                            </div>
+                            {% elif image_path %}
+                            <div class="flex gap-3">
+                                <a href="{{ image_path }}" download
+                                    class="flex items-center p-1 px-2 text-base bg-blue-500 text-white rounded hover:bg-blue-300">
+                                    <ion-icon name="download" class="mr-2"></ion-icon> Unduh Gambar
+                                </a>
+                                <a href="{{ code_path }}" download
+                                    class="flex items-center p-1 px-2 text-base bg-green-500 text-white rounded hover:bg-green-300">
+                                    <ion-icon name="download" class="mr-2"></ion-icon> Unduh Kode
+                                </a>
+                                <a href=""
+                                    class="flex items-center text-base py-1 px-2 bg-red-500 text-white rounded hover:bg-red-300">
+                                    <ion-icon name="trash" class="mr-2"></ion-icon> Hapus
+                                </a>
+                            </div>
+                            {% elif output %}
+                            <a href="{{ code_path }}" download
+                                class="flex items-center p-1 px-2 text-base bg-green-500 text-white rounded hover:bg-blue-300">
+                                <ion-icon name="download" class="mr-2"></ion-icon> Unduh Kode
+                            </a>
+                            {% endif %}
+
+                        </div>
+                        <!-- Output Content -->
+                        <div class="p-3 h-full bg-gray-50 text-sm text-gray-800">
+                            <div class="output-container">
+                                {% if image_path %}
+                                <!-- Gambar hasil pengolahan -->
+                                <div class="flex justify-center items-center space-x-10">
+                                    <!-- Gambar Asli -->
+                                    <div>
+                                        <h3 class="text-center text-lg font-semibold">Gambar Asli</h3>
+                                        <img src="{{ image_upload }}" alt="Gambar Asli"
+                                            class="max-w-full max-h-72 object-contain border border-gray-300 shadow-md" />
+                                    </div>
+
+                                    <!-- Gambar Grayscale -->
+                                    <div>
+                                        <h3 class="text-center text-lg font-semibold">Output</h3>
+                                        <img src="{{ image_path }}" alt="Hasil Stegano"
+                                            class="max-w-full max-h-72 object-contain border border-gray-300 shadow-md" />
+                                    </div>
+                                </div>
+                                {% endif %}
+
+                                {% if output %}
+                                <!-- Output teks dari kode yang dieksekusi -->
+                                <pre class="font-medium text-xl mt-4">{{ output }}</pre>
+                                {% endif %}
+
+                                {% if not image_path and not output %}
+                                <p class="text-gray-500 font-medium text-xl">Tidak ada output....</p>
+                                {% endif %}
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- End Code Editor-->
+
+                <!-- Cari Tahu-->
+                <div class="w-5/6 mx-auto bg-gray-100 rounded-md shadow-lg my-5">
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Ayo Cari Tahu</h2>
+                    </div>
+                    <p class="py-5 px-5 text-justify">Setelah kalian melakuakan aktivitas diatas ayo kita bedah dan cari
+                        tahu proses dan cara kerja dari kode program pertama yang telah kalian buat.</p>
+                    <ul class="px-10 list-decimal space-y-2 mb-5">
+                        <li class="text-base text-left font-bold">Memuat Library Yang diperlukan
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-200 rounded-t-md">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                            </div>
+                            <div class="mb-3">
+                                <textarea id="code2" name="code2" class="w-full h-full focus:outline-none" readonly>
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt</textarea>
+                            </div>
+                            <ul class="px-4 list-disc space-y-2 mb-5">
+                                <li class="text-base text-left font-normal pt-3"><b>cv2</b>: Digunakan untuk memproses
+                                    gambar.
+                                    Library ini adalah bagian dari OpenCV dan menyediakan berbagai fungsi untuk membaca,
+                                    memodifikasi, dan menganalisis gambar.
+                                </li>
+                                <li class="text-base text-left font-normal"><b>numpy</b>: Digunakan untuk menangani
+                                    array atau
+                                    data matriks. Walaupun dalam kode ini tidak digunakan secara eksplisit,
+                                    <b>cv2.imread()</b>
+                                    akan menghasilkan array NumPy untuk gambar.
+                                </li>
+                                <li class="text-base text-left font-normal"><b>matplotlib.pyplot</b>: Digunakan untuk
+                                    membuat
+                                    visualisasi seperti grafik. Pada kode ini, digunakan untuk menggambar plot
+                                    berdasarkan nilai piksel gambar.
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="text-base text-left font-bold">Membaca Gambar dalam Grayscale:
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-200 rounded-t-md">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                            </div>
+                            <div class="mb-3">
+                                <textarea id="code3" name="code3" class="w-full h-full focus:outline-none"
+                                    readonly>gambar = cv2.imread('path_gambar_kalian', cv2.IMREAD_GRAYSCALE)</textarea>
+                            </div>
+                            <ul class="px-4 list-disc space-y-2 mb-5">
+                                <li class="text-base text-left font-normal pt-3"><b>cv2.imread():</b> Fungsi ini
+                                    digunakan untuk membaca gambar dari file.
+                                </li>
+                                <li class="text-base text-left font-normal pt-3"><b>'path_gambar_kalian'</b>: Menyatakan
+                                    jalur
+                                    gambar yang akan dibaca. Anda perlu menggantinya dengan path yang benar untuk gambar
+                                    Anda.
+                                </li>
+                                <li class="text-base text-left font-normal pt-3"><b>cv2.IMREAD_GRAYSCALE</b>:
+                                    Menginstruksikan OpenCV untuk membaca gambar dalam format grayscale (skala abu-abu).
+                                    Ini berarti
+                                    gambar akan dikonversi menjadi satu saluran warna dengan intensitas pixel dari 0
+                                    (hitam) hingga 255 (putih).
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="text-base text-left font-bold">Memilih Baris dan Kolom dari Matriks Piksel
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-200 rounded-t-md">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                            </div>
+                            <div class="mb-3">
+                                <textarea id="code4" name="code4" class="w-full h-full focus:outline-none" readonly>baris = 50  # Ganti sesuai kebutuhan
+data_piksel = gambar[baris, :10]  # Ambil 10 kolom pertama dari baris yang dipilih</textarea>
+                            </div>
+                            <ul class="px-4 list-disc space-y-2 mb-5">
+                                <li class="text-base text-left font-normal pt-3"><b>baris = 50</b>: Menentukan baris
+                                    yang akan dipilih dari gambar. Nilai ini bisa disesuaikan untuk memilih baris yang
+                                    diinginkan.
+                                </li>
+                                <li class="text-base text-left font-normal pt-3"><b>data_piksel = gambar[baris,
+                                        :10]</b>:
+                                    Menyimpan 10 kolom pertama dari baris yang dipilih. Misalnya, jika baris 50 dipilih,
+                                    maka data_piksel akan berisi intensitas pixel dari kolom 0 sampai 9 pada baris
+                                    tersebut.
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="text-base text-left font-bold">Memplot Nilai Piksel
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-200 rounded-t-md">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                            </div>
+                            <div class="mb-3">
+                                <textarea id="code5" name="code5" class="w-full h-full focus:outline-none" readonly>plt.figure(figsize=(8, 5))
+plt.plot(range(10), data_piksel, marker='o', linestyle='-', color='b')
+plt.xlabel('Kolom')
+plt.ylabel('Intensitas Piksel')
+plt.title(f'Plot Nilai Piksel pada Baris {baris}')
+plt.grid(True)</textarea>
+                            </div>
+                            <ul class="px-4 list-disc space-y-2 mb-5">
+                                <li class="text-base text-left font-normal pt-3"><b>plt.figure(figsize=(8, 5))</b>:
+                                    Membuat sebuah figure baru untuk plot dengan ukuran 8x5 inci.
+                                </li>
+                                <li class="text-base text-left font-normal pt-3"><b>plt.plot(range(10), data_piksel,
+                                        marker='o', linestyle='-', color='b')</b>: Membuat plot dengan sumbu x sebagai
+                                    indeks kolom (0 sampai 9) dan sumbu y sebagai nilai intensitas piksel yang diambil
+                                    dari data_piksel. Titik data akan digambarkan dengan marker 'o' dan garis penghubung
+                                    menggunakan garis lurus berwarna biru.
+                                </li>
+                                <li class="text-base text-left font-normal pt-3"><b>plt.xlabel('Kolom')</b>: Menambahkan
+                                    label untuk sumbu x yang menggambarkan kolom.
+                                </li>
+                                <li class="text-base text-left font-normal pt-3"><b>plt.ylabel('Intensitas Piksel')</b>
+                                    Menambahkan label untuk sumbu y yang menggambarkan intensitas piksel.</li>
+                                <li class="text-base text-left font-normal pt-3"><b>plt.grid(True)</b>: Menampilkan grid
+                                    di latar belakang plot agar lebih mudah membaca nilai-nilai pada plot.</li>
+                            </ul>
+                        </li>
+                        <li class="text-base text-left font-bold">Menyimpan Hasil Plot Gambar:
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-200 rounded-t-md">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                            </div>
+                            <div class="mb-3">
+                                <textarea id="code6" name="code6" class="w-full h-full focus:outline-none"
+                                    readonly>plt.savefig("nama.png")</textarea>
+                            </div>
+                            <ul class="px-4 list-disc space-y-2 mb-5">
+                                <li class="text-base text-left font-normal pt-3"><b>plt.savefig("nama.png")</b>
+                                    Menyimpan plot yang telah dibuat ke dalam file gambar dengan nama nama.png. Anda
+                                    bisa mengganti nama file ini sesuai kebutuhan.
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <!-- End Cari Tahu-->
+
+                <!-- Latihan -->
+                <div class="w-5/6 mx-auto bg-white rounded-lg shadow-lg my-5">
+                    <!-- Header -->
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Latihan</h2>
+                    </div>
+
+                    <form action="{{ url_for('learning_07') }}" method="post" class="divide-y divide-gray-300">
+                        <!-- Soal 1 -->
+                        <div class="py-6 px-6">
+                            <h3 class="text-lg font-medium text-gray-800 {{  soal1_status }} bg-gray-200 p-3 rounded">
+                                Pustaka yang digunakan untuk memuat citra dalam program Python adalah...
+                            </h3>
+                            <div class="mt-4 space-y-3">
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="A" class="mr-2"
+                                        {% if user_answer == 'A' %}checked{% endif %}>
+                                    OpenCV
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="B" class="mr-2"
+                                        {% if user_answer == 'B' %}checked{% endif %}>
+                                    NumPy
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="C" class="mr-2"
+                                        {% if user_answer == 'C' %}checked{% endif %}>
+                                    Matplotlib
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="D" class="mr-2"
+                                        {% if user_answer == 'D' %}checked{% endif %}>
+                                    TensorFlow
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="E" class="mr-2"
+                                        {% if user_answer == 'E' %}checked{% endif %}>
+                                    Keras
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Soal 2 -->
+                        <div class="py-6 px-6">
+                            <h3 class="text-lg font-medium text-gray-800 {{  soal2_status }} bg-gray-200 p-3 rounded">
+                                Tuliskan fungsi untuk membaca gambar yang telah
+                                dipelajari sebelumnya di python...
+                            </h3>
+                            <div class="mt-4 space-y-3">
+                                <textarea name="soal2" rows="4" cols="50"
+                                    class="w-full p-2 border border-gray-300 rounded-md"
+                                    placeholder="Tuliskan jawaban Anda di sini...">{{ user_answer_soal2 }}</textarea>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Validasi -->
+                        <div class="py-6 px-6 text-center">
+                            <button type="submit"
+                                class="px-6 py-2 bg-gradient-to-r from-blue-500 to-indigo-500 text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:from-blue-600 hover:to-indigo-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2">Cek
+                                Jawaban</button>
+                        </div>
+                    </form>
+                </div>
+                <!-- End Latihan -->
+
+                <!-- Button Next and Back -->
+                <div class="w-5/6 mx-5 mb-3 shadow-none rounded-md flex justify-between">
+                    <button onclick="window.location.href='/learning/06'"
+                        class="bg-emerald-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-emerald-200 shadow-md">
+                        Kembali
+                    </button>
+                    <button onclick="window.location.href='/learning/08'"
+                        class="bg-blue-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-blue-200 shadow-md">
+                        Selanjutnya
+                    </button>
+                </div>
+                <!-- End Button Next and Back -->
+
+            </div>
+            <!-- End Konten -->
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
+    <script>
+        function hideFlashMessages() {
+            const flashMessages = document.getElementById('flash-messages');
+            if (flashMessages) {
+                setTimeout(() => {
+                    flashMessages.style.opacity = 0;
+                    setTimeout(() => {
+                        flashMessages.style.display = 'none';
+                    }, 600); // Match this duration with the transition duration below
+                }, 3000); // Display flash messages for 3 seconds
+            }
+        }
+
+        // Call the function to hide flash messages
+        hideFlashMessages();
+    </script>
+    <script>
+        document.getElementById('copyCodeBtn').addEventListener('click', function () {
+            // Ambil elemen textarea
+            var codeTextArea = document.getElementById('code');
+
+            // Salin teks ke clipboard menggunakan API Clipboard
+            navigator.clipboard.writeText(codeTextArea.value).then(function () {
+                // Tampilkan notifikasi menggunakan SweetAlert
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Kode berhasil disalin!',
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+            }).catch(function (error) {
+                // Jika terjadi kesalahan saat menyalin
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Gagal menyalin kode!',
+                    text: error.message
+                });
+            });
+        });
+    </script>
+
+    <script>
+        // Fungsi untuk inisialisasi CodeMirror
+        function initializeCodeMirror(elementId, height, readOnlyMode) {
+            const editor = CodeMirror.fromTextArea(document.getElementById(elementId), {
+                mode: "python",
+                theme: "dracula",
+                matchBrackets: true,
+                lineNumbers: true,
+                lineWrapping: true,
+                readOnly: readOnlyMode // Set readOnly to true
+            });
+
+            editor.setSize("100%", height);
+            editor.getWrapperElement().style.fontSize = "15px";
+            return editor;
+        }
+
+        // Daftar textarea yang akan diinisialisasi
+        const editors = [{
+                id: "code",
+                height: 530,
+                readOnlyMode: true // Disable both editing and cursor
+            },
+            {
+                id: "code1",
+                height: 530,
+                readOnlyMode: false // Enable editing and cursor
+            },
+            {
+                id: "code2",
+                height: 80,
+                readOnlyMode: true
+            },
+            {
+                id: "code3",
+                height: 40,
+                readOnlyMode: true
+            },
+            {
+                id: "code4",
+                height: 60,
+                readOnlyMode: true
+            },
+            {
+                id: "code5",
+                height: 155,
+                readOnlyMode: true
+            },
+            {
+                id: "code6",
+                height: 40,
+                readOnlyMode: true
+            }
+        ];
+
+        // Inisialisasi CodeMirror untuk semua textarea
+        editors.forEach(editorConfig => {
+            initializeCodeMirror(editorConfig.id, editorConfig.height, editorConfig.readOnlyMode);
+        });
+    </script>
+
+
+    <script>
+        document.querySelector('#menuToggleBtn').addEventListener('click', () => {
+            let sidebar = document.querySelector('#sidebar');
+            sidebar.classList.toggle('translate-x-[-100%]')
+            sidebar.classList.toggle('w-[0px]')
+            sidebar.classList.toggle('hidden')
+        });
+
+        function toggleMenu(element) {
+            let list = element.nextElementSibling;
+            let icon = element.querySelector('ion-icon');
+
+            list.classList.toggle('hidden');
+            list.classList.toggle('opacity-100');
+
+            if (list.classList.contains('hidden')) {
+                icon.setAttribute('name', 'chevron-down-outline');
+            } else {
+                icon.setAttribute('name', 'chevron-up-outline');
+            }
+        }
+    </script>
+    <script>
+        // Ambil tombol dan form
+        const runButton = document.getElementById('runButton');
+        const form = document.getElementById('editorForm');
+
+        // Tambahkan event listener untuk tombol Jalankan
+        runButton.addEventListener('click', function (event) {
+            event.preventDefault(); // Cegah aksi default tombol
+            form.submit(); // Kirim form
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const uploadButton = document.getElementById("uploadButton");
+            const fileInput = document.getElementById("fileInput");
+            const copyPathBtn = document.getElementById("copyPathBtn");
+
+            uploadButton.addEventListener("click", () => {
+                fileInput.click();
+            });
+
+            fileInput.addEventListener("change", async () => {
+                const file = fileInput.files[0];
+                if (file) {
+                    const formData = new FormData();
+                    formData.append("image", file);
+
+                    try {
+                        const response = await fetch("/upload/learning/07", {
+                            method: "POST",
+                            body: formData
+                        });
+
+                        const data = await response.json();
+                        if (data.path) {
+                            Swal.fire({
+                                icon: "success",
+                                title: "Berhasil!",
+                                text: "Gambar berhasil diunggah!",
+                                confirmButtonText: "OK",
+                                confirmButtonColor: "#4CAF50"
+                            });
+
+                            // Tampilkan tombol Salin Path
+                            copyPathBtn.classList.remove("hidden");
+                            copyPathBtn.addEventListener("click", () => {
+                                navigator.clipboard.writeText(data.path).then(() => {
+                                    Swal.fire({
+                                        icon: "info",
+                                        title: "Path Disalin!",
+                                        text: "Path gambar berhasil disalin ke clipboard.",
+                                        confirmButtonText: "OK",
+                                        confirmButtonColor: "#4CAF50"
+                                    });
+                                });
+                            }, {
+                                once: true
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: "error",
+                                title: "Gagal!",
+                                text: "Terjadi kesalahan saat mengunggah gambar.",
+                                confirmButtonText: "OK",
+                                confirmButtonColor: "#d33"
+                            });
+                        }
+                    } catch (error) {
+                        Swal.fire({
+                            icon: "error",
+                            title: "Gagal!",
+                            text: "Tidak dapat mengunggah gambar.",
+                            confirmButtonText: "OK",
+                            confirmButtonColor: "#d33"
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+
+    {% if scroll_to_editor %}
+    <script>
+        window.onload = function () {
+            var editorElement = document.getElementById('editor');
+            if (editorElement) {
+                editorElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        };
+    </script>
+    {% endif %}
+
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+
+</html>

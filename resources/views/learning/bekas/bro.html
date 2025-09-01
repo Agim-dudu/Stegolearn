@@ -1,0 +1,307 @@
+    <script>
+        const soalData = [{
+                soal: `<p class="pb-3">Berdasarkan kisah Herodotus dalam video pertama, Maka Pemetaan elemen Steganografi yang terjadi seperti berikut:</p>
+             <ul class="list-disc list-outside space-y-2 pb-3 px-5">
+               <li>Pesan: informasi pemberontakan</li>
+               <li>Kulit kepala budak: tempat pesan ditulis</li>
+               <li>Rambut: penutup alami pesan</li>
+               <li>Budak: media pembawa pesan</li>
+             </ul>
+             <p>Yang termasuk sebagai cover-object dalam konteks cerita tersebut adalah…</p>`,
+                pilihan: [
+                    `Informasi pemberontakan`,
+                    `Budak itu sendiri`,
+                    `Rambut sang budak`,
+                    `Kulit kepala budak`,
+                    `Kota Ionia sebagai lokasi tujuan`
+                ],
+                jawaban: `Rambut sang budak`
+            },
+            {
+                soal: `<p>Perhatikan kode berikut dan pilih outputnya:</p>
+             <pre><code>for i in range(3):
+  print(i)</code></pre>`,
+                pilihan: [
+                    `<code>0 1 2</code>`,
+                    `<code>1 2 3</code>`,
+                    `<code>0 1 2 3</code>`
+                ],
+                jawaban: `<code>0 1 2</code>`
+            },
+            {
+                soal: `<p>Manakah dari berikut yang merupakan ciri utama steganografi?</p>
+             <ul>
+               <li>Pesan disembunyikan secara tersembunyi</li>
+               <li>Pesan dikirim secara terbuka</li>
+               <li>Pesan selalu dienkripsi</li>
+             </ul>`,
+                pilihan: [
+                    `Pesan disembunyikan secara tersembunyi`,
+                    `Pesan dikirim secara terbuka`,
+                    `Pesan selalu dienkripsi`
+                ],
+                jawaban: `Pesan disembunyikan secara tersembunyi`
+            }
+        ];
+
+
+        let currentIndex = 0;
+        let answeredCorrectly = Array(soalData.length).fill(false);
+        let progressSent = false;
+
+        const container = document.getElementById('quiz-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        function renderSoal(index) {
+            const data = soalData[index];
+            container.innerHTML = `
+      <div class="mb-2 text-gray-700 font-semibold text-lg">Soal ${index + 1} dari ${soalData.length}</div>
+      <div class="mb-4 text-gray-800 bg-blue-50 p-4 rounded border border-gray-300">
+        ${data.soal}
+      </div>
+      <div class="grid gap-3">
+        ${data.pilihan.map(pilihan => `
+          <button type="button" class="btn-answer px-4 py-3 rounded border text-left transition" data-jawaban="${pilihan}">
+            ${pilihan}
+          </button>
+        `).join('')}
+      </div>
+      <div class="feedback mt-4 font-semibold text-lg"></div>
+    `;
+
+            if (answeredCorrectly[index]) {
+                container.querySelectorAll('.btn-answer').forEach(btn => {
+                    if (btn.dataset.jawaban === data.jawaban) {
+                        btn.classList.add('bg-emerald-300', 'border-emerald-600');
+                    }
+                    btn.disabled = true;
+                });
+                container.querySelector('.feedback').textContent = "Selamat Jawaban Kamu Benar.";
+            } else {
+                addAnswerListeners();
+            }
+
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = false;
+        }
+
+        function addAnswerListeners() {
+            const buttons = container.querySelectorAll('.btn-answer');
+            const feedback = container.querySelector('.feedback');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Reset tampilan semua tombol
+                    buttons.forEach(b => {
+                        b.classList.remove('bg-emerald-300', 'bg-red-300', 'border-emerald-600',
+                            'border-red-600');
+                    });
+
+                    // Reset feedback
+                    feedback.className = 'feedback mt-4 font-semibold text-lg';
+
+                    const selected = btn.dataset.jawaban;
+                    const correct = soalData[currentIndex].jawaban;
+
+                    if (selected === correct) {
+                        btn.classList.add('bg-emerald-300', 'border-emerald-600');
+                        feedback.textContent = "🥳 Selamat Jawaban Kamu Benar!";
+                        feedback.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                        answeredCorrectly[currentIndex] = true;
+
+                        buttons.forEach(b => b.disabled = true);
+
+                        // Cek jika sudah soal terakhir
+                        if (currentIndex === soalData.length - 1 && !progressSent) {
+                            progressSent = true;
+
+                            fetch('/api/update_progress', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json'
+                                    },
+                                    body: JSON.stringify({
+                                        activity: 'aktivitas1',
+                                        nilai: 100
+                                    })
+                                })
+                                .then(res => res.json())
+                                .then(data => {
+                                    console.log('Progress updated:', data);
+                                    setTimeout(() => {
+                                        window.location.href = "/halaman-selanjutnya";
+                                    }, 1000);
+                                })
+                                .catch(err => {
+                                    console.error('Gagal update progress:', err);
+                                    alert("Gagal menyimpan progres, coba lagi nanti.");
+                                    progressSent = false;
+                                });
+                        }
+
+                    } else {
+                        btn.classList.add('bg-red-300', 'border-red-600');
+                        feedback.textContent = "❌ Salah, coba lagi.";
+                        feedback.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                    }
+                });
+            });
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderSoal(currentIndex);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (!answeredCorrectly[currentIndex]) {
+                alert("Silahkan selesaikan soal ini terlebih dahulu sebelum ke soal berikutnya.");
+                return;
+            }
+            if (currentIndex < soalData.length - 1) {
+                currentIndex++;
+                renderSoal(currentIndex);
+            }
+        });
+
+        renderSoal(currentIndex);
+    </script>
+
+
+
+                <!-- Latihan -->
+                <div class="max-w-4xl w-full bg-white shadow-lg my-5">
+                    <!-- Header -->
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Aktivitas 5</h2>
+                    </div>
+
+                    <form action="{{ url_for('learning_chapter2_3', user_id=user_id) }}" method="post"
+                        class="bg-white rounded-b-lg overflow-hidden">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <!-- Soal Wrapper -->
+                        <div id="soal-wrapper">
+                            {% set soal_list = [
+                                {
+                                    'no': 1,
+                                    'type': 'pilihan_ganda',
+                                    'pertanyaan': 'Metode rata-rata (average) dalam konversi RGB ke grayscale dilakukan dengan cara…',
+                                    'status': soal1_status,
+                                    'input': 'soal1Input',
+                                    'options': {
+                                        'A': 'Menggunakan nilai kanal warna biru saja.',
+                                        'B': 'Menjumlahkan ketiga kanal warna dan membaginya dengan 2.',
+                                        'C': 'Mengambil nilai maksimal dari kanal R, G, dan B.',
+                                        'D': 'Mengambil rata-rata dari kanal R, G, dan B.',
+                                        'E': 'Mengurangi kanal merah dari kanal biru.'
+                                    }
+                                },
+                                {
+                                    'no': 2,
+                                    'type': 'pilihan_ganda',
+                                    'pertanyaan': 'Fungsi Image.open("gambar.jpg") pada library Pillow (PIL) digunakan untuk...',
+                                    'status': soal2_status,
+                                    'input': 'soal2Input',
+                                    'options': {
+                                        'A': 'Mengubah gambar menjadi grayscale',
+                                        'B': 'Menyimpan gambar ke file',
+                                        'C': 'Menampilkan gambar ke layar',
+                                        'D': 'Memuat gambar dari file ke dalam program',
+                                        'E': 'Mengubah ukuran gambar'
+                                    }
+                                },
+                                {
+                                    'no': 3,
+                                    'type': 'pilihan_ganda',
+                                    'pertanyaan': 'Dalam Pillow, perintah .convert(`L`) berfungsi untuk…',
+                                    'status': soal3_status,
+                                    'input': 'soal3Input',
+                                    'options': {
+                                        'A': 'Mengonversi gambar ke mode 1-bit.',
+                                        'B': 'Mengubah gambar ke format RGB.',
+                                        'C': 'Mengonversi gambar menjadi Grayscale.',
+                                        'D': 'Menghapus warna latar belakang.',
+                                        'E': 'Mengatur kontras gambar.'
+                                    }
+                                },
+                                {
+                                    'no': 4,
+                                    'type': 'isian',
+                                    'pertanyaan': 'Tuliskan kode program yang tepat untuk melengkapi bagian yang hilang pada kode program di atas:',
+                                    'kode': "from PIL import Image
+gray_image = Image.open('path_gambar_grayscale').convert('L')
+binary_image = gray_image.point(.....)",
+                                    'status': soal4_status,
+                                    'input': 'soal4Input',
+                                    'jawaban': user_answer_soal4
+                                }
+                            ] %}
+
+                            {% for soal in soal_list %}
+                            <div class="soal-item">
+                                <div class="text-sm py-6 px-6 text-gray-600 mb-4 pb-2 flex items-center gap-2">
+                                    <span class="bg-blue-100 text-lg font-semibold px-2.5 py-0.5 rounded">
+                                        Soal {{ soal.no }}
+                                    </span>
+                                    <span class="text-lg font-semibold">dari</span>
+                                    <span
+                                        class="bg-blue-100 text-lg font-semibold px-2.5 py-0.5 rounded">{{ soal_list|length }}
+                                        soal</span>
+                                </div>
+
+                                {% if soal.type == 'pilihan_ganda' %}
+                                <div
+                                    class="text-base sm:text-lg font-medium text-gray-800 {{ soal.status }} bg-blue-100 border border-gray-200  p-6 shadow-sm hover:shadow-md transition duration-300 ease-in-out leading-relaxed">
+                                    </h3 class="py-6 px-6 text-xl">
+                                    {{ soal.pertanyaan }}
+                                    </h3>
+                                </div>
+                                <input type="hidden" name="soal{{ soal.no }}" id="{{ soal.input }}">
+                                <div class="mt-5 grid gap-4 pb-6 px-6">
+                                    {% for key, val in soal.options.items() %}
+                                    <button type="button" onclick="selectOption('{{ soal.input }}', '{{ key }}', this)"
+                                        class="{{ soal.input|replace('Input', '') }} btn transition-all duration-200 px-4 py-3 rounded-lg border-2 text-left border-blue-300">
+                                        {{ val }}
+                                    </button>
+                                    {% endfor %}
+                                </div>
+
+                                {% elif soal.type == 'isian' %}
+                                <div
+                                    class="text-base sm:text-lg font-medium text-gray-800 {{ soal.status }} bg-blue-100 border border-gray-200  p-6 shadow-sm hover:shadow-md transition duration-300 ease-in-out leading-relaxed">
+                                    </h3 class="py-6 px-6 text-xl">
+                                    <pre class="mb-3"><code>{{ soal.kode }}</code></pre>
+                                    {{ soal.pertanyaan }}
+                                    </h3>
+                                </div>
+                                <input type="hidden" name="soal{{ soal.no }}" id="{{ soal.input }}"
+                                    value="{{ soal.jawaban }}">
+                                <div class="mt-4 space-y-3 pb-6 px-6">
+                                    <textarea id="soal{{ soal.no }}" name="soal{{ soal.no }}" rows="4"
+                                        class="w-full p-4 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-500 transition duration-200 resize-none"
+                                        placeholder="Tuliskan Jawabanmu di sini"
+                                        oninput="updateTextInput('{{ soal.input }}', this.value)">{{ soal.jawaban }}</textarea>
+                                </div>
+                                {% endif %}
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Navigasi -->
+                        <div class="flex justify-between items-center px-6 py-4 bg-gray-50 border-t">
+                            <button type="button" id="prevBtn"
+                                class="px-4 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300 hidden">⬅️ Soal
+                                Sebelumnya</button>
+                            <button type="button" id="nextBtn"
+                                class="px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600 ml-auto">Soal
+                                Berikutnya</button>
+                            <button type="submit"
+                                class="ml-auto px-6 py-2 bg-green-500 text-white rounded hover:bg-green-600 hidden">Cek
+                                Jawaban</button>
+                        </div>
+                    </form>
+                </div>

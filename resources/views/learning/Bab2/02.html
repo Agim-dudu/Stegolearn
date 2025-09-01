@@ -1,0 +1,1176 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Materi 04</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Tambahkan di template base.html atau file HTML utama -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+        hljs.highlightAll();
+    </script>
+
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/learning.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-gray-100 w-full overflow-scroll h-full flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <!-- Materi  -->
+                <div class="max-w-4xl mb-5 mt-20 bg-white shadow-lg">
+                    <!-- Judul Bab -->
+                    <div class="bg-emerald-500 px-6 py-4 text-center">
+                        <h2 class="text-2xl font-bold text-white">Jenis Citra</h2>
+                    </div>
+
+                    <!-- Tujuan Pembelajaran -->
+                    <div class="px-6 py-5">
+                        <h3 class="text-2xl font-semibold text-emerald-500 mb-3">Tujuan Pembelajaran</h3>
+                        <div class="border-4 border-dashed border-emerald-300 rounded-md p-5 bg-gray-100">
+                            <ul class="list-disc list-inside space-y-3 text-gray-800">
+                                <li class="flex items-center">
+                                    <span class="mr-2 text-orange-500">✅</span>
+                                    Memahami jenis-jenis citra seperti citra rgb, citra grayscale dan
+                                    citra biner.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Pengantar Materi -->
+                    <div class="px-6 py-4 border-t border-gray-300 space-y-4 text-justify">
+                        <p class="text-justify">
+                            Salah satu hal mendasar yang perlu dipahami adalah jenis-jenis
+                            citra digital, karena setiap jenis memiliki karakteristik dan penggunaan
+                            yang berbeda-beda tergantung pada kebutuhan analisis maupun
+                            pemrosesan. Berdasarkan jumlah informasi warna yang dikandung, citra
+                            digital dapat dibagi menjadi tiga jenis utama, yaitu:
+                        </p>
+                        <h2 class="text-xl font-bold text-emerald-500">1. Citra Berwarna (Citra RGB)</h2>
+                        <p class="text-justify"><strong>
+                                Citra berwarna adalah citra yang memiliki 3 buah kanal warna
+                                di dalamnya. Pada umumnya jenis citra ini terbentuk dari komponen
+                                merah/red (R), hijau/green (G), dan biru/blue (B) yang dimodelkan
+                                ke dalam ruang warna RGB.
+                            </strong> RGB adalah standar yang digunakan
+                            untuk menampilkan citra berwarna pada layar televisi maupun layar
+                            komputer. Namun terdapat juga citra berwarna yang menggunakan
+                            ruang warna yang berbeda, seperti CMYK (Cyan, Magenta, Yellow,
+                            16
+                            Black), HSV (Hue, Saturation, Value), YCbCr (Luma, Chroma blue,
+                            Chroma red), dan Lab (L*a*b). Gambar menunjukkan citra warna
+                            dilihat dari dekat dengan beberapa nilai intensitas piksel.</p>
+
+                        <div class="flex flex-col items-center">
+                            <img src="{{ url_for('static', filename='img/6.png') }}"
+                                alt="Citra warna dengan komponen R (red), G (green), dan B (blue)." class="w-full">
+                            <p class="text-sm text-gray-800 mt-2"><b>Gambar 6</b> Citra warna dengan komponen R (red), G
+                                (green), dan B (blue).</p>
+                        </div>
+
+                        <P class="text-justify"><strong>
+                                Citra berwarna atau true color image sering juga disebut dengan
+                                24-bit color image karena untuk setiap nilai pikselnya memerlukan
+                                penyimpanan sebesar 24-bit.
+                            </strong> Masing-masing piksel dalam setiap
+                            kanal memiliki kemungkinan nilai sebanyak 256 kemungkinan, yakni
+                            nilai diantara 0-255. Hal tersebut membuktikan bahwa untuk setiap
+                            piksel pada satu kanal memerlukan 8-bit data. Karena citra
+                            berwarna memiliki 3 buah kanal, maka untuk satu piksel pada citra
+                            berwarna memerlukan 3 × 8-bt = 24-bit. Maka dari itu citra berwarna
+                            disebut juga sebagai 24-bit. Maka dari itu citra berwarna disebut
+                            sebagai 24-bit color image. Dengan kombinasi warna yang ada,
+                            maka citra berwarn amemiliki kemungkinan sebanyak 256 × 256 ×
+                            256 = 224 = 16.777.216 variasi warna.</P>
+
+                        <!-- Percobaan -->
+                        <form id="bitplaneForm" method="POST" enctype="multipart/form-data">
+                            <!-- Section Percobaan -->
+                            <div class="px-5 py-2 bg-emerald-400">
+                                <h2 class="text-lg font-semibold text-white">Percobaan</h2>
+                            </div>
+
+                            <div class="flex flex-col gap-4 p-5 items-center">
+                                <!-- Upload Section -->
+                                <div class="w-8/12 bg-white rounded-md shadow-md items-center">
+                                    <div class="mb-4 bg-gray-300">
+                                        <h3 class="text-lg text-center p-2 font-semibold">Upload Gambar</h3>
+                                    </div>
+
+                                    <div id="errorContainer"
+                                        class="hidden bg-red-100 text-red-700 text-center py-2 px-4 rounded mb-4"></div>
+
+                                    <div class="flex flex-col items-center mb-4">
+                                        <img src="{{ url_for('static', filename='img/15.png') }}" alt="Contoh Gambar"
+                                            class="h-20">
+                                        <p class="text-base text-center text-black mt-2">
+                                            Cobalah Masukkan Gambar RGB <br>
+                                            dengan maksimal ukuran 512 x 512 piksel dan lihatlah hasilnya
+                                        </p>
+                                    </div>
+
+                                    <input type="file" id="fileInput" name="image" accept=".jpg, .jpeg, .png"
+                                        class="hidden">
+                                    <div class="pb-3 flex justify-center">
+                                        <button type="button" id="uploadButton"
+                                            class="flex items-center p-3 bg-green-500 text-white rounded hover:bg-green-300">
+                                            <ion-icon name="cloud-upload" class="mr-2"></ion-icon> Upload
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Output Section -->
+                                <div id="outputRGB" class="w-full hidden bg-white rounded-md shadow-md">
+                                    <div class="mb-4 bg-gray-300">
+                                        <h3 class="text-lg text-center p-2 font-semibold">Output RGB</h3>
+                                    </div>
+                                    <div class="border m-3 border-gray-300 rounded-md bg-gray-50 p-5">
+                                        <div class="text-gray-800 text-sm text-center w-full">
+                                            <div id="RGBImages" class="grid grid-cols-3 md:grid-cols-3 gap-6 "></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Penjelasan Section -->
+                        <div id="explanation" class="w-full hidden bg-white rounded-md shadow-md h-max">
+                            <div class="mb-4 bg-gray-300">
+                                <h3 class="text-lg text-center p-2 font-semibold">Penjelasan</h3>
+                            </div>
+                            <div class="text-gray-800 text-justify w-full p-3">
+                                <p class="text-gray-700">
+                                    Dari hasil output yang ditampilkan, kita dapat melihat pemisahan gambar menjadi tiga
+                                    channel warna utama:
+                                    <ul class="list-disc pl-5 mt-2 space-y-1">
+                                        <li><strong>Channel Merah (Red):</strong> Menunjukkan intensitas warna merah
+                                            pada
+                                            setiap piksel gambar.</li>
+                                        <li><strong>Channel Hijau (Green):</strong> Menunjukkan intensitas warna hijau
+                                            pada
+                                            setiap piksel gambar.</li>
+                                        <li><strong>Channel Biru (Blue):</strong> Menunjukkan intensitas warna biru pada
+                                            setiap piksel gambar.</li>
+                                    </ul>
+                                </p>
+                                <p class="text-gray-700 pt-3">Setiap channel tersebut merepresentasikan salah satu
+                                    komponen
+                                    warna dari gambar. Jika
+                                    ketiga nilai intensitas dari channel merah, hijau, dan biru pada setiap piksel
+                                    digabungkan kembali, maka akan membentuk gambar berwarna RGB yang sama seperti
+                                    gambar
+                                    asli yang telah kamu upload sebelumnya.</p>
+                            </div>
+                        </div>
+
+                        <h2 class="text-xl font-bold text-emerald-500">2. Citra Grayscale</h2>
+
+                        <p class="text-justify"><strong>
+                                Citra grayscale adalah citra yang hanya memiliki 1 buah kanal
+                                sehingga yang ditampilkan hanyalah nilai intensitas atau dikenal
+                                juga dengan istilah derajat keabuan.
+                            </strong> Karena jenis citra ini hanya
+                            17
+                            memiliki 1 kanal saja, maka citra grayscale memiliki tempat
+                            penyimpanan yang lebih hemat. Jenis citra ini disebut juga sebagai
+                            8-bit image karena untuk setiap nilai pikselnya memerlukan
+                            penyimpanan sebesar 8-bit. Foto hitam putih maupun gambar yang
+                            ditampilkan oleh televisi hitam putih sebenarnya menggunakan
+                            citra grayscale, bukan dalam warna hitam dan putih. Namun di
+                            kalangan masyarakat istilah foto hitam putih maupun televisi hitam
+                            putih sudah terbiasa digunakan dalam kehidupan sehari-hari.
+                            Gambar menunjukkan citra grayscale dilihat dari dekat dengan
+                            beberapa nilai intensitas piksel.
+                        </p>
+
+                        <div class="flex flex-col items-center">
+                            <img src="{{ url_for('static', filename='img/7.png') }}"
+                                alt="Citra grayscale dengan nilai piksel antara 0 sampai dengan 255." class="w-5/6">
+                            <p class="text-sm text-gray-800 mt-2"><b>Gambar 7</b> Citra grayscale dengan nilai piksel
+                                antara 0 sampai dengan 255.</p>
+                        </div>
+
+                        <p class="text-justify">
+                            Secara teori ada beberapa cara dalam mengonversi citra berwarna RGB ke dalam citra
+                            grayscale.
+                            Cara yang paling mudah adalah dengan meratakan semua nilai piksel RGB sesuai dengan
+                            persamaan
+                            berikut.
+                        </p>
+
+                        <p class="text-center text-2xl">
+                            \( y = \frac{1}{3}(R + G + B) \)
+                        </p>
+
+                        <p class="text-justify">
+                            Namun hasil konversi yang diberikan dengan menggunakan persamaan tersebut tidak terlalu
+                            bagus.
+                            Untuk mendapatkan hasil konversi yang lebih akurat dan menyerupai persepsi mata manusia
+                            terhadap
+                            terang dan gelap, digunakan metode <strong>luminosity</strong> dengan pembobotan tiap kanal
+                            warna sebagai berikut:
+                        </p>
+
+                        <p class="text-center text-2xl">
+                            \( y = 0{,}21R + 0{,}72G + 0{,}07B \)
+                        </p>
+
+                        <p class="text-justify">
+                            Rumus di atas disebut sebagai <strong>metode luminosity</strong> dan merupakan pendekatan
+                            yang
+                            lebih realistis karena mata manusia lebih sensitif terhadap warna hijau dibandingkan merah
+                            dan
+                            biru. Oleh karena itu, kanal G diberi bobot paling besar. Contoh di bawah ini menunjukkan
+                            bagaimana dua metode konversi citra RGB ke grayscale bekerja pada sebuah matriks 4x4 untuk
+                            masing-masing kanal R, G, dan B.
+                        </p>
+                        <p class="font-semibold text-justify">Contoh sebuah Matriks RGB dengan masing-masing kanal:</p>
+                        <div class="flex flex-row gap-8 justify-center items-start text-center">
+                            <!-- Kanal R -->
+                            <div>
+                                <h2 class="text-red-600 font-bold mb-2">Kanal R</h2>
+                                <div class="grid grid-cols-3 gap-1 bg-red-100 p-2 rounded">
+                                    <div class="p-2 bg-red-200">50</div>
+                                    <div class="p-2 bg-red-200">80</div>
+                                    <div class="p-2 bg-red-200">100</div>
+                                    <div class="p-2 bg-red-200">120</div>
+                                    <div class="p-2 bg-red-200">150</div>
+                                    <div class="p-2 bg-red-200">200</div>
+                                    <div class="p-2 bg-red-200">60</div>
+                                    <div class="p-2 bg-red-200">30</div>
+                                    <div class="p-2 bg-red-200">90</div>
+                                </div>
+                            </div>
+
+                            <!-- Kanal G -->
+                            <div>
+                                <h2 class="text-green-600 font-bold mb-2">Kanal G</h2>
+                                <div class="grid grid-cols-3 gap-1 bg-green-100 p-2 rounded">
+                                    <div class="p-2 bg-green-200">100</div>
+                                    <div class="p-2 bg-green-200">120</div>
+                                    <div class="p-2 bg-green-200">90</div>
+                                    <div class="p-2 bg-green-200">140</div>
+                                    <div class="p-2 bg-green-200">160</div>
+                                    <div class="p-2 bg-green-200">180</div>
+                                    <div class="p-2 bg-green-200">70</div>
+                                    <div class="p-2 bg-green-200">40</div>
+                                    <div class="p-2 bg-green-200">80</div>
+                                </div>
+                            </div>
+
+                            <!-- Kanal B -->
+                            <div>
+                                <h2 class="text-blue-600 font-bold mb-2">Kanal B</h2>
+                                <div class="grid grid-cols-3 gap-1 bg-blue-100 p-2 rounded">
+                                    <div class="p-2 bg-blue-200">150</div>
+                                    <div class="p-2 bg-blue-200">130</div>
+                                    <div class="p-2 bg-blue-200">110</div>
+                                    <div class="p-2 bg-blue-200">160</div>
+                                    <div class="p-2 bg-blue-200">170</div>
+                                    <div class="p-2 bg-blue-200">160</div>
+                                    <div class="p-2 bg-blue-200">80</div>
+                                    <div class="p-2 bg-blue-200">50</div>
+                                    <div class="p-2 bg-blue-200">70</div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="font-semibold text-justify">Maka jika menggunakan rumus Average:</p>
+                        <div class="flex flex-col md:flex-row gap-8 text-center">
+
+                            <div class="flex items-center justify-center font-bold">
+                                <span class="text-lg">\( y = \frac{1}{3}(\textcolor{red}{R} + \textcolor{green}{G} +
+                                    \textcolor{blue}{B}) \)</span>
+                            </div>
+
+                            <div>
+                                <div class="grid grid-cols-3 gap-4 bg-gray-100 p-4 rounded">
+                                    <div class="p-2 bg-gray-200 rounded">
+                                        <span class="text-red-600 font-bold">50</span> +
+                                        <span class="text-green-600 font-bold">100</span> +
+                                        <span class="text-blue-600 font-bold">150</span>
+                                        <span class="font-bold">/ 3</span>
+                                    </div>
+                                    <div class="p-2 bg-gray-200 rounded">
+                                        <span class="text-red-600 font-bold">80</span> +
+                                        <span class="text-green-600 font-bold">120</span> +
+                                        <span class="text-blue-600 font-bold">130</span>
+                                        <span class="font-bold">/ 3</span>
+                                    </div>
+                                    <div class="p-2 bg-gray-200 rounded">
+                                        <span class="text-red-600 font-bold">10</span> +
+                                        <span class="text-green-600 font-bold">90</span> +
+                                        <span class="text-blue-600 font-bold">110</span>
+                                        <span class="font-bold">/ 3</span>
+                                    </div>
+                                    <div class="p-2 bg-gray-200 rounded">
+                                        <span class="text-red-600 font-bold">12</span> +
+                                        <span class="text-green-600 font-bold">140</span> +
+                                        <span class="text-blue-600 font-bold">160</span>
+                                        <span class="font-bold">/ 3</span>
+                                    </div>
+                                    <div class="p-2 bg-gray-200 rounded">
+                                        <span class="text-red-600 font-bold">15</span> +
+                                        <span class="text-green-600 font-bold">160</span> +
+                                        <span class="text-blue-600 font-bold">170</span>
+                                        <span class="font-bold">/ 3</span>
+                                    </div>
+                                    <div class="p-2 bg-gray-200 rounded">
+                                        <span class="text-red-600 font-bold">20</span> +
+                                        <span class="text-green-600 font-bold">180</span> +
+                                        <span class="text-blue-600 font-bold">160</span>
+                                        <span class="font-bold">/ 3</span>
+                                    </div>
+                                    <div class="p-2 bg-gray-200 rounded">
+                                        <span class="text-red-600 font-bold">60</span> +
+                                        <span class="text-green-600 font-bold">70</span> +
+                                        <span class="text-blue-600 font-bold">80</span>
+                                        <span class="font-bold">/ 3</span>
+                                    </div>
+                                    <div class="p-2 bg-gray-200 rounded">
+                                        <span class="text-red-600 font-bold">30</span> +
+                                        <span class="text-green-600 font-bold">40</span> +
+                                        <span class="text-blue-600 font-bold">50</span>
+                                        <span class="font-bold">/ 3</span>
+                                    </div>
+                                    <div class="p-2 bg-gray-200 rounded">
+                                        <span class="text-red-600 font-bold">90</span> +
+                                        <span class="text-green-600 font-bold">80</span> +
+                                        <span class="text-blue-600 font-bold">70</span>
+                                        <span class="font-bold">/ 3</span>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                        <p class="font-semibold text-justify">Hasil Konversi Grayscale (Metode Average):</p>
+                        <div class="flex flex-row gap-8 justify-center text-center">
+                            <!-- Kanal R -->
+                            <div>
+                                <h2 class="text-gray-600 font-bold mb-2">Grayscale</h2>
+                                <div class="grid grid-cols-3 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-5 bg-gray-200">100</div>
+                                    <div class="p-5 bg-gray-200">110</div>
+                                    <div class="p-5 bg-gray-200">100</div>
+                                    <div class="p-5 bg-gray-200">140</div>
+                                    <div class="p-5 bg-gray-200">160</div>
+                                    <div class="p-5 bg-gray-200">180</div>
+                                    <div class="p-5 bg-gray-200">70</div>
+                                    <div class="p-5 bg-gray-200">40</div>
+                                    <div class="p-5 bg-gray-200">80</div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <h2 class="text-xl font-bold text-emerald-500 pt-8">3. Citra Biner</h2>
+
+                        <p class="text-justify"><strong>
+                                Citra biner atau citra hitam putih (black and white image)
+                                adalah citra yang hanya memiliki 2 kemungkinan nilai untuk setiap
+                                pikselnya, yaitu 0 atau 1.
+                            </strong> Nilai 0 akan ditampilkan sebagai warna
+                            hitam sedangkan nilai 1 akan ditampilkan sebagai warna putih. Maka
+                            dari itu, jenis citra ini hanya membutuhkan 1-bit untuk menyimpan
+                            nilai pada setiap pikselnya. Jenis citra ini sering digunakan untuk
+                            proses masking ataupun proses segmentasi citra. Gambar
+                            menunjukkan citra biner dilihat dari dekat dengan beberapa nilai
+                            intensitas piksel.
+                        </p>
+
+                        <div class="flex flex-col items-center">
+                            <img src="{{ url_for('static', filename='img/8.png') }}"
+                                alt="Citra biner dengan nilai piksel 0 dan 1." class="w-5/6">
+                            <p class="text-sm text-gray-800 mt-2"><b>Gambar 8</b> Citra biner dengan nilai piksel True
+                                (1) dan
+                                False (0).</p>
+                        </div>
+
+                        <p class="text-justify">Untuk mendapatkan suatu citra biner maka kita membutuhkan
+                            citra grayscale yang dilakukan thresholding terhadapnya
+                            berdasarkan nilai ambang batas (threshold) yang ditentukan. Jika
+                            nilai piksel pada citra grayscale melebihi atau menyamai nilai
+                            threshold, maka nilai piksel tersebut dikonversi menjadi True (1). Namun jika
+                            nilai piksel kurang dari jika nilai piksel kurang dari nilai threshold,
+                            maka nilai piksel dikonversi menjadi False (0).</p>
+
+                        <p class="text-justify font-semibold">Contoh kita memiliki citra grayscale berukuran 4 x 4
+                            piksel dengan
+                            nilai intensitas sebagai berikut:</p>
+
+                        <div class="flex flex-row gap-8 justify-center items-start text-center">
+                            <!-- Kanal R -->
+                            <div>
+                                <h2 class="text-gray-600 font-bold mb-2">Citra Grayscale</h2>
+                                <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                    <div class="p-5 bg-gray-200">120</div>
+                                    <div class="p-5 bg-gray-200">130</div>
+                                    <div class="p-5 bg-gray-200">125</div>
+                                    <div class="p-5 bg-gray-200">80</div>
+                                    <div class="p-5 bg-gray-200">100</div>
+                                    <div class="p-5 bg-gray-200">150</div>
+                                    <div class="p-5 bg-gray-200">160</div>
+                                    <div class="p-5 bg-gray-200">70</div>
+                                    <div class="p-5 bg-gray-200">60</div>
+                                    <div class="p-5 bg-gray-200">100</div>
+                                    <div class="p-5 bg-gray-200">130</div>
+                                    <div class="p-5 bg-gray-200">40</div>
+                                    <div class="p-5 bg-gray-200">90</div>
+                                    <div class="p-5 bg-gray-200">115</div>
+                                    <div class="p-5 bg-gray-200">110</div>
+                                    <div class="p-5 bg-gray-200">105</div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <p class="font-semibold text-justify">Kita bisa menentukan nilai threshold sebagai rata-rata
+                            dari seluruh
+                            nilai piksel. Rata-rata dari matriks di atas adalah:</p>
+
+
+                        <div class="flex items-center justify-center font-bold">
+                            <span class="text-lg md:text-xl">
+                                \( \text{Threshold} = \frac{\text{Jumlah Seluruh Piksel}}{\text{Ukuran Citra}} =
+                                \frac{1755}{16} = 110 \)
+                            </span>
+                        </div>
+
+                        <p class="text-justify font-semibold">Dengan ambang batas ini, kita lakukan thresholding: jika
+                            nilai piksel
+                            ≥ 110 maka menjadi 1, jika kurang dari 110 maka menjadi 0.</p>
+
+                        <div class="flex flex-row gap-8 justify-center items-start text-center">
+                            <!-- Kanal R -->
+                            <div>
+                                <h2 class=" font-bold mb-2">Citra Biner</h2>
+                                <div class="grid grid-cols-4 gap-1 bg-gray-300 p-2 rounded">
+                                    <div class="px-8 py-5 bg-white">True (1)</div>
+                                    <div class="px-8 py-5 bg-white">True (1)</div>
+                                    <div class="px-8 py-5 bg-white">True (1)</div>
+                                    <div class="px-8 py-5 bg-white">True (1)</div>
+                                    <div class="px-8 py-5 bg-black text-white">False (0)</div>
+                                    <div class="px-8 py-5 bg-black text-white">False (0)</div>
+                                    <div class="px-8 py-5 bg-white">True (1)</div>
+                                    <div class="px-8 py-5 bg-white">True (1)</div>
+                                    <div class="px-8 py-5 bg-black text-white">False (0)</div>
+                                    <div class="px-8 py-5 bg-black text-white">False (0)</div>
+                                    <div class="px-8 py-5 bg-black text-white">False (0)</div>
+                                    <div class="px-8 py-5 bg-white">True (1)</div>
+                                    <div class="px-8 py-5 bg-black text-white">False (0)</div>
+                                    <div class="px-8 py-5 bg-white">True (1)</div>
+                                    <div class="px-8 py-5 bg-white">True (1)</div>
+                                    <div class="px-8 py-5 bg-black text-white">False (0)</div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-justify font-bold">Maka, hasil citra biner dari proses thresholding tersebut
+                            adalah
+                            matriks di atas yang hanya terdiri dari nilai 0 dan 1.</p>
+                    </div>
+                </div>
+
+                <!-- Latihan -->
+                <div class="max-w-4xl w-full bg-white my-5">
+                    <!-- Header -->
+                    <div class="px-5 py-2 bg-emerald-500 mb-5">
+                        <h2 class="text-xl font-semibold text-white">Aktivitas 4</h2>
+                    </div>
+
+                    <!-- Soal 1: Pilihan Ganda -->
+                    <div id="soal-1" class="soal-item px-6 bg-white   rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <button onclick="Intruksi()"
+                                class="flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white font-semibold rounded-lg hover:bg-emerald-300 transition duration-200 shadow">
+                                <ion-icon name="information-circle-outline" class="text-xl"></ion-icon>
+                                Instruksi Pengerjaan
+                            </button>
+                        </div>
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 1</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold pb-3">
+                                Diketahui sebuah citra RGB dengan nilai piksel berikut:
+                            </p>
+                            <p class="text-lg font-semibold pb-3 ">(R = 90, G = 90, dan B = 90)</p>
+                            <p class="font-semibold">Jika citra tersebut
+                                dikonversi ke citra grayscale menggunakan rumus luminansi standar, nilai intensitas
+                                grayscale pada piksel tersebut adalah...</p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal1-a" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                80</button>
+                            <button type="button" id="soal1-b" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                85</button>
+                            <button type="button" id="soal1-c" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                88</button>
+                            <button type="button" id="soal1-d" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                90</button>
+                            <button type="button" id="soal1-e" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                95</button>
+                        </div>
+
+                        <div id="feedback" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 2: Matrix -->
+                    <div id="soal-2" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 2</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded mb-4">
+                            <p class="font-semibold pb-3">
+                                Diberikan matriks citra grayscale berikut:
+                            </p>
+                            <div class="flex flex-row gap-8 justify-start text-center pb-3">
+                                <!-- Kanal R -->
+                                <div>
+                                    <h2 class="text-gray-600 font-bold mb-2">Grayscale</h2>
+                                    <div class="grid grid-cols-3 gap-1 bg-gray-100 p-2 rounded">
+                                        <div class="p-5 bg-gray-200">120</div>
+                                        <div class="p-5 bg-gray-200">115</div>
+                                        <div class="p-5 bg-gray-200">80</div>
+                                        <div class="p-5 bg-gray-200">95</div>
+                                        <div class="p-5 bg-gray-200">70</div>
+                                        <div class="p-5 bg-gray-200">160</div>
+                                        <div class="p-5 bg-gray-200">170</div>
+                                        <div class="p-5 bg-gray-200">140</div>
+                                        <div class="p-5 bg-gray-200">180</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="font-semibold pb-3">
+                                Hitunglah rata-rata (threshold) dari seluruh nilai piksel dan hasilkan matriks citra
+                                biner berdasarkan threshold tadi dengan aturan berikut:
+                            </p>
+                            <ul class="list-disc list-outside space-y-2 px-5">
+                                <li>Jika nilai piksel > threshold → 1</li>
+                                <li>Jika nilai piksel ≤ threshold → 0</li>
+                            </ul>
+                        </div>
+                        <div class="flex justify-start">
+                            <table class="w-5/4 border border-gray-300 rounded-lg bg-white text-center">
+                                <thead class="bg-emerald-600 text-white">
+                                    <tr>
+                                        <th colspan="3" class="py-3 px-4">Citra Biner</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="hover:bg-emerald-50 transition">
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="1" placeholder="Piksel 0" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="1" placeholder="Piksel 1" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="1" placeholder="Piksel 2" />
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-emerald-50 transition">
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="1" placeholder="Piksel 3" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="1" placeholder="Piksel 4" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="1" placeholder="Piksel 5" />
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-emerald-50 transition">
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="1" placeholder="Piksel 6" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="1" placeholder="Piksel 7" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="1" placeholder="Piksel 8" />
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- ⬇️ Tambahkan bagian ini setelah </table> -->
+                        <div class="mt-4">
+                            <button onclick="checkJawaban2()"
+                                class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                                Cek Jawaban
+                            </button>
+                            <div id="feedback-2" class="mt-4 font-semibold text-lg"></div>
+                        </div>
+                    </div>
+
+                    <!-- Soal 3: Matrix -->
+                    <div id="soal-3" class="soal-item px-6 bg-white  rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 3</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded mb-4">
+                            <p class="font-semibold pb-3">
+                                Diberikan matriks citra RGB berikut:
+                            </p>
+                            <div class="flex flex-row gap-8 justify-start items-start text-center mb-4">
+                                <!-- Kanal R -->
+                                <div>
+                                    <h2 class="text-red-600 font-bold mb-2">Kanal R</h2>
+                                    <div class="grid grid-cols-3 gap-1 bg-red-100 p-2 rounded">
+                                        <div class="p-2 bg-red-200">50</div>
+                                        <div class="p-2 bg-red-200">80</div>
+                                        <div class="p-2 bg-red-200">100</div>
+                                        <div class="p-2 bg-red-200">120</div>
+                                        <div class="p-2 bg-red-200">150</div>
+                                        <div class="p-2 bg-red-200">200</div>
+                                        <div class="p-2 bg-red-200">60</div>
+                                        <div class="p-2 bg-red-200">30</div>
+                                        <div class="p-2 bg-red-200">90</div>
+                                    </div>
+                                </div>
+
+                                <!-- Kanal G -->
+                                <div>
+                                    <h2 class="text-green-600 font-bold mb-2">Kanal G</h2>
+                                    <div class="grid grid-cols-3 gap-1 bg-green-100 p-2 rounded">
+                                        <div class="p-2 bg-green-200">100</div>
+                                        <div class="p-2 bg-green-200">120</div>
+                                        <div class="p-2 bg-green-200">90</div>
+                                        <div class="p-2 bg-green-200">140</div>
+                                        <div class="p-2 bg-green-200">160</div>
+                                        <div class="p-2 bg-green-200">180</div>
+                                        <div class="p-2 bg-green-200">70</div>
+                                        <div class="p-2 bg-green-200">40</div>
+                                        <div class="p-2 bg-green-200">80</div>
+                                    </div>
+                                </div>
+
+                                <!-- Kanal B -->
+                                <div>
+                                    <h2 class="text-blue-600 font-bold mb-2">Kanal B</h2>
+                                    <div class="grid grid-cols-3 gap-1 bg-blue-100 p-2 rounded">
+                                        <div class="p-2 bg-blue-200">150</div>
+                                        <div class="p-2 bg-blue-200">130</div>
+                                        <div class="p-2 bg-blue-200">110</div>
+                                        <div class="p-2 bg-blue-200">160</div>
+                                        <div class="p-2 bg-blue-200">170</div>
+                                        <div class="p-2 bg-blue-200">160</div>
+                                        <div class="p-2 bg-blue-200">80</div>
+                                        <div class="p-2 bg-blue-200">50</div>
+                                        <div class="p-2 bg-blue-200">70</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="font-semibold pb-3">
+                                Hasilkan matriks citra graysacle menggunaka metode Luminocity dengan aturan berikut:
+                            </p>
+                            <ul class="list-disc list-outside space-y-2 pb-3 px-5">
+                                <li>Jika nilai piskel menghasilkan desimal lakukan pembulatan ke atas menjadi bilangan
+                                    bulat
+                                </li>
+                                <li>Contoh 90.5 → 91</li>
+                            </ul>
+                        </div>
+                        <div class="flex justify-start">
+                            <table class="w-5/4 border border-gray-300 rounded-lg bg-white text-center">
+                                <thead class="bg-emerald-600 text-white">
+                                    <tr>
+                                        <th colspan="3" class="py-3 px-4">Citra Grayscale</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="hover:bg-emerald-50 transition">
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="3" placeholder="Piksel 0" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="3" placeholder="Piksel 1" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="3" placeholder="Piksel 2" />
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-emerald-50 transition">
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="3" placeholder="Piksel 3" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="3" placeholder="Piksel 4" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="3" placeholder="Piksel 5" />
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-emerald-50 transition">
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="3" placeholder="Piksel 6" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="3" placeholder="Piksel 7" />
+                                        </td>
+                                        <td class="py-2 px-4 border-t border-gray-300">
+                                            <input type="text"
+                                                class="w-full max-w-[100px] border border-gray-400 rounded-md text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                                maxlength="3" placeholder="Piksel 8" />
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- ⬇️ Tambahkan bagian ini setelah </table> -->
+                        <div class="mt-4">
+                            <button onclick="checkJawaban3()"
+                                class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                                Cek Jawaban
+                            </button>
+                            <div id="feedback-3" class="mt-4 font-semibold text-lg"></div>
+                        </div>
+                    </div>
+
+                    <!-- Soal 4: Pilihan Ganda -->
+                    <div id="soal-4" class="soal-item px-6 bg-white   rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 4</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">
+                                Jika sebuah citra grayscale memiliki piksel dengan rentang nilai 0–255, dan nilai
+                                threshold ditentukan sebagai rata-rata semua nilai piksel, yang terjadi jika nilai
+                                threshold tersebut terlalu rendah pada hasil citra biner adalah...
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal4-a" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Banyak piksel akan berubah menjadi 0, sehingga citra terlalu gelap</button>
+                            <button type="button" id="soal4-b" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Banyak piksel akan berubah menjadi 1, sehingga citra terlalu terang</button>
+                            <button type="button" id="soal4-c" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Citra biner akan memiliki jumlah piksel 0 dan 1 yang seimbang</button>
+                            <button type="button" id="soal4-d" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Citra akan kehilangan detail warna abu-abu</button>
+                            <button type="button" id="soal4-e" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Tidak berpengaruh pada hasil citra biner</button>
+                        </div>
+
+                        <div id="feedback-4" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <div class="flex justify-between mt-4 p-6">
+                        <button onclick="prevSoal()" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">Soal
+                            Sebelumnya</button>
+                        <button onclick="nextSoal()"
+                            class="px-4 py-2 bg-teal-500 text-white rounded hover:bg-teal-600">Soal
+                            Selanjutnya</button>
+                    </div>
+
+                </div>
+
+                <!-- Button Next and Back -->
+                <div class="max-w-4xl w-full mb-3 px-5 shadow-none bg-white py-4 flex justify-between items-center">
+                    <button onclick="window.location.href='/learning/chapter/2/1/{{user_id}}'"
+                        class="bg-emerald-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-emerald-200 shadow-md">
+                        Halaman Sebelumnya
+                    </button>
+                    <p class="hidden md:block md:text-base">Copyright © 2025 by StegoLearn</p>
+                    <button onclick="window.location.href='/learning/chapter/2/3/{{user_id}}'"
+                        class="bg-blue-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-blue-200 shadow-md">
+                        Halaman Selanjutnya
+                    </button>
+                </div>
+                <!-- End Button Next and Back -->
+            </div>
+            <!-- End Konten -->
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ url_for('static', filename='js/flash_hidden.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dropdown_sidebar.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/instruct_pilgan.js') }}"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <script>
+        let currentSoal = 1;
+        const totalSoal = 4; // Ubah sesuai jumlah soal
+
+        // Inisialisasi status jawaban
+        const statusJawaban = Array(totalSoal + 1).fill(false); // indeks mulai dari 1
+
+
+        function showSoal(no) {
+            for (let i = 1; i <= totalSoal; i++) {
+                const el = document.getElementById(`soal-${i}`);
+                if (el) {
+                    el.classList.toggle('hidden', i !== no);
+                }
+            }
+        }
+
+        function nextSoal() {
+            if (statusJawaban[currentSoal]) {
+                if (currentSoal < totalSoal) {
+                    currentSoal++;
+                    showSoal(currentSoal);
+                }
+            } else {
+                Swal.fire({
+                    icon: 'warning',
+                    title: '⚠️ Oops!',
+                    text: '😅 Kamu harus menjawab soal ini dengan benar terlebih dahulu!',
+                    confirmButtonText: 'Mengerti 👍',
+                    confirmButtonColor: '#10B981' // emerald
+                });
+            }
+
+        }
+
+
+        function prevSoal() {
+            if (currentSoal > 1) {
+                currentSoal--;
+                showSoal(currentSoal);
+            }
+        }
+
+        // Tampilkan soal pertama saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => showSoal(currentSoal));
+    </script>
+
+    <script>
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        function checkJawaban1(el) {
+            const container = document.getElementById("feedback");
+            const jawabanBenar = "90";
+            const semuaTombol = document.querySelectorAll("#soal-1 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[1] = true; // ✅ update status soal 1 jadi benar
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[1] = false;
+            }
+        }
+
+        function checkJawaban2() {
+            const jawabanBenar = [
+                ["0", "0", "0"], // Baris A
+                ["0", "0", "1"], // Baris B
+                ["1", "1", "1"] // Baris C
+            ];
+
+            const inputs = document.querySelectorAll("#soal-2 input");
+            const feedback = document.getElementById("feedback-2");
+            let semuaBenar = true;
+
+            inputs.forEach((input, index) => {
+                const row = Math.floor(index / 3);
+                const col = index % 3;
+                const value = input.value.trim();
+
+                if (value === jawabanBenar[row][col]) {
+                    input.classList.remove("bg-red-100");
+                    input.classList.add("bg-green-100");
+                } else {
+                    input.classList.remove("bg-green-100");
+                    input.classList.add("bg-red-100");
+                    semuaBenar = false;
+                }
+            });
+
+            // Reset styling feedback
+            feedback.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (semuaBenar) {
+                feedback.textContent = "🥳 Yeay Semua Jawaban Kamu Benar!";
+                feedback.classList.add("bg-green-100", "text-green-700", "p-3", "rounded");
+                statusJawaban[2] = true; // tandai soal 2 sudah benar
+            } else {
+                feedback.textContent = "😞 Beberapa jawaban masih salah. Coba lagi.";
+                feedback.classList.add("bg-red-100", "text-red-700", "p-3", "rounded");
+            }
+        }
+
+        function checkJawaban3() {
+            const jawabanBenar = [
+                ["93", "112", "94"], // Baris A
+                ["137", "159", "183"], // Baris B
+                ["69", "39", "81"] // Baris C
+            ];
+
+            const inputs = document.querySelectorAll("#soal-3 input");
+            const feedback = document.getElementById("feedback-3");
+            let semuaBenar = true;
+
+            inputs.forEach((input, index) => {
+                const row = Math.floor(index / 3);
+                const col = index % 3;
+                const value = input.value.trim();
+
+                if (value === jawabanBenar[row][col]) {
+                    input.classList.remove("bg-red-100");
+                    input.classList.add("bg-green-100");
+                } else {
+                    input.classList.remove("bg-green-100");
+                    input.classList.add("bg-red-100");
+                    semuaBenar = false;
+                }
+            });
+
+            // Reset styling feedback
+            feedback.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (semuaBenar) {
+                feedback.textContent = "🥳 Yeay Semua Jawaban Kamu Benar!";
+                feedback.classList.add("bg-green-100", "text-green-700", "p-3", "rounded");
+                statusJawaban[3] = true; // tandai soal 2 sudah benar
+            } else {
+                feedback.textContent = "😞 Beberapa jawaban masih salah. Coba lagi.";
+                feedback.classList.add("bg-red-100", "text-red-700", "p-3", "rounded");
+            }
+        }
+
+        function checkJawaban4(el) {
+            const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+            const container = document.getElementById("feedback-4");
+            const jawabanBenar = "Banyak piksel akan berubah menjadi 1, sehingga citra terlalu terang";
+            const semuaTombol = document.querySelectorAll("#soal-4 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.textContent = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[4] = true;
+
+                // 🔄 Kirim progres ke server sebelum tampilkan alert
+                fetch('/api/progress/learning/2/activity/4/{{ user_id }}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            "X-CSRFToken": csrfToken
+                        },
+                        body: JSON.stringify({
+                            userID: '{{ user_id }}',
+                            activity: 'aktivitas4',
+                            progres: 4
+                        })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log('Progress updated:', data);
+
+                        // 🎉 Setelah sukses update, tampilkan SweetAlert
+                        Swal.fire({
+                            title: 'Selamat! 🎉',
+                            text: 'Kamu telah menyelesaikan materi ini. Silakan lanjut ke halaman berikutnya.',
+                            icon: 'success',
+                            confirmButtonText: 'Lanjut'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                window.location.href = data.next_url; // ➡️ Arahkan ke halaman selanjutnya
+                            }
+                        });
+                    })
+                    .catch(err => {
+                        console.error('Gagal update progress:', err);
+                        Swal.fire({
+                            title: 'Oops!',
+                            text: 'Gagal menyimpan progres. Coba lagi nanti.',
+                            icon: 'error'
+                        });
+                    });
+
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[4] = false;
+            }
+        }
+    </script>
+
+    <!-- JavaScript AJAX -->
+    <script>
+        // Saat tombol Upload diklik, trigger klik pada input file
+        document.getElementById("uploadButton").addEventListener("click", function () {
+            document.getElementById("fileInput").click();
+        });
+
+        document.getElementById("fileInput").addEventListener("change", async function () {
+            const file = this.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append("image", file);
+
+            const outputContainer = document.getElementById("outputRGB");
+            const imagesContainer = document.getElementById("RGBImages");
+            const explanation = document.getElementById("explanation");
+            const errorBox = document.getElementById("errorContainer");
+
+            // Tampilkan pesan loading
+            imagesContainer.innerHTML =
+                `<p class="text-gray-500 text-sm col-span-3">Sedang memproses gambar...</p>`;
+            outputContainer.classList.remove("hidden");
+            explanation.classList.add("hidden");
+            errorBox.classList.add("hidden");
+
+            try {
+                // Ganti URL fetch sesuai route Flask dengan user_id dari template
+                const response = await fetch(`/learning/chapter/2/upload/1/{{ current_user.id }}`, {
+                    method: "POST",
+                    body: formData,
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest"
+                    }
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    imagesContainer.innerHTML = "";
+                    // Tampilkan gambar hasil ekstrak RGB
+                    result.images.forEach((url, i) => {
+                        // tambahkan query string unik supaya browser tidak cache gambar lama
+                        const uniqueUrl = url + "?t=" + new Date().getTime();
+                        const channelName = ['Channel Red', 'Channe Green', 'Channe Blue'][i] ||
+                            `Channel ${i+1}`;
+                        const div = document.createElement("div");
+                        div.className = "flex flex-col items-center";
+                        div.innerHTML = `
+        <img src="${uniqueUrl}" class="w-52 h-auto border rounded shadow" alt="${channelName} Channel">
+        <p class="text-xs mt-1">${channelName}</p>
+    `;
+                        imagesContainer.appendChild(div);
+                    });
+
+                    explanation.classList.remove("hidden");
+                    errorBox.classList.add("hidden");
+                } else {
+                    imagesContainer.innerHTML = "";
+                    outputContainer.classList.add("hidden");
+                    errorBox.textContent = result.error || "Gagal memproses gambar.";
+                    errorBox.classList.remove("hidden");
+                    explanation.classList.add("hidden");
+                }
+            } catch (err) {
+                imagesContainer.innerHTML = "";
+                outputContainer.classList.add("hidden");
+                errorBox.textContent = "Terjadi kesalahan saat upload gambar.";
+                errorBox.classList.remove("hidden");
+                explanation.classList.add("hidden");
+            }
+        });
+    </script>
+
+</body>
+
+</html>

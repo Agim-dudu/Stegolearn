@@ -1,0 +1,360 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Materi 08</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/learning.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-white w-full overflow-scroll h-full pt-14 flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <!-- Mater Bab3 03 -->
+                <div class="w-5/6 my-5 mx-5 bg-gray-100 rounded-md shadow-lg">
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-lg font-semibold text-white">B. Citra Hitam Putih <i>(Citra Biner)</i>
+                        </h2>
+                    </div>
+                    <p class="py-5 px-5 text-justify">Citra biner atau citra hitam putih (black and white image) adalah
+                        citra yang hanya memiliki 2 kemungkinan nilai untuk setiap pikselnya, yaitu 0 atau 1. Nilai 0
+                        akan ditampilkan sebagai warna hitam sedangkan nilai 1 akan ditampilkan sebagai warna putih.
+                        Maka dari itu, jenis citra ini hanya membutuhkan 1-bit untuk menyimpan nilai pada setiap
+                        pikselnya. Jenis citra ini sering digunakan untuk proses masking ataupun proses segmentasi
+                        citra. Gambar menunjukkan citra biner dilihat dari dekat dengan beberapa nilai intensitas
+                        piksel.
+                    </p>
+                    <div class="flex flex-col items-center">
+                        <img src="{{ url_for('static', filename='img/14.png') }}" alt="RGB Matrix" class="h-80">
+                        <p class="text-sm text-gray-800 mt-2"><b>Gambar 13</b> Citra biner dengan nilai piksel 0 dan 1.</p>
+                    </div>
+                    <p class="py-5 px-5 text-justify">Untuk mendapatkan suatu citra biner maka kita membutuhkan citra
+                        grayscale yang dilakukan thresholding terhadapnya berdasarkan nilai ambang batas (threshold)
+                        yang ditentukan. Jika nilai piksel pada citra grayscale melebihi atau menyamai nilai threshold,
+                        maka nilai piksel tersebut dikonversi menjadi 1. Namun jika nilai piksel kurang dari nilai
+                        threshold, maka nilai piksel dikonversi menjadi 0.
+                    </p>
+                </div>
+                <!--End Mater Bab3 03 -->
+
+                <!-- Percobaan -->
+                <div class="w-5/6 mx-auto bg-gray-100 rounded-md shadow-lg my-5">
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Percobaan</h2>
+                    </div>
+                    <div class="flex flex-col gap-4 p-5 items-center">
+                        <!-- Div kiri untuk upload gambar -->
+                        <div class="w-8/12 bg-white rounded-md shadow-md items-center">
+                            <div class="mb-4 bg-gray-300">
+                                <h3 class="text-lg text-center p-2 font-semibold">Upload Gambar</h3>
+                            </div>
+                            <div class="flex flex-col items-center mb-4">
+                                <img src="{{ url_for('static', filename='img/15.png') }}" alt="RGB Matrix" class="h-20">
+                                <p class="text-base text-center text-gray-800 mt-5">Cobalah Masukkan Gambar Grayscale
+                                    dengan <br>
+                                    maksimal ukuran 50 x 50 piksel dan lihatlah hasilnya</p>
+                            </div>
+                            <input type="file" id="fileInput" name="image" accept=".jpg, .jpeg, .png" class="hidden">
+                            <div class="pb-5 flex justify-center">
+                                <button id="uploadButton"
+                                    class="flex items-center p-3 bg-green-500 text-white rounded hover:bg-green-300">
+                                    <ion-icon name="cloud-upload" class="mr-2"></ion-icon> Upload
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Div kanan untuk output -->
+                        <div id="output" class="w-full bg-white rounded-md shadow-md hidden">
+                            <div class="mb-4 bg-gray-300">
+                                <h3 class="text-lg text-center p-2 font-semibold">Output Matrik</h3>
+                            </div>
+                            <div
+                                class="border m-3 border-gray-300 rounded-md h-max flex items-center justify-center bg-gray-50 p-3">
+                                <!-- Div untuk menampilkan MathJax -->
+                                <div id="outputMatrix" class="text-gray-800 text-sm text-center w-full">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Penjelasan -->
+                    <div id="explanation" class="w-full bg-white rounded-md shadow-md hidden h-max">
+                        <div class="mb-4 bg-gray-300">
+                            <h3 class="text-lg text-center p-2 font-semibold">Penjelasan</h3>
+                        </div>
+                        <div
+                            class="border m-3 border-gray-300 rounded-md flex items-center justify-center bg-gray-50 p-3">
+                            <!-- Div untuk menampilkan MathJax -->
+                            <div class="text-gray-800 text-sm text-justify w-full">
+                                <p class="text-black text-base">
+                                    Dari hasil output yang ditampilkan, kita dapat mengetahui bahwa citra yang Anda
+                                    unggah
+                                    direpresentasikan dalam bentuk matriks yang terdiri dari nilai biner. Setiap elemen
+                                    dalam
+                                    matriks ini menggambarkan piksel dalam citra hitam putih, di mana nilai 0
+                                    merepresentasikan
+                                    warna
+                                    hitam dan nilai 1 merepresentasikan warna putih.
+                                </p>
+                                <p class="text-black text-base mt-2">
+                                    Dengan memanfaatkan data ini, kita dapat lebih memahami bagaimana sebuah citra hitam
+                                    putih
+                                    disimpan dan dimanipulasi oleh sistem komputer. Misalnya, nilai 1 akan menghasilkan
+                                    piksel
+                                    putih
+                                    yang terang, sementara nilai 0 akan menghasilkan piksel hitam yang gelap.
+                                </p>
+                                <p class="text-black text-base mt-2">
+                                    Contoh ini menunjukkan pentingnya representasi matriks dalam berbagai aplikasi
+                                    seperti
+                                    pengolahan citra biner, deteksi objek sederhana, dan segmentasi citra.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Percobaan -->
+
+                <!-- Latihan -->
+                <div class="w-5/6 mx-auto bg-white rounded-lg shadow-lg my-5">
+                    <!-- Header -->
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Latihan</h2>
+                    </div>
+
+                    <form action="{{ url_for('learning_12') }}" method="post" class="divide-y divide-gray-300">
+                        <!-- Soal 1 -->
+                        <div class="py-6 px-6">
+                            <h3
+                                class="text-lg font-medium text-gray-800 {{  soal1_status }} bg-gray-200 p-3 rounded">
+                                Yang dimaksud dengan citra biner adalah...
+                            </h3>
+                            <div class="mt-4 space-y-3">
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="A" class="mr-2"
+                                        {% if user_answer == 'A' %}checked{% endif %}>
+                                    Citra yang memiliki 3 kanal
+                                    warna utama yaitu RGB.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="B" class="mr-2"
+                                        {% if user_answer == 'B' %}checked{% endif %}>
+                                    Citra yang hanya memiliki 1
+                                    kemungkinan nilai piksel yaitu 0.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="C" class="mr-2"
+                                        {% if user_answer == 'C' %}checked{% endif %}>
+                                    Citra yang hanya memiliki 2
+                                    kemungkinan nilai piksel yaitu 0 dan 1.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="D" class="mr-2"
+                                        {% if user_answer == 'D' %}checked{% endif %}>
+                                    Citra yang menggunakan nilai
+                                    intensitas antara 0 hingga 255.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal1" value="E" class="mr-2"
+                                        {% if user_answer == 'E' %}checked{% endif %}>
+                                    Citra yang memiliki kombinasi
+                                    warna hitam, putih, dan abu-abu.
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Soal 2 -->
+                        <div class="py-6 px-6">
+                            <h3
+                                class="text-lg font-medium text-gray-800 {{  soal2_status }} bg-gray-200 p-3 rounded">
+                                Cara menghasilkan citra biner dari citra grayscale adalah...
+                            </h3>
+                            <div class="mt-4 space-y-3">
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="A" class="mr-2"
+                                        {% if user_answer == 'A' %}checked{% endif %}>
+                                    Dengan meratakan nilai RGB
+                                    menggunakan rata-rata aritmatika.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="B" class="mr-2"
+                                        {% if user_answer == 'B' %}checked{% endif %}>
+                                    Dengan mengurangi nilai piksel
+                                    merah dari nilai piksel hijau.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="C" class="mr-2"
+                                        {% if user_answer == 'C' %}checked{% endif %}>
+                                    Dengan menerapkan thresholding
+                                    berdasarkan nilai ambang tertentu.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="D" class="mr-2"
+                                        {% if user_answer == 'D' %}checked{% endif %}>
+                                    Dengan menggabungkan nilai
+                                    piksel RGB ke dalam satu kanal warna.
+                                </label>
+                                <label class="flex items-center text-gray-700 cursor-pointer">
+                                    <input type="radio" name="soal2" value="E" class="mr-2"
+                                        {% if user_answer == 'E' %}checked{% endif %}>
+                                    Dengan menyesuaikan kontras
+                                    dan saturasi gambar.
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Validasi -->
+                        <div class="py-6 px-6 text-center">
+                            <button type="submit"
+                                class="px-6 py-2 bg-gradient-to-r from-blue-500 to-indigo-500 text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:from-blue-600 hover:to-indigo-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2">Cek
+                                Jawaban</button>
+                        </div>
+                    </form>
+                </div>
+                <!-- End Latihan -->
+
+                <!-- Button Next and Back -->
+                <div class="w-5/6 mx-5 mb-3 shadow-none rounded-md flex justify-between">
+                    <button onclick="window.location.href='/learning/11'"
+                        class="bg-emerald-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-emerald-200 shadow-md">
+                        Kembali
+                    </button>
+                    <button onclick="window.location.href='/learning/13'"
+                        class="bg-blue-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-blue-200 shadow-md">
+                        Selanjutnya
+                    </button>
+                </div>
+                <!-- End Button Next and Back -->
+            </div>
+            <!-- End Konten -->
+        </div>
+    </div>
+
+    <script>
+        function hideFlashMessages() {
+            const flashMessages = document.getElementById('flash-messages');
+            if (flashMessages) {
+                setTimeout(() => {
+                    flashMessages.style.opacity = 0;
+                    setTimeout(() => {
+                        flashMessages.style.display = 'none';
+                    }, 600); // Match this duration with the transition duration below
+                }, 3000); // Display flash messages for 3 seconds
+            }
+        }
+
+        // Call the function to hide flash messages
+        hideFlashMessages();
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const uploadButton = document.getElementById("uploadButton");
+            const fileInput = document.getElementById("fileInput");
+            const outputDiv = document.getElementById("outputMatrix");
+            const outputDiv2 = document.getElementById("output");
+            const explanationDiv = document.getElementById("explanation");
+
+            uploadButton.addEventListener("click", () => {
+                fileInput.click();
+            });
+
+            fileInput.addEventListener("change", async () => {
+                const file = fileInput.files[0];
+                if (file) {
+                    const formData = new FormData();
+                    formData.append("image", file);
+
+                    try {
+                        const response = await fetch("/upload/learning/12", {
+                            method: "POST",
+                            body: formData
+                        });
+
+                        const data = await response.json();
+
+                        if (data.pixels) {
+                            // Format pixel matrix as LaTeX
+                            const matrix = data.pixels.map(row =>
+                                row.map(pixel => `\\text{${pixel}}`).join(' & ')
+                            ).join(' \\\\ ');
+
+                            const latex = `\\[ { 
+                                \\begin{bmatrix} ${matrix} \\end{bmatrix} 
+                            }\\]`;
+
+                            // Adjust font size for better readability
+                            outputDiv.style.fontSize = '0.5rem';
+
+                            // Display the matrix using MathJax
+                            outputDiv.innerHTML = latex;
+                            MathJax.typeset(); // Render MathJax
+
+                            // Show explanation
+                            outputDiv2.classList.remove("hidden");
+                            explanationDiv.classList.remove("hidden");
+                            MathJax.typeset(); // Render MathJax in explanation
+                        } else {
+                            outputDiv.innerHTML =
+                                `<span class="text-gray-400">Gagal memuat matriks (gambar terlalu besar).</span>`;
+                            explanationDiv.classList.add("hidden");
+                        }
+                    } catch (error) {
+                        outputDiv.innerHTML =
+                            `<span class="text-gray-400">Terjadi kesalahan: ${error.message}</span>`;
+                        explanationDiv.classList.add("hidden");
+                    }
+                }
+            });
+        });
+    </script>
+
+
+
+    <script>
+        document.querySelector('#menuToggleBtn').addEventListener('click', () => {
+            let sidebar = document.querySelector('#sidebar');
+            sidebar.classList.toggle('translate-x-[-100%]')
+            sidebar.classList.toggle('w-[0px]')
+            sidebar.classList.toggle('hidden')
+        });
+
+        function toggleMenu(element) {
+            let list = element.nextElementSibling;
+            let icon = element.querySelector('ion-icon');
+
+            list.classList.toggle('hidden');
+            list.classList.toggle('opacity-100');
+
+            if (list.classList.contains('hidden')) {
+                icon.setAttribute('name', 'chevron-down-outline');
+            } else {
+                icon.setAttribute('name', 'chevron-up-outline');
+            }
+        }
+    </script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+
+</html>

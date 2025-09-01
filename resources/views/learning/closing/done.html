@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id" class="bg-gray-100">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saran Pembelajaran</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class="flex flex-col items-center justify-center min-h-screen p-4 bg-gray-100">
+
+    <div class="bg-white p-8 rounded-lg shadow-2xl text-center max-w-5xl w-full">
+        <h1 class="text-4xl font-bold text-green-600 mb-4">Selamat!</h1>
+        <p class="text-gray-700 text-lg mb-4">Kamu telah berhasil menyelesaikan semua materi pembelajaran steganografi.
+        </p>
+
+        <div class="flex justify-center mb-6">
+            <svg class="w-24 h-24 text-green-500 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+        </div>
+
+        <p class="text-gray-500 mb-6">Terima kasih atas kerja keras dan dedikasi yang telah kamu tunjukkan. Teruslah
+            belajar
+            dan eksplorasi dunia steganografi lebih jauh lagi!</p>
+
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6">🔎 Rekomendasi Pembelajaran Lanjutan:</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left text-gray-700 mb-6">
+            <div class="bg-gray-50 p-4 rounded-xl shadow">
+                <h3 class="font-semibold mb-2">Topik Lanjutan:</h3>
+                <ul class="list-disc list-inside ml-4 space-y-1">
+                    <li>Kriptografi</li>
+                    <li>Forensik Digital</li>
+                    <li>Keamanan Jaringan</li>
+                    <li>Machine Learning untuk Deteksi Steganografi</li>
+                </ul>
+            </div>
+
+            <div class="bg-gray-50 p-4 rounded-xl shadow">
+                <h3 class="font-semibold mb-2">Buku:</h3>
+                <ul class="list-disc list-inside ml-4 space-y-1">
+                    <li><em>"Cryptography and Network Security"</em> - William Stallings</li>
+                    <li><em>"The Art of Deception"</em> - Kevin Mitnick</li>
+                    <li><em>"Python for Cybersecurity"</em> - Howard E. Poston III</li>
+                    <li><em>"Steganography in Digital Media"</em> - Jessica Fridrich</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="flex justify-center gap-4">
+            <a href="/"
+                class="inline-block bg-green-500 text-white font-semibold py-2 px-6 rounded-sm shadow hover:bg-green-600 transition duration-300">Kembali
+                ke Beranda</a>
+            <a href="/learning/chapter/1/1/{{user_id}}"
+                class="inline-block bg-blue-500 text-white font-semibold py-2 px-6 rounded-sm shadow hover:bg-blue-600 transition duration-300">Belajar
+                Kembali</a>
+        </div>
+    </div>
+
+</body>
+
+</html>

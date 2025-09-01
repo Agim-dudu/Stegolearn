@@ -1,0 +1,153 @@
+                <!-- Latihan -->
+                <div class="max-w-4xl w-full bg-white shadow-lg my-5">
+                    <!-- Header -->
+                    <div class="px-5 py-2 bg-emerald-500 mb-5">
+                        <h2 class="text-xl font-semibold text-white">Aktivitas 4</h2>
+                    </div>
+
+                    <!-- Soal 1: Pilihan Ganda -->
+                    <div class="soal-item my-6 p-6 bg-white shadow rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 1</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">5 soal</span>
+                        </div>
+                        <div
+                            class="text-base font-medium text-gray-800 bg-blue-100 border border-gray-200 p-5 rounded shadow-sm">
+                            Apa warna langit pada siang hari?
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button"
+                                class="btn px-4 py-3 rounded-lg border-2 border-blue-300 text-left transition hover:shadow-md">
+                                Merah</button>
+                            <button type="button"
+                                class="btn px-4 py-3 rounded-lg border-2 border-blue-300 text-left transition hover:shadow-md">
+                                Biru</button>
+                            <button type="button"
+                                class="btn px-4 py-3 rounded-lg border-2 border-blue-300 text-left transition hover:shadow-md">
+                                Hijau</button>
+                            <button type="button"
+                                class="btn px-4 py-3 rounded-lg border-2 border-blue-300 text-left transition hover:shadow-md">
+                                Kuning</button>
+                        </div>
+                    </div>
+
+                    <!-- Soal 2: Matrix -->
+                    <div class="soal-item my-6 p-6 bg-white shadow rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 2</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">5 soal</span>
+                        </div>
+                        <div
+                            class="text-base font-medium text-gray-800 bg-blue-100 border border-gray-200 p-5 rounded shadow-sm mb-4">
+                            Pilihlah nilai yang sesuai untuk setiap kombinasi berikut:
+                        </div>
+                        <table class="w-full border border-black rounded-lg bg-white text-center">
+                            <thead class="bg-emerald-500 text-white">
+                                <tr>
+                                    <th></th>
+                                    <th>Kolom 1</th>
+                                    <th>Kolom 2</th>
+                                    <th>Kolom 3</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Baris A</td>
+                                    <td><input type="text" class="border px-3 py-1 rounded w-full text-center"
+                                            maxlength="3" /></td>
+
+                                    <td>
+                                        <input type="text" class="border px-3 py-1 rounded w-full text-center"
+                                            maxlength="3" />
+                                    </td>
+                                    <td>
+                                        <input type="text" class="border px-3 py-1 rounded w-full text-center"
+                                            maxlength="3" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Baris B</td>
+                                    <td>
+                                        <input type="text" class="border px-3 py-1 rounded w-full text-center"
+                                            maxlength="3" />
+                                    </td>
+                                    <td>
+                                        <input type="text" class="border px-3 py-1 rounded w-full text-center"
+                                            maxlength="3" />
+                                    </td>
+                                    <td>
+                                        <input type="text" class="border px-3 py-1 rounded w-full text-center"
+                                            maxlength="3" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Soal 3: Lengkapi Kode -->
+                    <div class="soal-item my-6 p-6 bg-white shadow rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 3</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">5 soal</span>
+                        </div>
+                        <div
+                            class="text-base font-medium text-gray-800 bg-blue-100 border border-gray-200 p-5 rounded shadow-sm mb-4">
+                            Lengkapilah potongan kode Python berikut agar gambar diubah menjadi citra biner:
+                        </div>
+
+                        <!-- Kode dengan highlight.js -->
+                        <pre><code class="language-python">
+from PIL import Image
+gray_image = Image.open('path_gambar_grayscale').convert('L')
+binary_image = gray_image.point(_____)</code></pre>
+
+                        <!-- Input jawaban -->
+                        <div class="mt-3">
+                            <label class="block text-sm text-gray-700 mb-1">Lengkapi bagian yang kosong (_____):</label>
+                            <input type="text" class="border px-3 py-2 rounded w-full text-gray-800"
+                                placeholder="Contoh: lambda x: 255 if x > 128 else 0" />
+                        </div>
+                    </div>
+                    <div class="soal-item my-6 p-6 bg-white shadow rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 3</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">5 soal</span>
+                        </div>
+
+                        <div
+                            class="text-base font-medium text-gray-800 bg-blue-100 border border-gray-200 p-5 rounded shadow-sm mb-4">
+                            Seret kode yang tepat ke bagian kosong berikut:
+                        </div>
+
+                        <!-- Kode ditampilkan baris per baris agar drop-target interaktif -->
+                        <div class="bg-gray-100 p-4 rounded text-sm font-mono border border-gray-300 mb-4">
+                            <pre>from PIL import Image</pre>
+                            <pre>gray_image = Image.open('path_gambar_grayscale').convert('L')</pre>
+                            <pre>binary_image = gray_image.point(
+  <span id="drop-target"
+        class="inline-block bg-yellow-200 px-2 py-1 rounded border border-dashed border-yellow-500 min-w-[150px] min-h-[30px] align-middle cursor-pointer"
+        ondrop="drop(event)" ondragover="allowDrop(event)">&nbsp;</span>
+)</pre>
+                        </div>
+
+                        <!-- Opsi Drag -->
+                        <div class="flex gap-4 mt-3">
+                            <div id="drag1" draggable="true" ondragstart="drag(event)"
+                                class="cursor-move px-4 py-2 bg-white border border-gray-400 rounded shadow hover:bg-gray-50">
+                                lambda x: 255 if x > 128 else 0
+                            </div>
+                            <div id="drag2" draggable="true" ondragstart="drag(event)"
+                                class="cursor-move px-4 py-2 bg-white border border-gray-400 rounded shadow hover:bg-gray-50">
+                                lambda x: x*2
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                </div>

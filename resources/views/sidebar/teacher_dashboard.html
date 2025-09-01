@@ -1,0 +1,89 @@
+{% if current_user.is_authenticated %}
+<!-- Sidebar -->
+<div class="flex flex-col justify-between w-[300px] duration-300 bg-white shadow-lg" id="sidebar">
+    <div class="flex flex-col border-b-[2px] border-r-[2px] border-gray-400">
+        <div
+            class="text-3xl text-center bg-gradient-to-r from-emerald-500 to-blue-500 font-[Poppins] font-bold py-3 text-transparent bg-clip-text">
+            <a href="/"
+                class="text-3xl text-center bg-gradient-to-r from-emerald-500 to-blue-500 font-[Poppins] font-bold py-3 text-transparent bg-clip-text">
+                Dashboard
+            </a>
+        </div>
+    </div>
+
+    <div class="flex flex-col gap-6 overflow-auto h-full border-r-2 border-gray-300 bg-white p-4">
+
+        <!-- Welcome Card -->
+        <div
+            class="bg-gradient-to-r from-white to-emerald-50 p-5 rounded-2xl border border-gray-200 shadow-md hover:shadow-lg hover:scale-[0.98] transition-all duration-300">
+            <div class="flex flex-col items-start space-y-1">
+                <p class="text-gray-500 text-sm">Selamat Datang</p>
+                <h2 class="text-lg font-semibold text-blue-600">{{ current_user.full_name }} 🎉</h2>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="flex flex-col gap-2 text-base font-semibold font-[Poppins] text-gray-700">
+
+            <a href="/start_learning/{{ current_user.id }}"
+                class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 
+            {% if request.path == '/start_learning/' ~ current_user.id|string %} bg-emerald-500 text-white {% else %} hover:bg-emerald-500 hover:text-white text-gray-700 {% endif %}">
+                <ion-icon name="book-outline" class="text-xl"></ion-icon>
+                <span>Belajar</span>
+            </a>
+
+            <a href="/dashboard_teacher/{{ current_user.id }}"
+                class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/dashboard_teacher/' ~ current_user.id|string %} bg-emerald-500 text-white {% else %} hover:bg-emerald-500 hover:text-white text-gray-700 {% endif %}">
+                <ion-icon name="home-outline" class="text-xl"></ion-icon>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/dashboard_teacher/list_student/{{ current_user.id }}"
+                class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/dashboard_teacher/list_student/' ~ current_user.id|string %} bg-emerald-500 text-white {% else %} hover:bg-emerald-500 hover:text-white text-gray-700 {% endif %}">
+                <ion-icon name="person-outline" class="text-xl"></ion-icon>
+                <span>Daftar Siswa</span>
+            </a>
+
+            <a href="/dashboard_teacher/score/{{ current_user.id }}"
+                class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/dashboard_teacher/score/' ~ current_user.id|string %} bg-emerald-500 text-white {% else %} hover:bg-emerald-500 hover:text-white text-gray-700 {% endif %}">
+                <ion-icon name="clipboard-outline" class="text-xl"></ion-icon>
+                <span>Daftar Nilai</span>
+            </a>
+
+            <a href="/dashboard_teacher/class/{{ current_user.id }}"
+                class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/dashboard_teacher/class/' ~ current_user.id|string %} bg-emerald-500 text-white {% else %} hover:bg-emerald-500 hover:text-white text-gray-700 {% endif %}">
+                <ion-icon name="people-outline" class="text-xl"></ion-icon>
+                <span>Daftar Kelas</span>
+            </a>
+
+            <a href="/dashboard_teacher/setting/{{ current_user.id }}"
+                class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/dashboard_teacher/setting/' ~ current_user.id|string %} bg-emerald-500 text-white {% else %} hover:bg-emerald-500 hover:text-white text-gray-700 {% endif %}">
+                <ion-icon name="settings-outline" class="text-xl"></ion-icon>
+                <span>Pengaturan</span>
+            </a>
+
+            <a href="/dashboard_teacher/guide/{{ current_user.id }}"
+                class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200
+            {% if request.path == '/dashboard_teacher/guide/' ~ current_user.id|string %} bg-emerald-500 text-white {% else %} hover:bg-emerald-500 hover:text-white text-gray-700 {% endif %}">
+                <ion-icon name="help-circle-outline" class="text-xl"></ion-icon>
+                <span>Informasi</span>
+            </a>
+
+        </nav>
+    </div>
+
+
+    <div class="flex flex-col gap-2 px-4 py-6 bg-gray-50 border-gray-400 border-r-[2px] border-t-[2px]">
+        <button onclick="window.location.href='/logout'"
+            class="bg-red-500 text-white font-[Poppins] py-2 rounded-sm hover:text-black font-semibold duration-500 hover:bg-red-200 shadow-md">
+            Keluar
+        </button>
+    </div>
+</div>
+<!--end Sidebar -->
+{% endif %}

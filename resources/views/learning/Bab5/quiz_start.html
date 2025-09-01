@@ -1,0 +1,1239 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Kuis Bab 5</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Tambahkan di template base.html atau file HTML utama -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+        hljs.highlightAll();
+    </script>
+
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        <div class="flex flex-col justify-between w-[450px] duration-300 bg-white shadow-lg" id="sidebar">
+            <div class="flex flex-col border-b-[2px] border-r-[2px] border-gray-400">
+                <div
+                    class="text-3xl text-center bg-gradient-to-r from-emerald-500 to-blue-500 font-bold px-8 py-3 text-transparent bg-clip-text">
+                    <a href="/" class="text-2xl text-center font-bold px-8 py-3 text-transparent bg-clip-text">
+                        Kuis Bab 5
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-6 overflow-auto h-full px-4 border-r-[2px] border-gray-400">
+                <div class="main-wrapper relative group pb-5">
+
+                    <!-- Waktu Pengerjaan -->
+                    <div
+                        class="bg-white p-2 mt-6 rounded-lg text-center border-2 border-gray-300 mb-6 overflow-hidden transform hover:scale-95 transition-transform duration-300">
+                        <div class="text-xl font-semibold">
+                            <span class="bg-white text-black px-4 py-2 rounded-md inline-block">
+                                Sisa Waktu: <span id="timer" class="text-red-600">15:00</span>
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Progres Bar -->
+                    <div class="bg-white p-4 mt-6 rounded-lg  border-2 border-gray-300 mb-6">
+                        <div class="grid grid-cols-5 gap-4">
+                            <button id="tombol-soal-1" onclick="goToSoal(1)"
+                                class="bg-white border-2 px-3 py-2 rounded-md">1</button>
+                            <button id="tombol-soal-2" onclick="goToSoal(2)"
+                                class="bg-white border-2 px-3 py-2 rounded-md">2</button>
+                            <button id="tombol-soal-3" onclick="goToSoal(3)"
+                                class="bg-white border-2 px-3 py-2 rounded-md">3</button>
+                            <button id="tombol-soal-4" onclick="goToSoal(4)"
+                                class="bg-white border-2 px-3 py-2 rounded-md">4</button>
+                            <button id="tombol-soal-5" onclick="goToSoal(5)"
+                                class="bg-white border-2 px-3 py-2 rounded-md">5</button>
+                            <button id="tombol-soal-6" onclick="goToSoal(6)"
+                                class="bg-white border-2 px-3 py-2 rounded-md">6</button>
+                            <button id="tombol-soal-7" onclick="goToSoal(7)"
+                                class="bg-white border-2 px-3 py-2 rounded-md">7</button>
+                            <button id="tombol-soal-8" onclick="goToSoal(8)"
+                                class="bg-white border-2 px-3 py-2 rounded-md">8</button>
+                            <button id="tombol-soal-9" onclick="goToSoal(9)"
+                                class="bg-white border-2 px-3 py-2 rounded-md">9</button>
+                            <button id="tombol-soal-10" onclick="goToSoal(10)"
+                                class="bg-white border-2 px-3 py-2 rounded-md">10</button>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white p-2 mt-6 rounded-lg border-2 border-gray-300 mb-6 overflow-hidden transform hover:scale-95 transition-transform duration-300">
+                        <div class="text-base font-semibold">
+                            <span class="bg-white text-black px-4 pt-2 rounded-md inline-block">
+                                Keterangan:
+                            </span>
+                        </div>
+                        <div class="text-base">
+                            <span class="bg-white text-black px-4 py-1 rounded-md inline-block">
+                                🟩 Soal Sudah dijawab
+                            </span>
+                        </div>
+                        <div class="text-base">
+                            <span class="bg-white text-black px-4 pb-2 rounded-md inline-block">
+                                ⬜️ Soal Belum dijawab
+                            </span>
+                        </div>
+                        <div class="text-base">
+                            <span class="bg-white text-black px-4 pb-2 rounded-md inline-block">
+                                🟥 Soal yang dijawab salah
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--end Sidebar -->
+
+        <div class="w-full bg-white">
+
+            <!-- Konten -->
+            <div class="bg-white w-full overflow-scroll h-full flex flex-col items-center">
+                <!-- Latihan -->
+                <div class="w-full bg-white">
+
+                    <!-- Soal 1: Pilihan Ganda -->
+                    <div id="soal-1" class="soal-item px-6 bg-white   rounded-lg">
+                        <div class="my-4 flex items-center justify-center bg-emerald-400 gap-2 rounded-sm">
+                            <span class="text-lg font-semibold text-white px-3 py-2 rounded">Soal 1 dari 10</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">Teknik LSB Sequential dalam steganografi menyisipkan pesan pada
+                                gambar dengan cara…</p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal1-a" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menyembunyikan pesan dalam bit paling signifikan dari setiap
+                                piksel secara berurutan</button>
+                            <button type="button" id="soal1-b" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menyembunyikan pesan dengan mengubah nilai warna
+                                gambar secara acak</button>
+                            <button type="button" id="soal1-c" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menyembunyikan pesan dalam bit paling tidak signifikan dari
+                                setiap piksel gambar secara berurutan</button>
+                            <button type="button" id="soal1-d" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Mengubah gambar menjadi format teks untuk menyimpan
+                                pesan</button>
+                            <button type="button" id="soal1-e" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menyembunyikan data dalam saluran alfa gambar</button>
+                        </div>
+                    </div>
+
+                    <!-- Soal 2: Isian -->
+                    <div id="soal-2" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="my-4 flex items-center justify-center bg-emerald-400 gap-2 rounded-sm">
+                            <span class="text-lg font-semibold text-white px-3 py-2 rounded">Soal 2 dari 10</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded mb-4">
+                            <p class="font-semibold pb-3">
+                                Perhatikan potongan kode program berikut:
+                            </p>
+                            <pre class="pb-3"><code>def text_to_bits(text):
+    return ''.join(?____________?)
+</code></pre>
+                            <p class="font-semibold">
+                                Kode program yang tepat untuk melengkapi bagian yang hilang pada
+                                kode program di bawah adalah...
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal2-a" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menyembunyikan pesan dalam bit paling signifikan dari setiap
+                                bin(ord(text))[2:]</button>
+                            <button type="button" id="soal2-b" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                format(text, '08b')</button>
+                            <button type="button" id="soal2-c" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                format(ord(c), '08b') for c in text</button>
+                            <button type="button" id="soal2-d" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                ord(c) for c in text</button>
+                            <button type="button" id="soal2-e" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                '{0:08b}'.format(c) for c in text</button>
+                        </div>
+                    </div>
+
+                    <!-- Soal 3: Matrix -->
+                    <div id="soal-3" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="my-4 flex items-center justify-center bg-emerald-400 gap-2 rounded-sm">
+                            <span class="text-lg font-semibold text-white px-3 py-2 rounded">Soal 3 dari 10</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded mb-4">
+                            <p class="font-semibold pb-3">
+                                Diberikan matriks citra grayscale berikut:
+                            </p>
+                            <div class="flex flex-col md:flex-row gap-8 justify-start text-center pb-3">
+                                <!-- Kanal R -->
+                                <div>
+                                    <h2 class="font-bold mb-2">Nilai Piksel</h2>
+                                    <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                        <div class="p-2 bg-gray-200">123</div>
+                                        <div class="p-2 bg-gray-200">80</div>
+                                        <div class="p-2 bg-gray-200">210</div>
+                                        <div class="p-2 bg-gray-200">56</div>
+                                        <div class="p-2 bg-gray-200">199</div>
+                                        <div class="p-2 bg-gray-200">78</div>
+                                        <div class="p-2 bg-gray-200">240</div>
+                                        <div class="p-2 bg-gray-200">86</div>
+                                        <div class="p-2 bg-gray-200">145</div>
+                                        <div class="p-2 bg-gray-200">34</div>
+                                        <div class="p-2 bg-gray-200">67</div>
+                                        <div class="p-2 bg-gray-200">109</div>
+                                        <div class="p-2 bg-gray-200">12</div>
+                                        <div class="p-2 bg-gray-200">255</div>
+                                        <div class="p-2 bg-gray-200">236</div>
+                                        <div class="p-2 bg-gray-200">101</div>
+                                    </div>
+                                </div>
+
+                                <!-- Kanal G -->
+                                <div>
+                                    <h2 class=" font-bold mb-2">Nilai Biner</h2>
+                                    <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                        <div class="p-2 bg-gray-200">01111011</div>
+                                        <div class="p-2 bg-gray-200">01010000</div>
+                                        <div class="p-2 bg-gray-200">11010010</div>
+                                        <div class="p-2 bg-gray-200">00111000</div>
+                                        <div class="p-2 bg-gray-200">11000111</div>
+                                        <div class="p-2 bg-gray-200">01001110</div>
+                                        <div class="p-2 bg-gray-200">11110000</div>
+                                        <div class="p-2 bg-gray-200">01010110</div>
+                                        <div class="p-2 bg-gray-200">10010001</div>
+                                        <div class="p-2 bg-gray-200">00100010</div>
+                                        <div class="p-2 bg-gray-200">01000011</div>
+                                        <div class="p-2 bg-gray-200">01101101</div>
+                                        <div class="p-2 bg-gray-200">00001100</div>
+                                        <div class="p-2 bg-gray-200">11111111</div>
+                                        <div class="p-2 bg-gray-200">11101100</div>
+                                        <div class="p-2 bg-gray-200">01100101</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="font-semibold pb-3">
+                                Jika pesan "Hy" (01001000 01111001) disisipkan ke dalam matriks citra
+                                grayscale di atas dengan aturan berikut:
+                            </p>
+                            <ul class="list-disc list-outside space-y-2 px-5 pb-3">
+                                <li>Sisipkan secara berurutan pada piksel genap dengan 2 Bit pada
+                                    Setiap Pikselnya</li>
+                            </ul>
+                            <p class="font-semibold">
+                                Hasil stego-object yang benar adalah...
+                            </p>
+                        </div>
+                        <div class="mt-4 grid grid-cols-2 gap-4">
+                            <button type="button" id="soal3-a" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                <div class="flex flex-row gap-8 justify-start items-start text-center mb-4">
+                                    <div>
+                                        <h2 class="font-bold mb-2">Stego-Object</h2>
+                                        <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                            <div class="p-2 bg-gray-200">01111010</div>
+                                            <div class="p-2 bg-gray-200">01010000</div>
+                                            <div class="p-2 bg-gray-200">11010011</div>
+                                            <div class="p-2 bg-gray-200">00111000</div>
+                                            <div class="p-2 bg-gray-200">11000110</div>
+                                            <div class="p-2 bg-gray-200">01001110</div>
+                                            <div class="p-2 bg-gray-200">11110010</div>
+                                            <div class="p-2 bg-gray-200">01010110</div>
+                                            <div class="p-2 bg-gray-200">10010011</div>
+                                            <div class="p-2 bg-gray-200">00100010</div>
+                                            <div class="p-2 bg-gray-200">01000001</div>
+                                            <div class="p-2 bg-gray-200">01101101</div>
+                                            <div class="p-2 bg-gray-200">00001101</div>
+                                            <div class="p-2 bg-gray-200">11111111</div>
+                                            <div class="p-2 bg-gray-200">11101111</div>
+                                            <div class="p-2 bg-gray-200">01100101</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+                            <button type="button" id="soal3-b" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                <div class="flex flex-row gap-8 justify-start items-start text-center mb-4">
+                                    <div>
+                                        <h2 class="font-bold mb-2">Stego-Object</h2>
+                                        <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                            <div class="p-2 bg-gray-200">01111011</div>
+                                            <div class="p-2 bg-gray-200">01010000</div>
+                                            <div class="p-2 bg-gray-200">11010010</div>
+                                            <div class="p-2 bg-gray-200">00111000</div>
+                                            <div class="p-2 bg-gray-200">11000110</div>
+                                            <div class="p-2 bg-gray-200">01001110</div>
+                                            <div class="p-2 bg-gray-200">11110000</div>
+                                            <div class="p-2 bg-gray-200">01010110</div>
+                                            <div class="p-2 bg-gray-200">10010001</div>
+                                            <div class="p-2 bg-gray-200">00100010</div>
+                                            <div class="p-2 bg-gray-200">01000011</div>
+                                            <div class="p-2 bg-gray-200">01101101</div>
+                                            <div class="p-2 bg-gray-200">00001111</div>
+                                            <div class="p-2 bg-gray-200">11111111</div>
+                                            <div class="p-2 bg-gray-200">11101110</div>
+                                            <div class="p-2 bg-gray-200">01100101</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+                            <button type="button" id="soal3-c" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                <div class="flex flex-row gap-8 justify-start items-start text-center mb-4">
+                                    <div>
+                                        <h2 class="font-bold mb-2">Stego-Object</h2>
+                                        <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                            <div class="p-2 bg-gray-200">01111001</div>
+                                            <div class="p-2 bg-gray-200">01010000</div>
+                                            <div class="p-2 bg-gray-200">11010000</div>
+                                            <div class="p-2 bg-gray-200">00111000</div>
+                                            <div class="p-2 bg-gray-200">11000110</div>
+                                            <div class="p-2 bg-gray-200">01001110</div>
+                                            <div class="p-2 bg-gray-200">11110000</div>
+                                            <div class="p-2 bg-gray-200">01010110</div>
+                                            <div class="p-2 bg-gray-200">10010001</div>
+                                            <div class="p-2 bg-gray-200">00100010</div>
+                                            <div class="p-2 bg-gray-200">01000011</div>
+                                            <div class="p-2 bg-gray-200">01101101</div>
+                                            <div class="p-2 bg-gray-200">00001110</div>
+                                            <div class="p-2 bg-gray-200">11111111</div>
+                                            <div class="p-2 bg-gray-200">11101101</div>
+                                            <div class="p-2 bg-gray-200">01100101</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+                            <button type="button" id="soal3-d" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                <div class="flex flex-row gap-8 justify-start items-start text-center mb-4">
+                                    <div>
+                                        <h2 class="font-bold mb-2">Stego-Object</h2>
+                                        <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                            <div class="p-2 bg-gray-200">01111010</div>
+                                            <div class="p-2 bg-gray-200">01010000</div>
+                                            <div class="p-2 bg-gray-200">11010110</div>
+                                            <div class="p-2 bg-gray-200">00111000</div>
+                                            <div class="p-2 bg-gray-200">11000101</div>
+                                            <div class="p-2 bg-gray-200">01001110</div>
+                                            <div class="p-2 bg-gray-200">11110010</div>
+                                            <div class="p-2 bg-gray-200">01010110</div>
+                                            <div class="p-2 bg-gray-200">10010001</div>
+                                            <div class="p-2 bg-gray-200">00100010</div>
+                                            <div class="p-2 bg-gray-200">01000101</div>
+                                            <div class="p-2 bg-gray-200">01101101</div>
+                                            <div class="p-2 bg-gray-200">00001101</div>
+                                            <div class="p-2 bg-gray-200">11111111</div>
+                                            <div class="p-2 bg-gray-200">11101010</div>
+                                            <div class="p-2 bg-gray-200">01100101</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+                            <button type="button" id="soal3-e" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                <div class="flex flex-row gap-8 justify-start items-start text-center mb-4">
+                                    <div>
+                                        <h2 class="font-bold mb-2">Stego-Object</h2>
+                                        <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                            <div class="p-2 bg-gray-200">01111000</div>
+                                            <div class="p-2 bg-gray-200">01010000</div>
+                                            <div class="p-2 bg-gray-200">11011010</div>
+                                            <div class="p-2 bg-gray-200">00111000</div>
+                                            <div class="p-2 bg-gray-200">11001101</div>
+                                            <div class="p-2 bg-gray-200">01001110</div>
+                                            <div class="p-2 bg-gray-200">11110110</div>
+                                            <div class="p-2 bg-gray-200">01010110</div>
+                                            <div class="p-2 bg-gray-200">10010101</div>
+                                            <div class="p-2 bg-gray-200">00100010</div>
+                                            <div class="p-2 bg-gray-200">01001101</div>
+                                            <div class="p-2 bg-gray-200">01101101</div>
+                                            <div class="p-2 bg-gray-200">00001101</div>
+                                            <div class="p-2 bg-gray-200">11111111</div>
+                                            <div class="p-2 bg-gray-200">11101110</div>
+                                            <div class="p-2 bg-gray-200">01100101</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Soal 4: Matrix -->
+                    <div id="soal-4" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="my-4 flex items-center justify-center bg-emerald-400 gap-2 rounded-sm">
+                            <span class="text-lg font-semibold text-white px-3 py-2 rounded">Soal 4 dari 10</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded mb-4">
+                            <p class="font-semibold pb-3">
+                                Diberikan matriks citra grayscale berikut:
+                            </p>
+                            <div class="flex flex-col md:flex-row gap-8 justify-start text-center pb-3">
+                                <!-- Kanal R -->
+                                <div>
+                                    <h2 class="font-bold mb-2">Nilai Piksel</h2>
+                                    <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                        <div class="p-2 bg-gray-200">123</div>
+                                        <div class="p-2 bg-gray-200">80</div>
+                                        <div class="p-2 bg-gray-200">210</div>
+                                        <div class="p-2 bg-gray-200">56</div>
+                                        <div class="p-2 bg-gray-200">199</div>
+                                        <div class="p-2 bg-gray-200">78</div>
+                                        <div class="p-2 bg-gray-200">240</div>
+                                        <div class="p-2 bg-gray-200">86</div>
+                                        <div class="p-2 bg-gray-200">145</div>
+                                        <div class="p-2 bg-gray-200">34</div>
+                                        <div class="p-2 bg-gray-200">67</div>
+                                        <div class="p-2 bg-gray-200">109</div>
+                                        <div class="p-2 bg-gray-200">12</div>
+                                        <div class="p-2 bg-gray-200">255</div>
+                                        <div class="p-2 bg-gray-200">236</div>
+                                        <div class="p-2 bg-gray-200">101</div>
+                                    </div>
+                                </div>
+
+                                <!-- Kanal G -->
+                                <div>
+                                    <h2 class=" font-bold mb-2">Nilai Biner</h2>
+                                    <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                        <div class="p-2 bg-gray-200">01111011</div>
+                                        <div class="p-2 bg-gray-200">01010000</div>
+                                        <div class="p-2 bg-gray-200">11010010</div>
+                                        <div class="p-2 bg-gray-200">00111000</div>
+                                        <div class="p-2 bg-gray-200">11000111</div>
+                                        <div class="p-2 bg-gray-200">01001110</div>
+                                        <div class="p-2 bg-gray-200">11110000</div>
+                                        <div class="p-2 bg-gray-200">01010110</div>
+                                        <div class="p-2 bg-gray-200">10010001</div>
+                                        <div class="p-2 bg-gray-200">00100010</div>
+                                        <div class="p-2 bg-gray-200">01000011</div>
+                                        <div class="p-2 bg-gray-200">01101101</div>
+                                        <div class="p-2 bg-gray-200">00001100</div>
+                                        <div class="p-2 bg-gray-200">11111111</div>
+                                        <div class="p-2 bg-gray-200">11101100</div>
+                                        <div class="p-2 bg-gray-200">01100101</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="font-semibold pb-3">
+                                Jika pesan "halo" (01101000 01100001 01101100 01101111) disisipkan ke dalam
+                                matriks citra grayscale di atas dengan aturan berikut:
+                            </p>
+                            <ul class="list-disc list-outside space-y-2 px-5 pb-3">
+                                <li>Sisipkan secara berurutan pada piksel baris pertama kolom pertama
+                                    hingga baris terakhir kolom terakhir dari kiri ke kanan dengan 2 Bit
+                                    pada Setiap Pikselnya</li>
+                            </ul>
+                            <p class="font-semibold">
+                                Hasil stego-object yang benar adalah...
+                            </p>
+                        </div>
+                        <div class="mt-4 grid grid-cols-2 gap-4">
+                            <button type="button" id="soal4-a" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                <div class="flex flex-row gap-8 justify-start items-start text-center mb-4">
+                                    <div>
+                                        <h2 class="font-bold mb-2">Stego-Object</h2>
+                                        <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                            <div class="p-2 bg-gray-200">01111010</div>
+                                            <div class="p-2 bg-gray-200">01010000</div>
+                                            <div class="p-2 bg-gray-200">11010011</div>
+                                            <div class="p-2 bg-gray-200">00111000</div>
+                                            <div class="p-2 bg-gray-200">11000110</div>
+                                            <div class="p-2 bg-gray-200">01001110</div>
+                                            <div class="p-2 bg-gray-200">11110010</div>
+                                            <div class="p-2 bg-gray-200">01010110</div>
+                                            <div class="p-2 bg-gray-200">10010011</div>
+                                            <div class="p-2 bg-gray-200">00100010</div>
+                                            <div class="p-2 bg-gray-200">01000001</div>
+                                            <div class="p-2 bg-gray-200">01101101</div>
+                                            <div class="p-2 bg-gray-200">00001101</div>
+                                            <div class="p-2 bg-gray-200">11111111</div>
+                                            <div class="p-2 bg-gray-200">11101111</div>
+                                            <div class="p-2 bg-gray-200">01100101</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+                            <button type="button" id="soal4-b" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                <div class="flex flex-row gap-8 justify-start items-start text-center mb-4">
+                                    <div>
+                                        <h2 class="font-bold mb-2">Stego-Object</h2>
+                                        <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                            <div class="p-2 bg-gray-200">01111011</div>
+                                            <div class="p-2 bg-gray-200">01010000</div>
+                                            <div class="p-2 bg-gray-200">11010010</div>
+                                            <div class="p-2 bg-gray-200">00111000</div>
+                                            <div class="p-2 bg-gray-200">11000110</div>
+                                            <div class="p-2 bg-gray-200">01001110</div>
+                                            <div class="p-2 bg-gray-200">11110000</div>
+                                            <div class="p-2 bg-gray-200">01010110</div>
+                                            <div class="p-2 bg-gray-200">10010001</div>
+                                            <div class="p-2 bg-gray-200">00100010</div>
+                                            <div class="p-2 bg-gray-200">01000011</div>
+                                            <div class="p-2 bg-gray-200">01101101</div>
+                                            <div class="p-2 bg-gray-200">00001111</div>
+                                            <div class="p-2 bg-gray-200">11111111</div>
+                                            <div class="p-2 bg-gray-200">11101110</div>
+                                            <div class="p-2 bg-gray-200">01100101</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+                            <button type="button" id="soal4-c" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                <div class="flex flex-row gap-8 justify-start items-start text-center mb-4">
+                                    <div>
+                                        <h2 class="font-bold mb-2">Stego-Object</h2>
+                                        <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                            <div class="p-2 bg-gray-200">01111001</div>
+                                            <div class="p-2 bg-gray-200">01010000</div>
+                                            <div class="p-2 bg-gray-200">11010000</div>
+                                            <div class="p-2 bg-gray-200">00111000</div>
+                                            <div class="p-2 bg-gray-200">11000110</div>
+                                            <div class="p-2 bg-gray-200">01001110</div>
+                                            <div class="p-2 bg-gray-200">11110000</div>
+                                            <div class="p-2 bg-gray-200">01010110</div>
+                                            <div class="p-2 bg-gray-200">10010001</div>
+                                            <div class="p-2 bg-gray-200">00100010</div>
+                                            <div class="p-2 bg-gray-200">01000011</div>
+                                            <div class="p-2 bg-gray-200">01101101</div>
+                                            <div class="p-2 bg-gray-200">00001110</div>
+                                            <div class="p-2 bg-gray-200">11111111</div>
+                                            <div class="p-2 bg-gray-200">11101101</div>
+                                            <div class="p-2 bg-gray-200">01100101</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+                            <button type="button" id="soal4-d" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                <div class="flex flex-row gap-8 justify-start items-start text-center mb-4">
+                                    <div>
+                                        <h2 class="font-bold mb-2">Stego-Object</h2>
+                                        <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                            <div class="p-2 bg-gray-200">01111001</div>
+                                            <div class="p-2 bg-gray-200">01010010</div>
+                                            <div class="p-2 bg-gray-200">11010010</div>
+                                            <div class="p-2 bg-gray-200">00111000</div>
+                                            <div class="p-2 bg-gray-200">11000101</div>
+                                            <div class="p-2 bg-gray-200">01001110</div>
+                                            <div class="p-2 bg-gray-200">11110000</div>
+                                            <div class="p-2 bg-gray-200">01010101</div>
+                                            <div class="p-2 bg-gray-200">10010001</div>
+                                            <div class="p-2 bg-gray-200">00100010</div>
+                                            <div class="p-2 bg-gray-200">01000011</div>
+                                            <div class="p-2 bg-gray-200">01101100</div>
+                                            <div class="p-2 bg-gray-200">00001101</div>
+                                            <div class="p-2 bg-gray-200">11111110</div>
+                                            <div class="p-2 bg-gray-200">11101111</div>
+                                            <div class="p-2 bg-gray-200">01100111</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+                            <button type="button" id="soal4-e" onclick="checkJawaban4(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                <div class="flex flex-row gap-8 justify-start items-start text-center mb-4">
+                                    <div>
+                                        <h2 class="font-bold mb-2">Stego-Object</h2>
+                                        <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                            <div class="p-2 bg-gray-200">01111000</div>
+                                            <div class="p-2 bg-gray-200">01010000</div>
+                                            <div class="p-2 bg-gray-200">11011010</div>
+                                            <div class="p-2 bg-gray-200">00111000</div>
+                                            <div class="p-2 bg-gray-200">11001101</div>
+                                            <div class="p-2 bg-gray-200">01001110</div>
+                                            <div class="p-2 bg-gray-200">11110110</div>
+                                            <div class="p-2 bg-gray-200">01010110</div>
+                                            <div class="p-2 bg-gray-200">10010101</div>
+                                            <div class="p-2 bg-gray-200">00100010</div>
+                                            <div class="p-2 bg-gray-200">01001101</div>
+                                            <div class="p-2 bg-gray-200">01101101</div>
+                                            <div class="p-2 bg-gray-200">00001101</div>
+                                            <div class="p-2 bg-gray-200">11111111</div>
+                                            <div class="p-2 bg-gray-200">11101110</div>
+                                            <div class="p-2 bg-gray-200">01100101</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Soal 5: Pilihan Ganda -->
+                    <div id="soal-5" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="my-4 flex items-center justify-center bg-emerald-400 gap-2 rounded-sm">
+                            <span class="text-lg font-semibold text-white px-3 py-2 rounded">Soal 5 dari 10</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">Perbedaan utama antara metode LSB Sequential dan metode LSB
+                                Knight Tour dalam penyisipan pesan adalah…</p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal5-a" onclick="checkJawaban5(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                LSB Knight Tour menyisipkan pesan pada semua piksel secara acak</button>
+                            <button type="button" id="soal5-b" onclick="checkJawaban5(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                LSB Sequential menggunakan enkripsi, sedangkan LSB Knight Tour
+                                tidak</button>
+                            <button type="button" id="soal5-c" onclick="checkJawaban5(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                LSB Knight Tour menggunakan pola gerakan kuda untuk menentukan lokasi
+                                penyisipan</button>
+                            <button type="button" id="soal5-d" onclick="checkJawaban5(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                LSB Sequential lebih aman dibanding LSB Knight Tour</button>
+                            <button type="button" id="soal5-e" onclick="checkJawaban5(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                LSB Knight Tour hanya dapat digunakan pada gambar berwarna</button>
+                        </div>
+                    </div>
+
+                    <!-- Soal 6: Pilihan Ganda -->
+                    <div id="soal-6" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="my-4 flex items-center justify-center bg-emerald-400 gap-2 rounded-sm">
+                            <span class="text-lg font-semibold text-white px-3 py-2 rounded">Soal 6 dari 10</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">Metode LSB Knight Tour dianggap lebih aman dibanding metode LSB
+                                Sequential karena…</p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal6-a" onclick="checkJawaban6(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Karena pesan dienkripsi sebelum disisipkan</button>
+                            <button type="button" id="soal6-b" onclick="checkJawaban6(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Karena hanya piksel di tepi gambar yang digunakan
+                                tidak</button>
+                            <button type="button" id="soal6-c" onclick="checkJawaban6(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Karena menggunakan kunci acak dari user secara otomatis</button>
+                            <button type="button" id="soal6-d" onclick="checkJawaban6(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Karena jalur penyisipan mengikuti pola unik berdasarkan gerakan kuda</button>
+                            <button type="button" id="soal6-e" onclick="checkJawaban6(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Karena hanya satu bit dari setiap piksel yang digunakan</button>
+                        </div>
+
+                        <div id="feedback-2" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 7: Pilihan Ganda -->
+                    <div id="soal-7" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="my-4 flex items-center justify-center bg-emerald-400 gap-2 rounded-sm">
+                            <span class="text-lg font-semibold text-white px-3 py-2 rounded">Soal 7 dari 10</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">yang terjadi jika ukuran gambar tidak habis dibagi 4 dalam metode
+                                LSB Knight Tour adalah…</p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal7-a" onclick="checkJawaban7(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Seluruh gambar tetap diproses</button>
+                            <button type="button" id="soal7-b" onclick="checkJawaban7(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Gambar diperkecil agar sesuai</button>
+                            <button type="button" id="soal7-c" onclick="checkJawaban7(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Piksel sisa akan tetap digunakan secara acak</button>
+                            <button type="button" id="soal7-d" onclick="checkJawaban7(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Piksel sisa diabaikan dan tidak digunakan</button>
+                            <button type="button" id="soal7-e" onclick="checkJawaban7(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Blok sisa diproses dengan algoritma berbeda</button>
+                        </div>
+
+                        <div id="feedback-3" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 8: Matrix -->
+                    <div id="soal-8" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="my-4 flex items-center justify-center bg-emerald-400 gap-2 rounded-sm">
+                            <span class="text-lg font-semibold text-white px-3 py-2 rounded">Soal 8 dari 10</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded mb-4">
+                            <p class="font-semibold pb-3">
+                                Diberikan matriks citra grayscale berikut:
+                            </p>
+                            <div class="flex flex-col md:flex-row gap-8 justify-start text-center pb-3">
+                                <!-- Kanal R -->
+                                <div>
+                                    <h2 class="font-bold mb-2">Nilai Piksel</h2>
+                                    <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                        <div class="p-2 bg-yellow-500">123</div>
+                                        <div class="p-2 bg-red-500">80</div>
+                                        <div class="p-2 bg-blue-500">210</div>
+                                        <div class="p-2 bg-green-500">56</div>
+                                        <div class="p-2 bg-blue-500">199</div>
+                                        <div class="p-2 bg-green-500">78</div>
+                                        <div class="p-2 bg-yellow-500">240</div>
+                                        <div class="p-2 bg-red-500">86</div>
+                                        <div class="p-2 bg-red-500">145</div>
+                                        <div class="p-2 bg-yellow-500">34</div>
+                                        <div class="p-2 bg-green-500">67</div>
+                                        <div class="p-2 bg-blue-500">109</div>
+                                        <div class="p-2 bg-green-500">12</div>
+                                        <div class="p-2 bg-blue-500">255</div>
+                                        <div class="p-2 bg-red-500">236</div>
+                                        <div class="p-2 bg-yellow-500">101</div>
+                                    </div>
+                                </div>
+
+                                <!-- Kanal G -->
+                                <div>
+                                    <h2 class=" font-bold mb-2">Nilai Biner</h2>
+                                    <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                        <div class="p-2 bg-yellow-500">01111011</div>
+                                        <div class="p-2 bg-red-500">01010000</div>
+                                        <div class="p-2 bg-blue-500">11010010</div>
+                                        <div class="p-2 bg-green-500">00111000</div>
+                                        <div class="p-2 bg-blue-500">11000111</div>
+                                        <div class="p-2 bg-green-500">01001110</div>
+                                        <div class="p-2 bg-yellow-500">11110000</div>
+                                        <div class="p-2 bg-red-500">01010110</div>
+                                        <div class="p-2 bg-red-500">10010001</div>
+                                        <div class="p-2 bg-yellow-500">00100010</div>
+                                        <div class="p-2 bg-green-500">01000011</div>
+                                        <div class="p-2 bg-blue-500">01101101</div>
+                                        <div class="p-2 bg-green-500">00001100</div>
+                                        <div class="p-2 bg-blue-500">11111111</div>
+                                        <div class="p-2 bg-red-500">11101100</div>
+                                        <div class="p-2 bg-yellow-500">01100101</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="font-semibold pb-3">
+                                Jika pesan "hi" (01101000 01101100) disisipkan ke dalam matriks
+                                citra grayscale di atas menggunakan teknik LSB Knight Tour, isilah hasil stego object
+                                pada matriks di bawah ini sesuai
+                                dengan aturan berikut:
+                            </p>
+                            <ul class="list-disc list-outside space-y-2 px-5">
+                                <li>Penyisipan dimulai dari "Left Square"</li>
+                                <li>Sisipkan 2 Bit pada Piksel yg disisipkan</li>
+                            </ul>
+                        </div>
+                        <div class="mt-4 grid grid-cols-2 gap-4">
+                            <button type="button" id="soal8-a" onclick="checkJawaban8(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                <div class="flex flex-row gap-8 justify-start items-start text-center mb-4">
+                                    <div>
+                                        <h2 class=" font-bold mb-2">Stego-Object</h2>
+                                        <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                            <div class="p-2 bg-yellow-500">01111010</div>
+                                            <div class="p-2 bg-red-500">01010000</div>
+                                            <div class="p-2 bg-blue-500">11010011</div>
+                                            <div class="p-2 bg-green-500">00111000</div>
+                                            <div class="p-2 bg-blue-500">11000110</div>
+                                            <div class="p-2 bg-green-500">01001110</div>
+                                            <div class="p-2 bg-yellow-500">11110010</div>
+                                            <div class="p-2 bg-red-500">01010110</div>
+                                            <div class="p-2 bg-red-500">10010011</div>
+                                            <div class="p-2 bg-yellow-500">00100010</div>
+                                            <div class="p-2 bg-green-500">01000001</div>
+                                            <div class="p-2 bg-blue-500">01101101</div>
+                                            <div class="p-2 bg-green-500">00001101</div>
+                                            <div class="p-2 bg-blue-500">11111111</div>
+                                            <div class="p-2 bg-red-500">11101111</div>
+                                            <div class="p-2 bg-yellow-500">01100101</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+                            <button type="button" id="soal8-b" onclick="checkJawaban8(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                <div class="flex flex-row gap-8 justify-start items-start text-center mb-4">
+                                    <div>
+                                        <h2 class=" font-bold mb-2">Stego-Object</h2>
+                                        <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                            <div class="p-2 bg-yellow-500">01111011</div>
+                                            <div class="p-2 bg-red-500">01010001</div>
+                                            <div class="p-2 bg-blue-500">11010001</div>
+                                            <div class="p-2 bg-green-500">00111000</div>
+                                            <div class="p-2 bg-blue-500">11000110</div>
+                                            <div class="p-2 bg-green-500">01001110</div>
+                                            <div class="p-2 bg-yellow-500">11110000</div>
+                                            <div class="p-2 bg-red-500">01010110</div>
+                                            <div class="p-2 bg-red-500">10010000</div>
+                                            <div class="p-2 bg-yellow-500">00100010</div>
+                                            <div class="p-2 bg-green-500">01000011</div>
+                                            <div class="p-2 bg-blue-500">01101100</div>
+                                            <div class="p-2 bg-green-500">00001100</div>
+                                            <div class="p-2 bg-blue-500">11111111</div>
+                                            <div class="p-2 bg-red-500">11101110</div>
+                                            <div class="p-2 bg-yellow-500">01100101</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+                            <button type="button" id="soal8-c" onclick="checkJawaban8(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                <div class="flex flex-row gap-8 justify-start items-start text-center mb-4">
+                                    <div>
+                                        <h2 class=" font-bold mb-2">Stego-Object</h2>
+                                        <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                            <div class="p-2 bg-yellow-500">01111001</div>
+                                            <div class="p-2 bg-red-500">01010000</div>
+                                            <div class="p-2 bg-blue-500">11010000</div>
+                                            <div class="p-2 bg-green-500">00111000</div>
+                                            <div class="p-2 bg-blue-500">11000110</div>
+                                            <div class="p-2 bg-green-500">01001110</div>
+                                            <div class="p-2 bg-yellow-500">11110000</div>
+                                            <div class="p-2 bg-red-500">01010110</div>
+                                            <div class="p-2 bg-red-500">10010001</div>
+                                            <div class="p-2 bg-yellow-500">00100010</div>
+                                            <div class="p-2 bg-green-500">01000011</div>
+                                            <div class="p-2 bg-blue-500">01101101</div>
+                                            <div class="p-2 bg-green-500">00001110</div>
+                                            <div class="p-2 bg-blue-500">11111111</div>
+                                            <div class="p-2 bg-red-500">11101101</div>
+                                            <div class="p-2 bg-yellow-500">01100101</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+                            <button type="button" id="soal8-d" onclick="checkJawaban8(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                <div class="flex flex-row gap-8 justify-start items-start text-center mb-4">
+                                    <div>
+                                        <h2 class=" font-bold mb-2">Stego-Object</h2>
+                                        <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                            <div class="p-2 bg-yellow-500">01111001</div>
+                                            <div class="p-2 bg-red-500">01010010</div>
+                                            <div class="p-2 bg-blue-500">11010010</div>
+                                            <div class="p-2 bg-green-500">00111000</div>
+                                            <div class="p-2 bg-blue-500">11000101</div>
+                                            <div class="p-2 bg-green-500">01001110</div>
+                                            <div class="p-2 bg-yellow-500">11110000</div>
+                                            <div class="p-2 bg-red-500">01010101</div>
+                                            <div class="p-2 bg-red-500">10010001</div>
+                                            <div class="p-2 bg-yellow-500">00100010</div>
+                                            <div class="p-2 bg-green-500">01000011</div>
+                                            <div class="p-2 bg-blue-500">01101100</div>
+                                            <div class="p-2 bg-green-500">00001101</div>
+                                            <div class="p-2 bg-blue-500">11111110</div>
+                                            <div class="p-2 bg-red-500">11101111</div>
+                                            <div class="p-2 bg-yellow-500">01100111</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+                            <button type="button" id="soal8-e" onclick="checkJawaban8(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                <div class="flex flex-row gap-8 justify-start items-start text-center mb-4">
+                                    <div>
+                                        <h2 class=" font-bold mb-2">Stego-Object</h2>
+                                        <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded">
+                                            <div class="p-2 bg-yellow-500">01111000</div>
+                                            <div class="p-2 bg-red-500">01010000</div>
+                                            <div class="p-2 bg-blue-500">11011010</div>
+                                            <div class="p-2 bg-green-500">00111000</div>
+                                            <div class="p-2 bg-blue-500">11001101</div>
+                                            <div class="p-2 bg-green-500">01001110</div>
+                                            <div class="p-2 bg-yellow-500">11110110</div>
+                                            <div class="p-2 bg-red-500">01010110</div>
+                                            <div class="p-2 bg-red-500">10010101</div>
+                                            <div class="p-2 bg-yellow-500">00100010</div>
+                                            <div class="p-2 bg-green-500">01001101</div>
+                                            <div class="p-2 bg-blue-500">01101101</div>
+                                            <div class="p-2 bg-green-500">00001101</div>
+                                            <div class="p-2 bg-blue-500">11111111</div>
+                                            <div class="p-2 bg-red-500">11101110</div>
+                                            <div class="p-2 bg-yellow-500">01100101</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Soal 9: Pilihan Ganda -->
+                    <div id="soal-9" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="my-4 flex items-center justify-center bg-emerald-400 gap-2 rounded-sm">
+                            <span class="text-lg font-semibold text-white px-3 py-2 rounded">Soal 9 dari 10</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">Ukuran blok piksel yang digunakan dalam metode LSB Knight Tour
+                                adalah…</p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal9-a" onclick="checkJawaban9(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                2 x 2 piksel</button>
+                            <button type="button" id="soal9-b" onclick="checkJawaban9(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                4 x 4 piksel</button>
+                            <button type="button" id="soal9-c" onclick="checkJawaban9(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                8 x 8 piksel</button>
+                            <button type="button" id="soal9-d" onclick="checkJawaban9(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                3 x 3 piksel</button>
+                            <button type="button" id="soal9-e" onclick="checkJawaban9(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                16 x 16 piksel</button>
+                        </div>
+                    </div>
+
+                    <!-- Soal 10: Pilihan Ganda -->
+                    <div id="soal-10" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="my-4 flex items-center justify-center bg-emerald-400 gap-2 rounded-sm">
+                            <span class="text-lg font-semibold text-white px-3 py-2 rounded">Soal 10 dari 10</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">Berikut ini yang merupakan kelebihan metode LSB Sequential dalam
+                                steganografi gambar adalah…</p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal10-a" onclick="checkJawaban10(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Sulit dideteksi oleh algoritma analisis steganalysis</button>
+                            <button type="button" id="soal10-b" onclick="checkJawaban10(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Aman terhadap manipulasi gambar seperti kompresi atau pemotongan</button>
+                            <button type="button" id="soal10-c" onclick="checkJawaban10(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Proses penyisipan dan ekstraksi sangat cepat dan mudah
+                                diimplementasikan</button>
+                            <button type="button" id="soal10-d" onclick="checkJawaban10(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menggunakan enkripsi canggih untuk menyembunyikan pesan</button>
+                            <button type="button" id="soal10-e" onclick="checkJawaban10(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Dapat menyembunyikan data dalam jumlah besar dengan struktur acak</button>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between mt-4 p-6">
+                        <button onclick="prevSoal()" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">Soal
+                            Sebelumnya</button>
+                        <button id="btn-next" class="px-4 py-2 bg-teal-500 text-white rounded hover:bg-emerald-600">Soal
+                            Selanjutnya</button>
+                    </div>
+
+                </div>
+            </div>
+            <!-- End Konten -->
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        let currentSoal = 1;
+        const totalSoal = 10;
+
+        const kunciJawaban = {
+            1: "soal1-c",
+            2: "soal2-c",
+            3: "soal3-c",
+            4: "soal4-d",
+            5: "soal5-c",
+            6: "soal6-d",
+            7: "soal7-d",
+            8: "soal8-b",
+            9: "soal9-b",
+            10: "soal10-c"
+        };
+
+        const jawabanUser = {};
+
+        function showSoal(no) {
+            for (let i = 1; i <= totalSoal; i++) {
+                const el = document.getElementById(`soal-${i}`);
+                if (el) el.classList.toggle('hidden', i !== no);
+            }
+
+            updateTombolNavigasi();
+        }
+
+        function goToSoal(no) {
+            currentSoal = no;
+            showSoal(currentSoal);
+        }
+
+        function nextSoal() {
+            if (currentSoal < totalSoal) {
+                currentSoal++;
+                showSoal(currentSoal);
+            }
+        }
+
+        function prevSoal() {
+            if (currentSoal > 1) {
+                currentSoal--;
+                showSoal(currentSoal);
+            }
+        }
+
+        function updateTombolNavigasi() {
+            const btnNext = document.getElementById("btn-next");
+            if (currentSoal === totalSoal) {
+                btnNext.textContent = "Kirim Jawaban";
+                btnNext.onclick = () => cekHasil(false);
+            } else {
+                btnNext.textContent = "Soal Selanjutnya";
+                btnNext.onclick = nextSoal;
+            }
+        }
+
+        function checkJawaban1(el) {
+            jawabanUser[1] = el.id;
+            tandaiTombol(1);
+            highlightJawaban(el);
+        }
+
+        function checkJawaban2(el) {
+            jawabanUser[2] = el.id;
+            tandaiTombol(2);
+            highlightJawaban(el);
+        }
+
+        function checkJawaban3(el) {
+            jawabanUser[3] = el.id;
+            tandaiTombol(3);
+            highlightJawaban(el);
+        }
+
+        function checkJawaban4(el) {
+            jawabanUser[4] = el.id;
+            tandaiTombol(4);
+            highlightJawaban(el);
+        }
+
+        function checkJawaban5(el) {
+            jawabanUser[5] = el.id;
+            tandaiTombol(5);
+            highlightJawaban(el);
+        }
+
+        function checkJawaban6(el) {
+            jawabanUser[6] = el.id;
+            tandaiTombol(6);
+            highlightJawaban(el);
+        }
+
+        function checkJawaban7(el) {
+            jawabanUser[7] = el.id;
+            tandaiTombol(7);
+            highlightJawaban(el);
+        }
+
+        function checkJawaban8(el) {
+            jawabanUser[8] = el.id;
+            tandaiTombol(8);
+            highlightJawaban(el);
+        }
+
+        function checkJawaban9(el) {
+            jawabanUser[9] = el.id;
+            tandaiTombol(9);
+            highlightJawaban(el);
+        }
+
+        function checkJawaban10(el) {
+            jawabanUser[10] = el.id;
+            tandaiTombol(10);
+            highlightJawaban(el);
+        }
+
+        function highlightJawaban(selectedBtn) {
+            const parent = selectedBtn.parentElement;
+            Array.from(parent.children).forEach(btn => btn.classList.remove('bg-green-200'));
+            selectedBtn.classList.add('bg-green-200');
+        }
+
+        function tandaiTombol(no, isCorrect = null) {
+            const tombol = document.getElementById(`tombol-soal-${no}`);
+            if (tombol) {
+                tombol.classList.remove('bg-white', 'bg-green-300', 'bg-red-300');
+                if (isCorrect === true) {
+                    tombol.classList.add('bg-green-300');
+                } else if (isCorrect === false) {
+                    tombol.classList.add('bg-red-300');
+                } else {
+                    tombol.classList.add('bg-green-300'); // default saat menjawab
+                }
+            }
+        }
+
+        function tandaiJawabanBenarSalah(no, userAnswer, kunci) {
+            const options = document.querySelectorAll(`#soal-${no} button`);
+            options.forEach(btn => {
+                btn.classList.remove('bg-red-200', 'border-2', 'border-red-500');
+            });
+
+            // Jika jawaban salah, tandai merah
+            if (userAnswer !== kunci) {
+                const salahBtn = document.getElementById(userAnswer);
+                if (salahBtn) {
+                    salahBtn.classList.add('bg-red-200', 'border-2', 'border-red-500');
+                }
+            }
+        }
+
+        function cekHasil(force = false) {
+            if (!force && Object.keys(jawabanUser).length < totalSoal) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Belum Semua Soal Dijawab',
+                    text: 'Silakan jawab semua soal terlebih dahulu.',
+                });
+                return;
+            }
+
+            let benar = 0,
+                salah = 0;
+            for (let i = 1; i <= totalSoal; i++) {
+                const benarJawab = jawabanUser[i] === kunciJawaban[i];
+                if (benarJawab) {
+                    benar++;
+                } else {
+                    salah++;
+                }
+                tandaiTombol(i, benarJawab); // ini bagian penting
+                tandaiJawabanBenarSalah(i, jawabanUser[i], kunciJawaban[i]); // 👈 ini bagian penting
+            }
+
+
+            const totalBenar = benar;
+            const totalSalah = salah;
+            const score = Math.round((totalBenar / totalSoal) * 100);
+            const csrfToken = "{{ csrf_token() }}";
+            const user_kkm = parseInt("{{ user_kkm }}"); // Pastikan ini integer
+
+            fetch('/api/learning/5/quiz/5/{{ user_id }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrfToken
+                    },
+                    body: JSON.stringify({
+                        userID: '{{ user_id }}',
+                        chapter: '5',
+                        score_type: 'quiz',
+                        total_benar: totalBenar,
+                        total_salah: totalSalah,
+                        score: score
+                    })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    const lulus = score >= user_kkm;
+                    const htmlContent = `
+            <div class="p-3 bg-white rounded-xl shadow-md space-y-4 text-gray-800">
+                <div>
+                    <p class="text-lg font-semibold">
+                        Nilai:
+                        <span class="text-2xl font-bold ${lulus ? 'text-green-600' : 'text-red-600'}">${score}</span>
+                    </p>
+                </div>
+
+                <div class="space-y-1 text-lg">
+                    <p>
+                        Jawaban Benar:
+                        <span class="font-medium text-green-600">${totalBenar}</span>
+                    </p>
+                    <p>
+                        Jawaban Salah:
+                        <span class="font-medium text-red-600">${totalSalah}</span>
+                    </p>
+                </div>
+
+                <div class="mt-4 p-4 rounded-lg flex items-center gap-2 ${lulus ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                    <p class="font-medium">
+                        ${lulus
+                            ? 'Selamat! Kamu bisa melanjutkan ke materi berikutnya.'
+                            : 'Maaf, kamu belum memenuhi nilai minimal. Silakan ulangi kuis ini.'}
+                    </p>
+                </div>
+            </div>
+        `;
+
+                    Swal.fire({
+                        icon: lulus ? 'success' : 'error',
+                        title: 'Kuis Selesai!',
+                        html: htmlContent,
+                        confirmButtonText: 'Lanjut',
+                        customClass: {
+                            confirmButton: 'bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded focus:outline-none',
+                            popup: 'rounded-lg shadow-lg',
+                            title: 'text-xl font-bold',
+                        },
+                        buttonsStyling: false,
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.href = data.next_url;
+                        }
+                    });
+                })
+                .catch(err => {
+                    console.error('Gagal update progress:', err);
+                    alert("Gagal menyimpan progres, coba lagi nanti.");
+                });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => showSoal(currentSoal));
+    </script>
+
+
+    <script>
+        const timerElement = document.getElementById('timer');
+        let totalSeconds = 15 * 60;
+
+        const timerInterval = setInterval(() => {
+            let minutes = Math.floor(totalSeconds / 60);
+            let seconds = totalSeconds % 60;
+            timerElement.textContent =
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+            if (totalSeconds <= 0) {
+                clearInterval(timerInterval);
+
+                Swal.fire({
+                    position: "center",
+                    icon: "error",
+                    title: "Waktu Pengerjaan Kuis Berakhir!",
+                    text: "Jawaban akan dikirim secara otomatis.",
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+
+                setTimeout(() => {
+                    cekHasil(true);
+                }, 2000);
+
+            }
+
+            totalSeconds--;
+        }, 1000);
+    </script>
+
+
+</body>
+
+</html>

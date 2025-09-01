@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pyodide + Scikit-image + Upload Gambar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/codemirror.min.css" />
+</head>
+<body class="bg-gray-100 p-6 font-sans">
+
+  <div class="max-w-4xl mx-auto bg-white shadow-lg rounded-xl p-6 space-y-6">
+    <h1 class="text-2xl font-bold text-gray-800">🧠 Pyodide + Upload Gambar + Scikit-image</h1>
+
+    <!-- Upload Gambar -->
+    <div>
+      <label class="block mb-2 text-sm font-semibold text-gray-600">Unggah Gambar:</label>
+      <input type="file" id="upload" accept="image/*"
+        class="block w-full text-sm text-gray-700 border border-gray-300 rounded-md cursor-pointer" />
+      <img id="preview" class="mt-4 max-h-64 rounded-md hidden" />
+    </div>
+
+    <!-- Editor -->
+    <textarea id="editor" class="hidden">
+from skimage import io, color
+img = io.imread("uploaded.png")
+gray = color.rgb2gray(img)
+io.imsave("gray.png", (gray * 255).astype("uint8"))
+print("Berhasil konversi ke grayscale.")
+    </textarea>
+
+    <!-- Tombol Jalankan -->
+    <button id="runBtn"
+      class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition duration-200">
+      ▶️ Jalankan Kode Python
+    </button>
+
+    <!-- Output -->
+    <div>
+      <h2 class="text-lg font-semibold text-gray-700 mb-2">Output:</h2>
+      <pre id="output" class="bg-gray-900 text-green-300 p-4 rounded-md min-h-[100px] overflow-x-auto"></pre>
+    </div>
+
+    <!-- Gambar hasil konversi -->
+    <div id="hasilContainer" class="hidden">
+      <h2 class="text-lg font-semibold text-gray-700 mb-2">Hasil Gambar Grayscale:</h2>
+      <img id="hasilImg" class="max-h-64 rounded-md border border-gray-300" alt="Hasil grayscale" />
+      <br />
+      <a id="downloadLink" href="#" download="gray.png" 
+         class="inline-block mt-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md transition duration-200">
+        💾 Download Hasil
+      </a>
+    </div>
+  </div>
+
+  <!-- JS dependencies -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.23.4/full/pyodide.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/mode/python/python.min.js"></script>
+
+<script>
+  let pyodide = null;
+  let editor = null;
+  let fileBuffer = null;
+
+  async function init() {
+    editor = CodeMirror.fromTextArea(document.getElementById("editor"), {
+      lineNumbers: true,
+      mode: "python",
+      theme: "default",
+      lineWrapping: true
+    });
+
+    pyodide = await loadPyodide();
+
+    document.getElementById("output").textContent = "⏳ Menginstall scikit-image...";
+    await pyodide.loadPackage("micropip");
+    const micropip = pyodide.pyimport("micropip");
+    await micropip.install("scikit-image");
+
+    document.getElementById("output").textContent = "✅ Pyodide siap dengan scikit-image.";
+  }
+
+  document.getElementById("upload").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    const reader = new FileReader();
+
+    reader.onload = async function () {
+      const bytes = new Uint8Array(reader.result);
+      fileBuffer = bytes;
+      pyodide.FS.writeFile("uploaded.png", fileBuffer);
+
+      const imgEl = document.getElementById("preview");
+      imgEl.src = URL.createObjectURL(file);
+      imgEl.classList.remove("hidden");
+      document.getElementById("hasilContainer").classList.add("hidden");
+    };
+
+    if (file) {
+      reader.readAsArrayBuffer(file);
+    }
+  });
+
+  document.getElementById("runBtn").addEventListener("click", async () => {
+    const kode = editor.getValue();
+    const output = document.getElementById("output");
+
+    try {
+      await pyodide.runPythonAsync(`
+import sys
+from io import StringIO
+sys.stdout = StringIO()
+sys.stderr = sys.stdout
+` + kode + `
+output = sys.stdout.getvalue()
+`);
+      const result = pyodide.globals.get("output");
+      output.textContent = result || "(Tidak ada output)";
+
+      try {
+        const imgBytes = pyodide.FS.readFile("gray.png");
+        const blob = new Blob([imgBytes], { type: "image/png" });
+        const url = URL.createObjectURL(blob);
+        const hasilImg = document.getElementById("hasilImg");
+        hasilImg.src = url;
+
+        document.getElementById("hasilContainer").classList.remove("hidden");
+
+        const downloadLink = document.getElementById("downloadLink");
+        downloadLink.href = url;
+        downloadLink.download = "gray.png";
+      } catch (e) {
+        console.log("Gagal menampilkan gambar hasil:", e);
+      }
+    } catch (err) {
+      output.textContent = "❌ Error: " + err;
+    }
+  });
+
+  init();
+</script>
+</body>
+</html>

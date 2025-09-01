@@ -1,0 +1,891 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Materi 05</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+
+    <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+
+    <!-- Tambahkan di template base.html atau file HTML utama -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+        hljs.highlightAll();
+    </script>
+
+
+
+    <script defer src="{{ url_for('static', filename='js/command_handler.js') }}"></script>
+
+    <!-- CodeMirror Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body data-user-id="{{ user_id }}" class="bg-gray-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/learning.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="bg-gray-100 w-full overflow-scroll h-full flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <!-- Mater Bab2 04 -->
+                <div class="max-w-4xl w-full mt-20 bg-white flex flex-col shadow-lg my-5">
+                    <div class="flex items-center justify-center px-5 py-3 w-full bg-emerald-500">
+                        <h2 class="text-2xl font-bold text-white text-center">Konversi Citra dengan python
+                        </h2>
+                    </div>
+
+                    <!-- Tujuan Pembelajaran -->
+                    <div class="px-6 py-5">
+                        <h3 class="text-2xl font-semibold text-emerald-500 mb-3">Tujuan Pembelajaran</h3>
+                        <div class="border-4 border-dashed border-emerald-300 rounded-md p-5 bg-gray-100">
+                            <ul class="list-disc list-inside space-y-3 text-gray-800">
+                                <li class="flex items-center">
+                                    <span class="mr-2 text-orange-500">✅</span>
+                                    Mengaplikasikan code program python untuk mengonversi
+                                    berbagai jenis citra.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="px-6 py-4 border-t border-gray-300">
+                        <p class="text-justify mb-4">Pada materi ini, kita akan menggunakan Bahasa pemrograman
+                            python untuk membuat program Konversi Citra RGB ke Grayscale menggunakan pustaka PIL
+                            (Pillow) dan Numpy untuk
+                            memuat dan memproses gambar.</p>
+                        <h2 class="mb-4 text-xl font-bold text-emerald-500">1. Konversi Citra RGB ke Citra Grayscale
+                        </h2>
+                        <p class="text-justify mb-4">Berikut adalah cara mengubah gambar RGB ke grayscale dan
+                            citra biner library Pillow.</p>
+                        <p class="mb-4 text-justify font-bold">Petunjuk Pengerjaan:</p>
+                        <ul class="px-5 list-decimal space-y-2 mb-5">
+                            <li class="text-base text-left">
+                                Unduh gambar sample pada link berikut:
+                                <a href="/resources/static/base/rgb/sample.png" download
+                                    class="ml-2 inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-1 px-3 rounded text-sm">
+                                    Unduh
+                                </a>
+                            </li>
+
+                            <li class="text-base text-left">Upload gambar sample ke dalam code editor yang sudah
+                                disediakan.
+                            </li>
+                            <li class="text-base text-left">Untuk konversi gambar sample yang telah di upload menjadi
+                                citra grayscale dengan menggunakan metode rata-rata
+                                (average) tuliskan code program seperti di bawah ini.
+
+                                <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                    <span class="text-base font-semibold text-black">Code Program:</span>
+                                </div>
+                                <div class="mb-3 border-2">
+                                    <pre><code># Contoh kode Python
+import numpy as np
+from PIL import Image
+img = Image.open('masukkan_path_gambar')
+arr = np.array(img)
+gray_avg = arr.mean(axis=2).astype(np.uint8)
+gray_image = Image.fromarray(gray_avg)
+gray_image.save('gray_avg.jpg')
+</code></pre>
+                                </div>
+                            </li>
+                            <li class="text-base text-left">Untuk konversi gambar sample yang telah di upload menjadi
+                                citra grayscale dengan menggunakan metode luminocity
+                                tuliskan code program seperti di bawah ini.
+                                <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                    <span class="text-base font-semibold text-black">Code Program:</span>
+                                </div>
+                                <div class="mb-3 border-2">
+                                    <pre><code># Contoh kode Python
+import numpy as np
+from PIL import Image
+img = Image.open('masukkan_path_gambar')
+arr = np.array(img)
+# Bobot luminosity: 0.21 R + 0.72 G + 0.07 B
+gray_lum = (0.21*arr[...,0] + 0.72*arr[...,1] + 0.07*arr[...,2]).astype(np.uint8)
+gray_image = Image.fromarray(gray_lum)
+gray_image.save('gray_lum.jpg')
+</code></pre>
+                                </div>
+                            </li>
+                            <li class="text-base text-left">Untuk konversi gambar sample yang telah di upload menjadi
+                                citra grayscale secara langsung dengan menggunakan library
+                                Pillow tuliskan code program seperti di bawah ini.
+                                <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                    <span class="text-base font-semibold text-black">Code Program:</span>
+                                </div>
+                                <div class="mb-3 border-2">
+                                    <pre><code># Contoh kode Python
+from PIL import Image
+img = Image.open('masukkan_path_gambar')
+gray_pil = img.convert('L')
+gray_pil.save('gray_pil.jpg')
+</code></pre>
+                                </div>
+                            </li>
+                            <li class="text-base text-left">Dengan semua metode di atas, Anda kini dapat mengonversi
+                                gambar RGB ke grayscale secara manual maupun
+                                menggunakan library.
+                            </li>
+                        </ul>
+
+                        <h2 class="mb-4 text-xl font-bold text-emerald-500">2. Konversi Citra Grayscale ke Citra Biner
+                        </h2>
+                        <p class="text-justify mb-4">Berikut adalah cara mengubah gambar Grayscale menjadi
+                            citra biner library Pillow.</p>
+                        <p class="mb-4 text-justify font-bold">Petunjuk Pengerjaan:</p>
+                        <ul class="px-5 list-decimal space-y-2 mb-5">
+                            <li class="text-base text-left">Unduh gambar sample pada link berikut: 
+                                <a href="/resources/static/base/grayscale/sample.jpg" download
+                                    class="ml-2 inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-1 px-3 rounded text-sm">
+                                    Unduh
+                                </a>
+                            </li>
+                            <li class="text-base text-left">Upload gambar sample ke dalam code editor yang sudah
+                                disediakan.
+                            </li>
+                            <li class="text-base text-left">Untuk konversi gambar sample yang telah di upload menjadi
+                                citra biner dengan menggunakan metode rata-rata (average)
+                                tuliskan code program seperti di bawah ini.
+
+                                <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                    <span class="text-base font-semibold text-black">Code Program:</span>
+                                </div>
+                                <div class="mb-3 border-2">
+                                    <pre><code># Contoh kode Python
+import numpy as np
+from PIL import Image
+img = Image.open('path_gambar_grayscale').convert('L')
+arr = np.array(img)
+thresh = 128
+binary = ((arr >= thresh) * 255).astype(np.uint8)
+binary_image = Image.fromarray(binary)
+binary_image.save('binary_treshold.jpg')
+</code></pre>
+                                </div>
+                            </li>
+                            <li class="text-base text-left">Untuk konversi gambar sample yang telah di upload menjadi
+                                citra biner dengan menggunakan dengan menggunakan
+                                library Pillow tuliskan code program seperti di bawah ini.
+                                <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                    <span class="text-base font-semibold text-black">Code Program:</span>
+                                </div>
+                                <div class="mb-3 border-2">
+                                    <pre><code># Contoh kode Python
+from PIL import Image
+gray_image = Image.open('path_gambar_grayscale').convert('L')
+binary_image = gray_image.point(lambda p: 255 if p > 127 else 0)
+binary_image.save("binary_image.png")
+</code></pre>
+                                </div>
+                            </li>
+                            <li class="text-base text-left">Dengan semua metode di atas, Anda kini dapat mengonversi
+                                gambar grayscale ke biner secara manual maupun
+                                menggunakan library.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- End Mater Bab2 04 -->
+
+                <!-- Editor -->
+                <div class="max-w-4xl w-full shadow-lg my-5 bg-white min-h-3/4">
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Stegolabs</h2>
+                    </div>
+
+                    <!-- Konten Utama: Sidebar dan Editor -->
+                    <div class="flex flex-col md:flex-row min-h-screen overflow-scroll  ">
+
+                        <!-- Sidebar (File Section) -->
+                        <div class="w-full md:w-1/5 border-b md:border-b-0 md:border-r border-gray-300">
+                            <!-- Sidebar Header -->
+                            <div class="flex justify-between items-center py-2 px-4 bg-white border-b border-gray-300">
+                                <h2 class="text-lg font-bold text-gray-700">File Anda</h2>
+                                <input type="file" id="fileInput" name="image" accept="image/*" class="hidden">
+                                <button id="uploadButton"
+                                    class="w-8 h-8 flex items-center justify-center bg-green-500 text-white rounded-md hover:bg-green-400 shadow-md transition duration-200">
+                                    <i class="fas fa-upload"></i>
+                                </button>
+                            </div>
+
+                            <!-- File List -->
+                            <div class="bg-white overflow-auto px-4 py-2">
+                                <ul id="file-list" class="space-y-2">
+                                    <li class="file-item flex items-center text-black px-4 py-1 hover:bg-gray-300 cursor-pointer"
+                                        data-filename="{{ file }}">
+                                        <ion-icon name="document-text" class="text-lg mr-2"></ion-icon>
+                                        <span class="truncate w-full text-xs">Memuat...</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Editor Area -->
+                        <div class="w-full md:w-4/5 flex flex-col">
+
+                            <!-- Command Buttons -->
+                            <div class="flex justify-between items-center px-4 py-2 border-b bg-white">
+                                <div id="commands" class="flex flex-wrap gap-2">
+                                    <button onclick="addCell()"
+                                        class="bg-blue-500 px-3 py-1 text-white rounded hover:bg-blue-600 transition">
+                                        <i class="fas fa-plus"></i> Add Cell
+                                    </button>
+                                    <button onclick="downloadNotebook()"
+                                        class="bg-green-500 px-3 py-1 text-white rounded hover:bg-green-600 transition">
+                                        <i class="fas fa-download"></i> Download Notebook
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Menu Konteks -->
+                            <div data-user-id="{{ current_user.id }}" id="context-menu"
+                                class="hidden absolute bg-white border border-gray-200 shadow-lg z-50 rounded-lg py-2 w-48">
+                                <button id="copy-path"
+                                    class="flex items-center gap-2 w-full text-left px-4 py-2 text-sm hover:bg-green-100">
+                                    <ion-icon name="copy-outline"></ion-icon> Salin Path
+                                </button>
+                                <button id="rename-file"
+                                    class="flex items-center gap-2 w-full text-left px-4 py-2 text-sm hover:bg-gray-100">
+                                    <ion-icon name="create-outline"></ion-icon> Ubah Nama
+                                </button>
+                                <button id="delete-file"
+                                    class="flex items-center gap-2 w-full text-left px-4 py-2 text-sm hover:bg-red-100">
+                                    <ion-icon name="trash-outline"></ion-icon> Hapus
+                                </button>
+                                <button id="download-file"
+                                    class="flex items-center gap-2 w-full text-left px-4 py-2 text-sm hover:bg-blue-100">
+                                    <ion-icon name="download-outline"></ion-icon> Unduh
+                                </button>
+                            </div>
+
+                            <!-- Editor Content -->
+                            <div class="bg-white flex-1 overflow-y-auto px-4 py-2">
+                                <div id="cell-list" class="flex flex-col gap-4">
+                                    <!-- Default Cell -->
+                                    <div class="flex flex-row items-start space-x-2 bg-gray-300 p-2 rounded"
+                                        id="cell-1">
+                                        <button onclick="runCell(1)" class="text-blue-500 hover:text-blue-300">
+                                            <i class="fas fa-play-circle text-2xl"></i>
+                                        </button>
+                                        <div class="cell w-full bg-white" onclick="selectCell(this)">
+                                            <textarea id="editor-1"
+                                                class="w-full h-32 border rounded-md p-2"></textarea>
+                                            <div id="output-1" class="output bg-gray-200 p-2"></div>
+                                        </div>
+                                        <button onclick="deleteCell(1)" class="text-red-500 hover:text-red-700">
+                                            <i class="fas fa-trash text-xl"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cari Tahu -->
+                <div class="max-w-4xl w-full bg-white rounded-md shadow-lg my-5">
+                    <div class="px-5 py-2 bg-emerald-500">
+                        <h2 class="text-xl font-semibold text-white">Penjelasan Kode Program
+                        </h2>
+                    </div>
+                    <p class="py-5 px-5 text-justify">Setelah kalian melakuakan aktivitas diatas ayo kita bedah dan cari
+                        tahu proses dan cara kerja dari kode program pertama yang telah kalian buat.</p>
+                    <ul class="px-10 list-decimal space-y-2 mb-5">
+                        <li class="text-base text-left font-bold">Memuat Library yang Diperlukan
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                            </div>
+                            <div class="mb-2 border-2">
+                                <pre><code>import numpy as np
+from PIL import Image
+</code></pre>
+                            </div>
+                            <ul class="px-4 list-disc mb-5">
+                                <li class="text-base text-left font-normal pt-3"><b>numpy:</b>
+                                    digunakan untuk operasi array numerik pada citra.
+                                </li>
+                                <li class="text-base text-left font-normal pt-3"><b>PIL (Pillow)</b>: pustaka Python
+                                    untuk membuka, memproses,
+                                    dan menyimpan berbagai format gambar.</li>
+                            </ul>
+                        </li>
+
+                        <li class="text-base text-left font-bold">Memuat Citra
+                            <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                <span class="text-base font-semibold text-black">Code Program</span>
+                            </div>
+                            <div class="mb-2 border-2">
+                                <pre><code>image = Image.open("path_gambar_kalian")</code></pre>
+                            </div>
+                            <ul class="px-4 list-disc mb-5">
+                                <li class="text-base text-left font-normal pt-3">
+                                    <b>Image.open(...)</b>: memuat citra menggunakan Pillow, cocok
+                                    untuk operasi tingkat tinggi dan sederhana.
+                                </li>
+                                <li class="text-base text-left font-normal pt-3">Gantilah "path_gambar_kalian" dengan
+                                    path kamu.</li>
+                            </ul>
+                        </li>
+
+                        <li class="text-base text-left font-bold">Konversi Citra RGB ke Grayscale
+                            <ul class="px-4 list-disc mb-5">
+                                <li class="text-base text-left font-normal pt-3">Metode Manual – Rata-rata (Average).
+                                </li>
+                                <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                    <span class="text-base font-semibold text-black">Code Program</span>
+                                </div>
+                                <div class="mb-2 border-2">
+                                    <pre><code>img = Image.open('masukkan_path_gambar')
+arr = np.array(img)
+gray_avg = arr.mean(axis=2).astype(np.uint8)</code></pre>
+                                </div>
+                                <ul class="px-4 list-disc space-y-2 mb-5">
+                                    <li class="text-base text-left font-normal pt-3"><b>arr.mean(…)</b>: menghitung
+                                        rata-rata dari tiga kanal warna
+                                        (R, G, B) untuk setiap piksel.
+                                    </li>
+                                    <li class="text-base text-left font-normal"><b>astype(…)</b>: mengubah hasil menjadi
+                                        format 8-bit yang
+                                        cocok untuk citra grayscale.</li>
+                                </ul>
+
+                                <li class="text-base text-left font-normal pt-3">Metode Manual – Luminosity.
+                                </li>
+                                <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                    <span class="text-base font-semibold text-black">Code Program</span>
+                                </div>
+                                <div class="mb-2 border-2">
+                                    <pre><code>gray_lum = (0.21*arr[...,0] + 0.72*arr[...,1] + 0.07*arr[...,2]).astype(np.uint8)</code></pre>
+                                </div>
+                                <ul class="px-4 list-disc space-y-2 mb-5">
+                                    <li class="text-base text-left font-normal pt-3">arr[..., 0] mengambil channel Red
+                                        (R) dari gambar.
+                                    </li>
+                                    <li class="text-base text-left font-normal">arr[..., 1] mengambil channel Green (G)
+                                        dari gambar.</li>
+                                    <li class="text-base text-left font-normal">arr[..., 2] mengambil channel Blue (B)
+                                        dari gambar.
+                                    </li>
+                                    <li class="text-base text-left font-normal">Notasi ... menunjukkan bahwa kita
+                                        mengambil seluruh
+                                        baris dan kolom, hanya membedakan pada channel
+                                        warna.
+                                    </li>
+                                </ul>
+
+                                <li class="text-base text-left font-normal pt-3">Library Pillow .
+                                </li>
+                                <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                    <span class="text-base font-semibold text-black">Code Program</span>
+                                </div>
+                                <div class="mb-2 border-2">
+                                    <pre><code>img = Image.open('masukkan_path_gambar')
+gray_pil = img.convert('L')
+gray_pil.save('gray_pil.jpg')</code></pre>
+                                </div>
+                                <ul class="px-4 list-disc space-y-2 mb-5">
+                                    <li class="text-base text-left font-normal pt-3">convert('L'): mengubah citra RGB ke
+                                        mode L (grayscale)
+                                        secara langsung.
+                                    </li>
+                                    <li class="text-base text-left font-normal">.save(…): fungsi untuk menyimpan gambar
+                                        hasil konversi.</li>
+                                </ul>
+                            </ul>
+                        </li>
+
+                        <li class="text-base text-left font-bold">Konversi Grayscale ke Biner (Thresholding)
+                            <ul class="px-4 list-disc mb-5">
+                                <li class="text-base text-left font-normal pt-3">Manual – Threshold Average.
+                                </li>
+                                <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                    <span class="text-base font-semibold text-black">Code Program</span>
+                                </div>
+                                <div class="mb-2 border-2">
+                                    <pre><code>img = Image.open('path_gambar_grayscale').convert('L')
+arr = np.array(img)
+thresh = 128
+binary = ((arr >= thresh) * 255).astype(np.uint8)
+binary_image = Image.fromarray(binary)</code></pre>
+                                </div>
+                                <ul class="px-4 list-disc space-y-2 mb-5">
+                                    <li class="text-base text-left font-normal pt-3"><b>arr.mean(…)</b>: menghitung
+                                        Menentukan nilai ambang (threshold): 128..
+                                    </li>
+                                    <li class="text-base text-left font-normal">Piksel dengan nilai ≥ 128 dianggap putih
+                                        (255).</li>
+                                    <li class="text-base text-left font-normal">Piksel dengan nilai < 128 dianggap hitam
+                                            (0).</li> <li class="text-base text-left font-normal">arr >= thresh:
+                                            Operasi komparasi yang menghasilkan
+                                            array boolean (True atau False).</li>
+                                    <li class="text-base text-left font-normal">True jika nilai piksel ≥ 128 → artinya
+                                        akan menjadi putih.</li>
+                                    <li class="text-base text-left font-normal">False jika nilai piksel < 128 → artinya
+                                            akan menjadi hitam.</li> <li class="text-base text-left font-normal">* 255:
+                                            Mengubah True menjadi 255 dan False menjadi 0.</li>
+                                    <li class="text-base text-left font-normal">.astype(np.uint8): Mengubah tipe data
+                                        menjadi uint8
+                                        (format yang umum untuk gambar).</li>
+                                    <li class="text-base text-left font-normal">Image.fromarray(…): Mengubah array biner
+                                        menjadi citra
+                                        kembali</li>
+                                </ul>
+
+                                <li class="text-base text-left font-normal pt-3">Pillow – Lambda Function.
+                                </li>
+                                <div class="flex items-center justify-between py-2 px-5 mt-3 bg-gray-300">
+                                    <span class="text-base font-semibold text-black">Code Program</span>
+                                </div>
+                                <div class="mb-2 border-2">
+                                    <pre><code>img = Image.open('path_gambar_grayscale').convert('L')
+binary_image = img.point(lambda p: 255 if p > 127 else 0)
+binary_image.save("binary_image.png")</code></pre>
+                                </div>
+                                <ul class="px-4 list-disc space-y-2 mb-5">
+                                    <li class="text-base text-left font-normal pt-3">Image.open(): Membuka gambar dari
+                                        path yang
+                                        ditentukan.
+                                    </li>
+                                    <li class="text-base text-left font-normal">.convert('L'): Mengubah gambar menjadi
+                                        grayscale
+                                        dalam mode 'L' (Luminance), menghasilkan nilai piksel
+                                        8-bit antara 0–255.</li>
+                                    <li class="text-base text-left font-normal">Setiap piksel menunjukkan intensitas
+                                        kecerahan: 0 =
+                                        hitam, 255 = putih.</li>
+                                    <li class="text-base text-left font-normal">Fungsi .point(…) digunakan untuk
+                                        menerapkan fungsi
+                                        pemetaan ke setiap piksel dalam gambar grayscale.</li>
+                                    <li class="text-base text-left font-normal">.lambda p: 255 if p > 127 else 0 adalah
+                                        fungsi anonim
+                                        (lambda) yang dijalankan untuk setiap piksel p</li>
+                                    <li class="text-base text-left font-normal">Jika nilai piksel ≤ 127, piksel dianggap
+                                        gelap → jadi hitam
+                                        (0).</li>
+                                    <li class="text-base text-left font-normal">Hasilnya adalah gambar biner 1-bit, di
+                                        mana setiap piksel
+                                        hanya memiliki dua kemungkinan nilai: 0 (hitam) atau 255
+                                        (putih).</li>
+                                    <li class="text-base text-left font-normal">binary_image.save("nama.png") Menyimpan
+                                        gambar
+                                        hasil konversi ke dalam file bernama nama.png.
+                                    </li>
+                                </ul>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <!-- End Cari Tahu -->
+
+                <!-- Latihan -->
+                <div class="max-w-4xl w-full bg-white shadow-lg my-5">
+                    <!-- Header -->
+                    <div class="px-5 py-2 bg-emerald-500 mb-5">
+                        <h2 class="text-xl font-semibold text-white">Aktivitas 5</h2>
+                    </div>
+
+                    <!-- Soal 1: Pilihan Ganda -->
+                    <div id="soal-1" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <button onclick="Intruksi()"
+                                class="flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white font-semibold rounded-lg hover:bg-emerald-300 transition duration-200 shadow">
+                                <ion-icon name="information-circle-outline" class="text-xl"></ion-icon>
+                                Instruksi Pengerjaan
+                            </button>
+                        </div>
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 1</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">
+                                Metode rata-rata (average) dalam konversi RGB ke grayscale dilakukan dengan cara…
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal1-a" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menggunakan nilai kanal warna biru saja.</button>
+                            <button type="button" id="soal1-b" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menjumlahkan ketiga kanal warna dan membaginya dengan 2.</button>
+                            <button type="button" id="soal1-c" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Mengambil nilai maksimal dari kanal R, G, dan B.</button>
+                            <button type="button" id="soal1-d" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Mengambil rata-rata dari kanal R, G, dan B.</button>
+                            <button type="button" id="soal1-e" onclick="checkJawaban1(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Mengurangi kanal merah dari kanal biru.</button>
+                        </div>
+
+                        <div id="feedback" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+                    
+                    <!-- Soal 2: Pilihan Ganda -->
+                    <div id="soal-2" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 2</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">
+                                Fungsi Image.open("gambar.jpg") pada library Pillow (PIL) digunakan untuk...
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal2-a" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Mengubah gambar menjadi grayscale</button>
+                            <button type="button" id="soal2-b" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menyimpan gambar ke file</button>
+                            <button type="button" id="soal2-c" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menampilkan gambar ke layar</button>
+                            <button type="button" id="soal2-d" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Memuat gambar dari file ke dalam program</button>
+                            <button type="button" id="soal2-e" onclick="checkJawaban2(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Mengubah ukuran gambar</button>
+                        </div>
+
+                        <div id="feedback-2" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 3: Pilihan Ganda -->
+                    <div id="soal-3" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 3</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded ">
+                            <p class="font-semibold">
+                                Dalam Pillow, perintah .convert(`L`) berfungsi untuk…
+                            </p>
+                        </div>
+                        <div class="mt-4 grid gap-4">
+                            <button type="button" id="soal3-a" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Mengonversi gambar ke mode 1-bit.</button>
+                            <button type="button" id="soal3-b" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Mengubah gambar ke format RGB.</button>
+                            <button type="button" id="soal3-c" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Mengonversi gambar menjadi Grayscale.</button>
+                            <button type="button" id="soal3-d" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Menghapus warna latar belakang.</button>
+                            <button type="button" id="soal3-e" onclick="checkJawaban3(this)"
+                                class="btn px-4 py-3 rounded-lg border-2 border-gray-300 text-left transition hover:shadow-md">
+                                Mengatur kontras gambar.</button>
+                        </div>
+
+                        <div id="feedback-3" class="mt-4 font-semibold text-lg"></div>
+                    </div>
+
+                    <!-- Soal 4: Isian -->
+                    <div id="soal-4" class="soal-item px-6 bg-white rounded-lg">
+                        <div class="mb-4 flex items-center gap-2">
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">Soal 4</span>
+                            <span class="text-lg font-semibold">dari</span>
+                            <span class="bg-blue-100 text-lg font-semibold px-3 py-1 rounded">4 soal</span>
+                        </div>
+                        <div class="text-base text-gray-800 bg-blue-50 border border-gray-300 p-5 rounded mb-4">
+                            <p class="font-semibold pb-3">
+                                Perhatikan potongan kode program berikut:
+                            </p>
+                            <pre class="pb-3"><code>from PIL import Image
+gray_image = Image.open('path_gambar_grayscale').convert('L')
+binary_image = gray_image.point(?__________?)
+</code></pre>
+                            <p class="font-semibold">
+                                Tuliskan kode yang tepat untuk melanjutkan bagian kode yang hilang di atas.
+                            </p>
+                        </div>
+
+                        <div class="flex justify-start">
+                            <label for="input-jawaban" class="font-semibold mr-4 self-center">Jawaban:</label>
+                            <input id="input-jawaban" type="text"
+                                class="w-64 border border-gray-400 rounded-md px-3 py-1 text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none transition"
+                                maxlength="50" placeholder="Masukkan jawaban kode Python" />
+                        </div>
+
+                        <div class="mt-4">
+                            <button onclick="checkJawaban4()"
+                                class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                                Cek Jawaban
+                            </button>
+                            <div id="feedback-4" class="mt-3 text-base font-medium"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between mt-4 p-6">
+                        <button onclick="prevSoal()" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">Soal
+                            Sebelumnya</button>
+                        <button onclick="nextSoal()"
+                            class="px-4 py-2 bg-teal-500 text-white rounded hover:bg-teal-600">Soal
+                            Selanjutnya</button>
+                    </div>
+
+                </div>
+
+                <!-- Button Next and Back -->
+                <div class="max-w-4xl w-full mb-3 px-5 shadow-none bg-white py-4 flex justify-between items-center">
+                    <button onclick="window.location.href='/learning/chapter/2/2/{{user_id}}'"
+                        class="bg-emerald-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-emerald-200 shadow-md">
+                        Halaman Sebelumnya
+                    </button>
+                    <p class="hidden md:block md:text-base">Copyright © 2025 by StegoLearn</p>
+                    <button onclick="window.location.href='/learning/chapter/2/4/{{user_id}}'"
+                        class="bg-blue-500 text-white py-2 px-4 rounded-sm text-base hover:text-black font-semibold duration-500 hover:bg-blue-200 shadow-md">
+                        Halaman Selanjutnya
+                    </button>
+                </div>
+                <!-- End Button Next and Back -->
+            </div>
+            <!-- End Konten -->
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ url_for('static', filename='js/flash_hidden.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dropdown_sidebar.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="{{ url_for('static', filename='js/instruct_pilgan.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
+
+    <script>
+        let currentSoal = 1;
+        const totalSoal = 4; // Ubah sesuai jumlah soal
+
+        // Inisialisasi status jawaban
+        const statusJawaban = Array(totalSoal + 1).fill(false); // indeks mulai dari 1
+
+
+        function showSoal(no) {
+            for (let i = 1; i <= totalSoal; i++) {
+                const el = document.getElementById(`soal-${i}`);
+                if (el) {
+                    el.classList.toggle('hidden', i !== no);
+                }
+            }
+        }
+
+        function nextSoal() {
+            if (statusJawaban[currentSoal]) {
+                if (currentSoal < totalSoal) {
+                    currentSoal++;
+                    showSoal(currentSoal);
+                }
+            } else {
+                Swal.fire({
+                    icon: 'warning',
+                    title: '⚠️ Oops!',
+                    text: '😅 Kamu harus menjawab soal ini dengan benar terlebih dahulu!',
+                    confirmButtonText: 'Mengerti 👍',
+                    confirmButtonColor: '#10B981' // emerald
+                });
+            }
+
+        }
+
+
+        function prevSoal() {
+            if (currentSoal > 1) {
+                currentSoal--;
+                showSoal(currentSoal);
+            }
+        }
+
+        // Tampilkan soal pertama saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => showSoal(currentSoal));
+    </script>
+
+    <script>
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        function checkJawaban1(el) {
+            const container = document.getElementById("feedback");
+            const jawabanBenar = "Mengambil rata-rata dari kanal R, G, dan B.";
+            const semuaTombol = document.querySelectorAll("#soal-1 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[1] = true; // ✅ update status soal 1 jadi benar
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[1] = false;
+            }
+        }
+
+        function checkJawaban2(el) {
+            const container = document.getElementById("feedback-2");
+            const jawabanBenar = "Memuat gambar dari file ke dalam program";
+            const semuaTombol = document.querySelectorAll("#soal-2 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[2] = true; // ✅ update status soal 1 jadi benar
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[2] = false;
+            }
+        }
+
+        function checkJawaban3(el) {
+            const container = document.getElementById("feedback-3");
+            const jawabanBenar = "Mengonversi gambar menjadi Grayscale.";
+            const semuaTombol = document.querySelectorAll("#soal-3 button");
+
+            semuaTombol.forEach(btn => {
+                btn.classList.remove("bg-green-400", "bg-red-400");
+            });
+
+            container.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (el.innerText === jawabanBenar) {
+                el.classList.add("bg-green-400");
+                container.innerHTML = "🥳 Yeay Jawaban Kamu Benar!";
+                container.classList.add('bg-green-100', 'text-green-700', 'p-3', 'rounded');
+                statusJawaban[3] = true; // ✅ update status soal 1 jadi benar
+            } else {
+                el.classList.add("bg-red-400");
+                container.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                container.classList.add('bg-red-100', 'text-red-700', 'p-3', 'rounded');
+                statusJawaban[3] = false;
+            }
+        }
+
+        function checkJawaban4() {
+            const jawabanBenar = "lambda p: 255 if p > 127 else 0"; // Jawaban yang diharapkan
+
+            const input = document.getElementById("input-jawaban");
+            const feedback = document.getElementById("feedback-4");
+            const value = input.value.trim();
+
+            // Reset styling feedback
+            feedback.classList.remove(
+                'bg-green-100', 'text-green-700',
+                'bg-red-100', 'text-red-700',
+                'p-3', 'rounded'
+            );
+
+            if (value.toLowerCase() === jawabanBenar.toLowerCase()) {
+                input.classList.remove("bg-red-100");
+                input.classList.add("bg-green-100");
+                feedback.textContent = "🥳 Kamu Sudah Menjawab Soal Ini dengan Benar!";
+                feedback.classList.add("bg-green-100", "text-green-700", "p-3", "rounded");
+                statusJawaban[4] = true; // Kalau kamu pakai array statusJawaban
+                // 🔄 Kirim progres ke server sebelum tampilkan alert
+                fetch('/api/progress/learning/2/activity/5/{{ user_id }}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            "X-CSRFToken": csrfToken
+                        },
+                        body: JSON.stringify({
+                            userID: '{{ user_id }}',
+                            activity: 'aktivitas5',
+                            progres: 4
+                        })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log('Progress updated:', data);
+
+                        // 🎉 Setelah sukses update, tampilkan SweetAlert
+                        Swal.fire({
+                            title: 'Selamat! 🎉',
+                            text: 'Kamu telah menyelesaikan materi ini. Silakan lanjut ke halaman berikutnya.',
+                            icon: 'success',
+                            confirmButtonText: 'Lanjut'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                window.location.href = data.next_url; // ➡️ Arahkan ke halaman selanjutnya
+                            }
+                        });
+                    })
+                    .catch(err => {
+                        console.error('Gagal update progress:', err);
+                        Swal.fire({
+                            title: 'Oops!',
+                            text: 'Gagal menyimpan progres. Coba lagi nanti.',
+                            icon: 'error'
+                        });
+                    });
+
+            } else {
+                input.classList.remove("bg-green-100");
+                input.classList.add("bg-red-100");
+                feedback.textContent = "😞 Jawaban kamu salah. Coba lagi ya.";
+                feedback.classList.add("bg-red-100", "text-red-700", "p-3", "rounded");
+            }
+        }
+    </script>
+</body>
+
+</html>

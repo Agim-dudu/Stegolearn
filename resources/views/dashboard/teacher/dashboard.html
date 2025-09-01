@@ -1,0 +1,172 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Guru</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div class="flex w-screen h-screen">
+
+        <!-- Sidebar -->
+        {% include 'sidebar/teacher_dashboard.html' %}
+        <!--end Sidebar -->
+
+        <div class="w-full bg-gray-100">
+
+            <!-- Navbar List -->
+            {% include 'navbar/learning.html' %}
+            <!--end Navbar List -->
+
+            <!-- Konten -->
+            <div class="main-content bg-gray-100 w-full overflow-scroll h-full flex flex-col items-center">
+
+                <!-- Flash Massage -->
+                {% include 'message/flash_message.html' %}
+                <!--End Flash Massage -->
+
+                <div class="max-w-6xl w-full h-full mx-auto my-5 mt-20 px-6 ">
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-4">
+                        <!-- Statistik Kelas Column 1 -->
+                        <div
+                            class="bg-white p-6 rounded-lg shadow-lg flex items-center gap-4 transform hover:scale-105 transition-transform duration-300">
+                            <div class="bg-green-100 p-4 rounded-full">
+                                <ion-icon name="school-outline" class="text-3xl text-emerald-500"></ion-icon>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-700">Jumlah Kelas</h3>
+                                <p class="text-2xl font-bold text-gray-900">
+                                    {% if jumlah_kelas %}
+                                    {{ jumlah_kelas }}
+                                    {% else %}
+                                    0
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Statistik Kelas Column 2 -->
+                        <div
+                            class="bg-white p-6 rounded-lg shadow-lg flex items-center gap-4 transform hover:scale-105 transition-transform duration-300">
+                            <div class="bg-purple-100 p-4 rounded-full">
+                                <ion-icon name="analytics-outline" class="text-3xl text-purple-500"></ion-icon>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-700">Rata-rata Progres</h3>
+                                <p class="text-2xl font-bold text-gray-900">
+                                    {% if rata_rata_progres %}
+                                    {{ rata_rata_progres }}%
+                                    {% else %}
+                                    0%
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Statistik Kelas Column 3 -->
+                        <div
+                            class="bg-white p-6 rounded-lg shadow-lg flex items-center gap-4 transform hover:scale-105 transition-transform duration-300">
+                            <div class="bg-red-100 p-4 rounded-full">
+                                <ion-icon name="people-outline" class="text-3xl text-red-500"></ion-icon>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-700">Jumlah Siswa</h3>
+                                <p class="text-2xl font-bold text-gray-900">
+                                    {% if jumlah_siswa %}
+                                    {{ jumlah_siswa }}
+                                    {% else %}
+                                    0
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grades Section -->
+                    <div
+                        class="w-full bg-white p-6 h- rounded-xl shadow-md border border-gray-100 hover:shadow-lg transition-all duration-300 mt-6">
+                        <div class="flex items-center gap-2 mb-4">
+                            <ion-icon name="stats-chart" class="text-xl text-purple-500"></ion-icon>
+                            <h3 class="text-lg font-semibold text-gray-700">Daftar Progres Siswa</h3>
+                        </div>
+                        <table class="w-full text-sm text-left text-gray-600">
+                            <thead class="border-b text-gray-500 uppercase text-xs">
+                                <tr class="bg-blue-200">
+                                    <th class="py-3 px-3">Nama</th>
+                                    <th class="py-3 px-3">Kelas</th>
+                                    <th class="py-3 px-3">Persentase</th>
+                                    <th class="py-3 px-3">Progres Bar</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if siswa %}
+                                {% for student in siswa %}
+                                <tr
+                                    class="border-t border-gray-200 hover:bg-blue-50 hover:scale-[1.01] hover:text-gray-800 transition-all duration-200 cursor-pointer">
+                                    <td class="py-3 px-3">{{ student.full_name }}</td>
+                                    <td class="py-3 px-3">
+                                        {% for uc in student.class_relation %}
+                                        {{ uc.class_obj.classes }}
+                                        {% else %}
+                                        Tidak ada kelas
+                                        {% endfor %}
+                                    </td>
+                                    <td class="py-3 px-3">{{ student.progres or 0 }}%</td>
+                                    <td class="py-3 px-3">
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5 mt-2">
+                                            <div class="bg-emerald-500 h-2.5 rounded-full" style="width: {{ student.progres }}%"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                {% else %}
+                                <tr>
+                                    <td colspan="4" class="py-4 text-center text-gray-500">
+                                        Belum ada data siswa yang tersedia.
+                                    </td>
+                                </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const targetProgress = parseInt("{{ current_user.progres }}");
+            const progressBar = document.getElementById('progress-bar');
+            const progressNum = document.getElementById('progress-num');
+            const progressIcon = document.getElementById('progress-icon');
+
+            // Animate the bar
+            setTimeout(() => {
+                progressBar.style.width = `${targetProgress}%`;
+            }, 200);
+
+            // Animate the number
+            let current = 0;
+            const interval = setInterval(() => {
+                current++;
+                progressNum.textContent = `${current}%`;
+                if (current >= targetProgress) {
+                    clearInterval(interval);
+                    progressIcon.textContent = "✅";
+                }
+            }, 15);
+        });
+    </script>
+
+    <script src="{{ url_for('static', filename='js/flash_hidden.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dropdown_sidebar.js') }}"></script>
+</body>
+
+</html>
